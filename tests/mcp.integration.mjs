@@ -112,7 +112,7 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
   await new Promise(resolve => portProbe.close(resolve));
   const child = spawn(process.execPath, ['--import', 'tsx', 'src/server.ts'], {
     cwd: process.cwd(), env: { ...process.env, PORT: String(port),
-      WORDRAVA_CENTER_URL: `https://127.0.0.1:${center.address().port}`, NODE_EXTRA_CA_CERTS: cert },
+      WORDRAVA_CENTER_URL: `https://127.0.0.1:${center.address().port}`, NODE_EXTRA_CA_CERTS: cert, WORDRAVA_LEGACY_QUEUE_FALLBACK:'true' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let childLog = ''; child.stdout.on('data', b => childLog += b); child.stderr.on('data', b => childLog += b);
@@ -149,7 +149,7 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
     const response = await fetch(endpoint + '/mcp', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }) });
     assert.equal(response.status, 401); assert.match(response.headers.get('www-authenticate'), /resource_metadata=/);
-    assert.equal((await (await fetch(endpoint + '/health')).json()).version, '1.4.4');
+    assert.equal((await (await fetch(endpoint + '/health')).json()).version, '1.5.0');
     const metadata = await (await fetch(endpoint + '/.well-known/oauth-protected-resource')).json();
     assert.equal(metadata.resource, 'https://wordrava.shayanostovar.com/mcp');
     assert.ok(metadata.resource_policy_uri.endsWith('/privacy'));
@@ -380,6 +380,30 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
     req=requests.findLast(r=>r.method==='POST');
     assert.equal(req.body.kind,'cf7_form_rename');assert.equal(req.idempotency,requestId);
     assert.deepEqual(JSON.parse(req.body.content),{expected_revision:digest,title:'Renamed form'});
+  });
+  await t.test('unknown-plugin AI plans use exact schemas, native preview, scope and idempotency', async () => {
+    const names=['wordrava_plugin_context','wordrava_run_plugin_read','wordrava_preview_plugin_plan','wordrava_execute_plugin_plan'];
+    for(const name of names)assert.ok(byName[name],name+' is exposed in the real MCP catalog');
+    assert.equal(errorOf(await call(names[0],{site_id:siteId,plugin:'runtime-unknown'},sites)).code,'insufficient_scope');
+    await call(names[0],{site_id:siteId,plugin:'runtime-unknown'},read);
+    assert.deepEqual(JSON.parse(requests.findLast(r=>r.method==='POST').body.content),{plugin:'runtime-unknown',page:1,per_page:25});
+    const plan={schema_version:'1.0',plugin:'runtime-unknown',context_revision:digest,intent:'Read the installed plugin state',steps:[{capability_id:digest,arguments:{}}]};
+    await call(names[1],{site_id:siteId,plan},read);
+    assert.deepEqual(requests.findLast(r=>r.method==='POST').body,{kind:'plugin_runtime_read',contentType:'post',content:JSON.stringify({plan})});
+    const change={...plan,intent:'Apply exact reviewed plugin setting',steps:[{capability_id:digest,arguments:{value:true},verify:{capability_id:digest,arguments:{},expect:{value:true}}}]};
+    await call(names[2],{site_id:siteId,plan:change},read);
+    assert.equal(requests.findLast(r=>r.method==='POST').body.kind,'plugin_runtime_preview');
+    const execution={site_id:siteId,plan:change,preview_revision:digest,user_confirmed:true,request_id:requestId};
+    assert.equal(errorOf(await call(names[3],execution,read)).code,'insufficient_scope');
+    await call(names[3],execution);
+    const req=requests.findLast(r=>r.method==='POST');assert.equal(req.body.kind,'plugin_runtime_execute');assert.equal(req.body.confirmChanges,true);assert.equal(req.idempotency,requestId);
+    assert.deepEqual(JSON.parse(req.body.content),{plan:change,preview_revision:digest});
+    const before=postCount();
+    for(const invalid of [{...plan,plugin:'../other'},{...plan,php:'return 1;'},{...plan,steps:[]},{...plan,steps:Array(6).fill(plan.steps[0])},{...plan,steps:[{capability_id:digest,arguments:{},path:'/x/%'}]}])
+      assert.equal((await call(names[1],{site_id:siteId,plan:invalid},read)).isError,true);
+    assert.equal((await call(names[1],{site_id:siteId,plan:change},read)).isError,true);
+    assert.equal((await call(names[3],{...execution,user_confirmed:false})).isError,true);
+    assert.equal(postCount(),before,'invalid or unauthorized plans never reach Center');
   });
   await t.test('retired package tools never submit requests', async () => {
     const before = postCount();

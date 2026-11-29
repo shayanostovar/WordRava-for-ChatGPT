@@ -4,3 +4,7 @@ dist/
 .env.local
 *.log
 coverage/
+.tools/
+.cache/
+
+__pycache__/

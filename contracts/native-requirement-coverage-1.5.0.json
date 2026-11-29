@@ -1,0 +1,654 @@
+{
+  "schema_version": "1.0",
+  "release": "1.5.0",
+  "requirements": [
+    {
+      "id": 1,
+      "request": "اجرای مستقیم بدون صف و همگام‌سازی دستی",
+      "implementation": [
+        "/sites/{siteId}/execute",
+        "WordRava_Direct"
+      ],
+      "acceptance_tests": [
+        "DirectAcceptance",
+        "direct.integration"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 2,
+      "request": "نتیجه در همان فراخوانی",
+      "implementation": [
+        "direct response",
+        "stable UUID receipts"
+      ],
+      "acceptance_tests": [
+        "DirectAcceptance",
+        "direct.integration"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 3,
+      "request": "تمام صفحات، صفحه‌بندی و فیلتر",
+      "implementation": [
+        "query_posts",
+        "language",
+        "meta_filters"
+      ],
+      "acceptance_tests": [
+        "all_55_pages_returned",
+        "polylang_all_languages_and_exact_filter"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 4,
+      "request": "SQL خواندنی کنترل‌شده",
+      "implementation": [
+        "query_database"
+      ],
+      "acceptance_tests": [
+        "controlled_real_select_55_pages",
+        "sql_cannot_bypass_auth_or_structured_secret_redaction"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime",
+      "boundary": "Explicit bounded authorized projections, with truncation reported; no raw credential tables or SQL writes."
+    },
+    {
+      "id": 5,
+      "request": "دستورات مجاز WP-CLI",
+      "implementation": [
+        "wp_cli_read",
+        "wp_cli_write"
+      ],
+      "acceptance_tests": [
+        "native_cli_page_inventory",
+        "cli_guard"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime",
+      "boundary": "Documented native PHP equivalents only; no shell or arbitrary WP-CLI command execution."
+    },
+    {
+      "id": 6,
+      "request": "REST عمومی کنترل‌شده",
+      "implementation": [
+        "rest_read",
+        "rest_write"
+      ],
+      "acceptance_tests": [
+        "native_rest_permissions_projection",
+        "http_200_provider_failure_is_not_success"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 7,
+      "request": "HTML واقعی سایت",
+      "implementation": [
+        "page_html",
+        "verify_frontend"
+      ],
+      "acceptance_tests": [
+        "actual frontend publication verification",
+        "actual_widget_frontend_html"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime",
+      "boundary": "Actual public server HTML and bounded structural CSS evidence; no JavaScript execution, computed-style or full browser cascade claim."
+    },
+    {
+      "id": 8,
+      "request": "استخراج HTML با CSS Selector",
+      "implementation": [
+        "page_html.selector"
+      ],
+      "acceptance_tests": [
+        "attribute and child CSS selector extraction"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime",
+      "boundary": "Actual public server HTML and bounded structural CSS evidence; no JavaScript execution, computed-style or full browser cascade claim."
+    },
+    {
+      "id": 9,
+      "request": "فهرست فایل‌های قالب فعال",
+      "implementation": [
+        "list_files"
+      ],
+      "acceptance_tests": [
+        "active theme file inventory"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 10,
+      "request": "خواندن PHP، CSS، JavaScript و JSON",
+      "implementation": [
+        "read_file"
+      ],
+      "acceptance_tests": [
+        "actual theme source"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 11,
+      "request": "خواندن بازه خطوط",
+      "implementation": [
+        "read_file.start_line",
+        "read_file.end_line"
+      ],
+      "acceptance_tests": [
+        "source_line_range"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 12,
+      "request": "جست‌وجوی فایل قالب و افزونه",
+      "implementation": [
+        "search_files"
+      ],
+      "acceptance_tests": [
+        "real_plugin_source_search"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 13,
+      "request": "لاگ و تحلیل خطا",
+      "implementation": [
+        "read_logs"
+      ],
+      "acceptance_tests": [
+        "log_error_analysis_and_redaction"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 14,
+      "request": "نوع محتوای اختصاصی",
+      "implementation": [
+        "post_types",
+        "query_posts",
+        "template_create"
+      ],
+      "acceptance_tests": [
+        "native_custom_post_type",
+        "woocommerce_real_custom_post_type_query"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 15,
+      "request": "متادیتای اختصاصی",
+      "implementation": [
+        "post_meta",
+        "patch_meta"
+      ],
+      "acceptance_tests": [
+        "template_role_metadata",
+        "protected_metadata_targeted_mobile_patch"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 16,
+      "request": "متادیتای محافظت‌شده",
+      "implementation": [
+        "post_meta",
+        "registered authorization callbacks"
+      ],
+      "acceptance_tests": [
+        "registered_protected_meta_native_permission",
+        "registered_meta_auth_callback_denial"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 17,
+      "request": "خواندن و تغییر Options",
+      "implementation": [
+        "read_options",
+        "patch_option"
+      ],
+      "acceptance_tests": [
+        "option_patch_and_readback",
+        "secret_option_denied"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 18,
+      "request": "Global Custom CSS",
+      "implementation": [
+        "custom_css_read",
+        "custom_css"
+      ],
+      "acceptance_tests": [
+        "large_responsive_css_write",
+        "css_snapshot_restore"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 19,
+      "request": "جست‌وجوی دقیق محتوا، متادیتا و Options",
+      "implementation": [
+        "search_data",
+        "query_posts"
+      ],
+      "acceptance_tests": [
+        "precise_content_search_pagination",
+        "targeted_metadata_and_option_search"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 20,
+      "request": "ویرایش بخشی از محتوا",
+      "implementation": [
+        "patch_post",
+        "patch_meta.pointer"
+      ],
+      "acceptance_tests": [
+        "partial_content_patch_readback"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 21,
+      "request": "جایگزینی گروهی با شمارش تطبیق",
+      "implementation": [
+        "batch",
+        "find",
+        "expected_matches"
+      ],
+      "acceptance_tests": [
+        "exact_match_count_rejected",
+        "batch_all_preflight_before_write"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 22,
+      "request": "عملیات گروهی",
+      "implementation": [
+        "batch",
+        "batch_read"
+      ],
+      "acceptance_tests": [
+        "batch_native_readback",
+        "targeted_read_batch"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 23,
+      "request": "Header Templates",
+      "implementation": [
+        "post_types",
+        "template_create",
+        "template_patch",
+        "template_status",
+        "patch_meta"
+      ],
+      "acceptance_tests": [
+        "registered_template_role_header"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime",
+      "boundary": "Generic registered content types, metadata and native document types are implemented and exercised. Exact Aerra/Elementor Pro or other paid theme rules need that real installed runtime; those products are not certified by the generic role fixture."
+    },
+    {
+      "id": 24,
+      "request": "Footer Templates",
+      "implementation": [
+        "post_types",
+        "template_create",
+        "template_patch",
+        "template_status",
+        "patch_meta"
+      ],
+      "acceptance_tests": [
+        "registered_template_role_footer"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime",
+      "boundary": "Generic registered content types, metadata and native document types are implemented and exercised. Exact Aerra/Elementor Pro or other paid theme rules need that real installed runtime; those products are not certified by the generic role fixture."
+    },
+    {
+      "id": 25,
+      "request": "Mobile Drawer Templates",
+      "implementation": [
+        "post_types",
+        "template_create",
+        "template_patch",
+        "template_status",
+        "patch_meta"
+      ],
+      "acceptance_tests": [
+        "registered_template_role_mobile_drawer"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime",
+      "boundary": "Generic registered content types, metadata and native document types are implemented and exercised. Exact Aerra/Elementor Pro or other paid theme rules need that real installed runtime; those products are not certified by the generic role fixture."
+    },
+    {
+      "id": 26,
+      "request": "Elementor Mega Menu Templates",
+      "implementation": [
+        "builder_schema",
+        "template_create",
+        "template_patch",
+        "patch_meta"
+      ],
+      "acceptance_tests": [
+        "registered_template_role_mega_menu",
+        "actual_atomic_schema_page"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime",
+      "boundary": "Generic registered content types, metadata and native document types are implemented and exercised. Exact Aerra/Elementor Pro or other paid theme rules need that real installed runtime; those products are not certified by the generic role fixture."
+    },
+    {
+      "id": 27,
+      "request": "ساختارهای اختصاصی قالب",
+      "implementation": [
+        "post_types",
+        "post_meta",
+        "read_options",
+        "read_file"
+      ],
+      "acceptance_tests": [
+        "native_template_draft",
+        "protected_metadata_targeted_mobile_patch"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime",
+      "boundary": "Generic registered content types, metadata and native document types are implemented and exercised. Exact Aerra/Elementor Pro or other paid theme rules need that real installed runtime; those products are not certified by the generic role fixture."
+    },
+    {
+      "id": 28,
+      "request": "HTML و CSS ویجت اختصاصی",
+      "implementation": [
+        "builder_schema",
+        "page_html",
+        "read_file",
+        "css_audit"
+      ],
+      "acceptance_tests": [
+        "actual_widget_frontend_html",
+        "real global/page CSS conflicting declaration analysis"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime",
+      "boundary": "Actual public server HTML and bounded structural CSS evidence; no JavaScript execution, computed-style or full browser cascade claim."
+    },
+    {
+      "id": 29,
+      "request": "CSS صفحه و تداخل قوانین",
+      "implementation": [
+        "css_audit"
+      ],
+      "acceptance_tests": [
+        "real global/page CSS conflicting declaration analysis"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime",
+      "boundary": "Actual public server HTML and bounded structural CSS evidence; no JavaScript execution, computed-style or full browser cascade claim."
+    },
+    {
+      "id": 30,
+      "request": "اصلاح متمرکز CSS سایت",
+      "implementation": [
+        "custom_css",
+        "batch"
+      ],
+      "acceptance_tests": [
+        "responsive_css_native_storage",
+        "large_responsive_css_write"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 31,
+      "request": "Responsive مستقل از دسکتاپ",
+      "implementation": [
+        "patch_meta.pointer",
+        "custom_css.responsive"
+      ],
+      "acceptance_tests": [
+        "actual_responsive_control_preserves_desktop",
+        "protected_metadata_targeted_mobile_patch"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 32,
+      "request": "کش Elementor",
+      "implementation": [
+        "cache_status",
+        "cache_clear.elementor"
+      ],
+      "acceptance_tests": [
+        "actual_vendor_cache_purge"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 33,
+      "request": "Object Cache",
+      "implementation": [
+        "cache_clear.object"
+      ],
+      "acceptance_tests": [
+        "real_object_cache_probe"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 34,
+      "request": "کش افزونه‌های پشتیبانی‌شده",
+      "implementation": [
+        "cache_clear.supported_plugins"
+      ],
+      "acceptance_tests": [
+        "actual_elementor_and_wp_optimize_cache_discovery",
+        "actual_vendor_cache_purge"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 35,
+      "request": "تأیید انتشار از Frontend",
+      "implementation": [
+        "verify_frontend"
+      ],
+      "acceptance_tests": [
+        "actual frontend publication verification",
+        "missing frontend marker is not success"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime",
+      "boundary": "Actual public server HTML and bounded structural CSS evidence; no JavaScript execution, computed-style or full browser cascade claim."
+    },
+    {
+      "id": 36,
+      "request": "کشف افزونه و REST Namespace",
+      "implementation": [
+        "plugin_runtime_context",
+        "rest_catalog"
+      ],
+      "acceptance_tests": [
+        "native REST schema discovery and pagination",
+        "wordpress_plugin_survey"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 37,
+      "request": "کشف و اجرای Abilities",
+      "implementation": [
+        "abilities",
+        "ability_read",
+        "ability_write"
+      ],
+      "acceptance_tests": [
+        "native_abilities_discovery",
+        "actual_wordpress_ability_execution"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime",
+      "boundary": "Actual registered schemas and native permissions apply; readonly execution is exercised with the core site-info ability. Arbitrary executable abilities are denied."
+    },
+    {
+      "id": 38,
+      "request": "دانش عملیاتی Page Builder",
+      "implementation": [
+        "wordrava_native_guide.builder_playbook",
+        "builder_schema"
+      ],
+      "acceptance_tests": [
+        "mcp.integration",
+        "actual_classic_widget_schema",
+        "actual_atomic_schema_page"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 39,
+      "request": "تشخیص Classic و Atomic",
+      "implementation": [
+        "builder_schema",
+        "native Elementor documents"
+      ],
+      "acceptance_tests": [
+        "actual_classic_widget_schema",
+        "actual_atomic_schema_page"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 40,
+      "request": "Schema و Control واقعی ویجت",
+      "implementation": [
+        "builder_schema",
+        "native property validation"
+      ],
+      "acceptance_tests": [
+        "atomic_schema_preserves_real_property_descriptors",
+        "unknown_control_rejected"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 41,
+      "request": "عملیات عمومی بدون Adapter اختصاصی",
+      "implementation": [
+        "plugin_runtime_context",
+        "native_read",
+        "native_write"
+      ],
+      "acceptance_tests": [
+        "AI-derived unknown-plugin plan executes",
+        "wordpress_plugin_survey"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 42,
+      "request": "کاهش تعداد فراخوانی",
+      "implementation": [
+        "batch_read",
+        "batch",
+        "same-call results"
+      ],
+      "acceptance_tests": [
+        "targeted_read_batch",
+        "batch_native_readback",
+        "no jobs or status calls were used"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 43,
+      "request": "خواندن و تغییر هدفمند",
+      "implementation": [
+        "fields",
+        "pointer",
+        "line ranges",
+        "per_page"
+      ],
+      "acceptance_tests": [
+        "source_line_range",
+        "native_rest_permissions_projection",
+        "actual WordPress REST Unicode response"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 44,
+      "request": "قالب آزمایشی قبل از انتشار",
+      "implementation": [
+        "theme_draft_create",
+        "theme_draft_edit",
+        "theme_draft_publish"
+      ],
+      "acceptance_tests": [
+        "preview renders private draft through real frontend",
+        "draft edit leaves live theme unchanged"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 45,
+      "request": "Snapshot، Revision و Rollback",
+      "implementation": [
+        "snapshots",
+        "restore_snapshot",
+        "theme_draft_rollback"
+      ],
+      "acceptance_tests": [
+        "snapshot_restore_verified",
+        "snapshot_restore",
+        "theme publish rollback"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime",
+      "boundary": "Stored-field and theme-file recovery; external plugin hook side effects are not transactional."
+    },
+    {
+      "id": 46,
+      "request": "هماهنگی MCP و Backend",
+      "implementation": [
+        "shared contracts",
+        "NativeOperations",
+        "PluginRuntime"
+      ],
+      "acceptance_tests": [
+        "check_protocol",
+        "DirectAcceptance",
+        "mcp.integration"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 47,
+      "request": "کاهش تأیید تکراری مجاز",
+      "implementation": [
+        "allow_reversible_operations",
+        "allow_cache_maintenance"
+      ],
+      "acceptance_tests": [
+        "authorized_reversible_policy_no_repeated_approval",
+        "authorized_cache_maintenance_policy_no_repeat_approval"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    },
+    {
+      "id": 48,
+      "request": "استقلال از WP-Cron",
+      "implementation": [
+        "signed direct execution",
+        "DISABLE_WP_CRON acceptance"
+      ],
+      "acceptance_tests": [
+        "approved_write_completes_without_cron",
+        "direct execution never enters the worker queue"
+      ],
+      "status": "implemented; native acceptance required for the installed runtime"
+    }
+  ],
+  "full_production_rollout": false,
+  "premium_and_theme_specific_acceptance": "Conditional on the actual installed runtime; not implied by generic capability acceptance."
+}

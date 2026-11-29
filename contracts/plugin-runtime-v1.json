@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "minimum_connector_version": "1.5.0",
+  "feature_flag": "WORDRAVA_PLUGIN_RUNTIME_ENABLED",
+  "execution": "signed-synchronous-direct",
+  "ai": {
+    "mode": "calling_model_plan_handoff",
+    "workflow": [
+      "inspect actual plugin interfaces",
+      "ask calling AI for typed native plan",
+      "read or preview",
+      "approve exact changes",
+      "execute",
+      "native readback"
+    ],
+    "credentials_required": false,
+    "arbitrary_code": false,
+    "unknown_plugin": "Use the same runtime interface; catalog membership is not required. Missing native capabilities must be reported accurately, with the specific missing interface and research needed."
+  },
+  "limits": {
+    "plan_steps": 5,
+    "payload_utf8_bytes": 24000,
+    "arguments_bytes": 8000,
+    "preview_ttl_seconds": 900,
+    "retained_previews": 20,
+    "capabilities_per_page": 25
+  },
+  "operations": [
+    {
+      "kind": "plugin_runtime_context",
+      "tool": "wordrava_plugin_context",
+      "scope": "content:read",
+      "writes": false
+    },
+    {
+      "kind": "plugin_runtime_read",
+      "tool": "wordrava_run_plugin_read",
+      "scope": "content:read",
+      "writes": false
+    },
+    {
+      "kind": "plugin_runtime_preview",
+      "tool": "wordrava_preview_plugin_plan",
+      "scope": "content:read",
+      "writes": false
+    },
+    {
+      "kind": "plugin_runtime_execute",
+      "tool": "wordrava_execute_plugin_plan",
+      "scope": "content:write",
+      "writes": true,
+      "local_human_approval": true
+    }
+  ],
+  "support_claim": "Per-plugin, per-version, per-capability. A configuration read is not full plugin support. Only real native integration test results may promote catalog entries to verified.",
+  "preserved_gates": [
+    "native permissions",
+    "read-only profiles",
+    "site administration opt-in",
+    "local exact human approval",
+    "idempotency",
+    "source/schema revision",
+    "state preconditions",
+    "readback",
+    "complete distribution acceptance"
+  ]
+}

@@ -1,13 +1,13 @@
 {
   "name": "wordrava-for-chatgpt",
-  "version": "1.4.4",
+  "version": "1.5.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc --noEmit",
     "start": "tsx src/server.ts",
-    "test": "node --test tests/mcp.integration.mjs"
+    "test": "node --test tests/mcp.integration.mjs tests/direct.integration.mjs"
   },
   "engines": {
     "node": ">=22"

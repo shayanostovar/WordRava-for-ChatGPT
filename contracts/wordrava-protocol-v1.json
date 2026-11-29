@@ -1,9 +1,9 @@
 {
-  "schemaVersion": "1.3",
+  "schemaVersion": "1.4",
   "protocol": "wordrava",
   "protocolVersion": "1.0",
   "minimumConnectorProtocol": "1.0",
-  "centerVersion": "1.4.4",
+  "centerVersion": "1.5.0",
   "pairing": {
     "issuer": "center",
     "claimant": "wordpress-connector",
@@ -35,50 +35,57 @@
       "wordrava_site_usage",
       "wordrava_account_usage",
       "wordrava_capabilities",
-      "wordrava_plan_operation",
-      "wordrava_operation_status",
-      "wordrava_job_status"
-    ],
-    "writeMcpTools": [
+      "wordrava_plugin_context",
+      "wordrava_run_plugin_read",
+      "wordrava_preview_plugin_plan",
+      "wordrava_native_guide",
+      "wordrava_read_wordpress",
       "wordrava_discover_site",
       "wordrava_list_media",
-      "wordrava_import_image",
-      "wordrava_publish_draft",
+      "wordrava_plan_operation",
+      "wordrava_operation_status",
       "wordrava_site_overview",
       "wordrava_list_plugins",
       "wordrava_list_menus",
       "wordrava_list_content",
       "wordrava_get_content",
+      "wordrava_job_status",
+      "wordrava_read_theme_appearance",
+      "wordrava_list_theme_parts",
+      "wordrava_read_theme_part",
+      "wordrava_read_polylang_translation",
+      "wordrava_read_builder",
+      "wordrava_list_themes",
+      "wordrava_get_seo"
+    ],
+    "writeMcpTools": [
+      "wordrava_execute_plugin_plan",
+      "wordrava_change_wordpress",
+      "wordrava_import_image",
+      "wordrava_publish_draft",
       "wordrava_create_draft",
       "wordrava_update_draft",
-      "wordrava_list_themes",
+      "wordrava_update_theme_identity",
+      "wordrava_update_custom_css",
+      "wordrava_restore_custom_css",
+      "wordrava_update_theme_part",
+      "wordrava_restore_theme_part",
+      "wordrava_set_polylang_language",
+      "wordrava_link_polylang_translations",
+      "wordrava_patch_builder",
+      "wordrava_set_builder_control",
+      "wordrava_edit_builder_structure",
+      "wordrava_restore_builder_snapshot",
       "wordrava_activate_theme",
       "wordrava_activate_plugin",
       "wordrava_deactivate_plugin",
       "wordrava_update_published",
       "wordrava_trash_content",
       "wordrava_restore_content",
-      "wordrava_get_seo",
-      "wordrava_update_seo",
-      "wordrava_read_builder",
-      "wordrava_patch_builder",
-      "wordrava_set_builder_control",
-      "wordrava_edit_builder_structure",
-      "wordrava_restore_builder_snapshot",
-      "wordrava_read_theme_appearance",
-      "wordrava_update_theme_identity",
-      "wordrava_update_custom_css",
-      "wordrava_restore_custom_css",
-      "wordrava_list_theme_parts",
-      "wordrava_read_theme_part",
-      "wordrava_update_theme_part",
-      "wordrava_restore_theme_part",
-      "wordrava_read_polylang_translation",
-      "wordrava_set_polylang_language",
-      "wordrava_link_polylang_translations"
+      "wordrava_update_seo"
     ],
     "writeFeatureFlag": "WORDRAVA_WRITES_ENABLED",
-    "mcpToolCount": 46,
+    "mcpToolCount": 53,
     "toolReviewPolicy": "Named, individually described tools only. Generic future-operation, arbitrary REST and arbitrary ability dispatch are not exposed to models.",
     "readOnlyAnnotation": "Submitting a read job changes server state and is annotated readOnlyHint=false."
   },
@@ -100,7 +107,7 @@
   },
   "operation": {
     "status": "implemented-controlled-public-release",
-    "endpoint": "POST /api/v1/sites/{siteId}/jobs",
+    "endpoint": "POST /api/v1/sites/{siteId}/execute",
     "resultEndpoint": "GET /api/v1/sites/{siteId}/jobs/{jobId}",
     "connectorPoll": "POST /api/v1/connector-jobs/poll",
     "connectorComplete": "POST /api/v1/connector-jobs/complete",
@@ -119,7 +126,11 @@
         "theme_read",
         "theme_parts_list",
         "theme_part_read",
-        "polylang_read"
+        "polylang_read",
+        "plugin_runtime_context",
+        "plugin_runtime_read",
+        "plugin_runtime_preview",
+        "native_read"
       ],
       "write": [
         "create_draft",
@@ -143,23 +154,25 @@
         "theme_part_update",
         "theme_part_restore",
         "polylang_set_language",
-        "polylang_link"
+        "polylang_link",
+        "plugin_runtime_execute",
+        "native_write"
       ]
     },
     "idempotencyHeader": "Idempotency-Key",
     "authorization": "center-per-site ownership and OAuth per-operation scope",
-    "quota": "serializable reservation of pending and successful jobs",
+    "quota": "Serializable admission; direct receipt states never enter the worker queue. Success charges once; pending approval expires after 15 minutes; uncertain writes reserve until the current UTC day ends.",
     "chargeOn": "successful-operation",
     "blockedSite": "deny",
     "blockedUser": "deny",
-    "writes": "Idempotent, scope-checked and locally permitted writes. Sensitive jobs additionally require an exact site-local one-time human decision; Connector >=1.3.0 required.",
+    "writes": "Native WordPress capabilities, OAuth content:write, local read/write/publish/admin permissions and exact user confirmation. Optional one-time local policy covers only snapshot-backed reversible fields; other sensitive operations retain exact local approval.",
     "limitations": [
-      "No atomic rollback of content edits; use current revisions and a separate site backup.",
-      "Native builder preview supports bounded Elementor text, registered controls and flexbox structure changes, Gutenberg text and top-level block operations, and a single local snapshot restore. Divi/Bricks/WPBakery and other builder edits, full responsive/theme/template design, and arbitrary builder operations are not implemented.",
-      "SEO adapters cover11 normalized post/page metadata fields; global SEO settings, sitemap configuration and arbitrary schema templates are not exposed.",
-      "Operations use outbound WordPress polling; a working WordPress cron or administrative poll is required.",
-      "Marketplace review and publisher/domain verification are independent of server deployment.",
-      "Arbitrary REST/ability execution and executable ZIP installation/staging are removed from the development target. Use WordPress's native installer. No reviewer exception is assumed."
+      "Native SQL is SELECT-only over explicit bounded permission-checked projections. WP-CLI is an allowlisted native PHP equivalent, with no shell or eval.",
+      "Frontend verification reads actual public server HTML; it does not execute JavaScript or claim browser computed-style/screenshot verification.",
+      "Stored-field batches have snapshots and readback; external WordPress hook side effects are not transactional. Generic REST and Abilities enforce native schemas/permissions and need separate approval for writes.",
+      "Theme staging preserves all executable PHP tokens. Native edit_themes permission and server file-editing policy are required for publication.",
+      "Plugin support is recorded per installed version and actual native capability. A configuration read is not full plugin certification. Premium components need their real licensed runtime for acceptance.",
+      "Marketplace, WordPress.org and RTL Market acceptance/protection remain separate and unclaimed. Existing published installer archives are preserved."
     ],
     "catalogEndpoint": "GET /api/v1/sites/{siteId}/operations",
     "internalCompatibilityOnly": [],
@@ -237,7 +250,10 @@
       "lifetimeSeconds": 900,
       "binding": "site, connector key digest, paired administrator, permission revision, job ID, kind, exact payload and deadline",
       "status": "implemented-unverified"
-    }
+    },
+    "legacyQueueEndpoint": "POST /api/v1/sites/{siteId}/jobs",
+    "executionMode": "signed-synchronous-direct",
+    "minimumDirectConnectorVersion": "1.5.0"
   },
   "usage": {
     "endpoint": "GET /api/v1/usage/{siteId}",
@@ -291,11 +307,12 @@
     "chatgptSetupPrompt": "Static public MCP URL, OAuth setup and discovery instructions. Never contains a pairing secret. Plugin Creator availability depends on the account."
   },
   "releaseComponents": {
-    "center": "1.4.4",
-    "wordpressConnector": "1.3.1",
-    "chatgptMcp": "1.4.4",
+    "center": "1.5.0",
+    "wordpressConnector": "1.5.0",
+    "chatgptMcp": "1.5.0",
     "protocol": "1.0",
-    "writes": "feature-gated; site owner WordPress opt-in, native capabilities and explicit user approval"
+    "writes": "feature-gated; site owner WordPress opt-in, native capabilities and explicit user approval",
+    "wordpressConnectorPublishedArchive": "1.3.1"
   },
   "packageStaging": {
     "status": "retired",
@@ -312,8 +329,8 @@
     "directUploadMaxBytes": 2000000
   },
   "cloudRelease": {
-    "version": "1.4.4",
-    "scope": "limited-cloud-runtime",
+    "version": "1.5.0",
+    "scope": "tested-source-preview",
     "fullPluginCoverage": false,
     "marketplaceApproval": false,
     "wordpressDirectoryApproval": false,
@@ -321,18 +338,19 @@
     "legacyChatgptReviewBundle": "1.2.0",
     "minimumExtendedConnector": "1.2.3",
     "minimumSensitiveConnector": "1.3.0",
-    "security": "Native capabilities, OAuth scopes, local human approval, exact request and revision checks remain required; no newly enabled generic execution or package installation.",
-    "publication": "1.4.4 signed automatic worker wake (root public IPv4 HTTPS), bounded automatic job polling and metadata-only runtime inventory. No unrestricted execution, screenshot service or full marketplace approval.",
+    "security": "Native permission checks, OAuth scopes, source/state revisions, signed direct receipts, exact local approvals or explicit reversible-operation policy; no arbitrary PHP, shell or executable ZIP installation.",
+    "publication": "Reviewable 1.5.0 source with signed direct execution, native operational primitives and AI plan handoff. Live rollout and current-version three-channel Connector release are separate.",
     "universalProductionEnabled": false,
     "universalSchemaDeferred": true,
-    "marketplaceDraftVersion": "1.3.1",
+    "marketplaceDraftVersion": "1.5.0",
     "billingSchema": "002_annual_pricing",
     "billingPeriod": "monthly",
     "billingPeriods": [
       "monthly",
       "annual"
     ],
-    "connectorPreview": "1.4.4"
+    "connectorPreview": "1.5.0",
+    "connectorSourceVersion": "1.5.0"
   },
   "connectionStatus": {
     "endpoint": "POST /api/v1/connector-connection",
@@ -358,5 +376,18 @@
     "categoryPagination": true,
     "minimumConnectorVersion": "1.4.4",
     "execution": false
+  },
+  "directExecution": {
+    "endpoint": "POST /api/v1/sites/{siteId}/execute",
+    "connectorEndpoint": "POST /?rest_route=/wordrava/v2/execute",
+    "minimumConnectorVersion": "1.5.0",
+    "signing": "Ed25519 with a server-secret-derived private key outside the database; public key obtained only from the paired Center over site-key-authenticated HTTPS. Exact raw body hash/site/time/nonce/connector-key-hash binding; no HMAC execution fallback",
+    "signatureWindowSeconds": 60,
+    "receiptTtlSeconds": 900,
+    "transportTimeoutSeconds": 40,
+    "queueFallback": "Only an explicit WORDRAVA_LEGACY_QUEUE_FALLBACK=true MCP operator setting; never automatic after failure",
+    "sameCallResult": true,
+    "cronRequired": false,
+    "unknownOutcome": "Keep exact UUID, verify state, never automatically submit a new write UUID"
   }
 }

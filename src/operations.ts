@@ -5,7 +5,7 @@ import { queuedJobSchema } from './schemas.js';
 
 type Submit = (siteId: string, input: Record<string, unknown>, write: boolean, requestId?: string) => Promise<CallToolResult>;
 type AuthMetadata = { securitySchemes: { type: string; scopes: string[] }[] };
-const queuedRead = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false };
+const queuedRead = { readOnlyHint: process.env.WORDRAVA_LEGACY_QUEUE_FALLBACK!=='true', destructiveHint: false, idempotentHint: process.env.WORDRAVA_LEGACY_QUEUE_FALLBACK!=='true', openWorldHint: false };
 const sensitiveWrite = { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false };
 const externalSensitiveWrite = { ...sensitiveWrite, openWorldHint: true };
 const contentType = z.enum(['post', 'page']);
@@ -159,7 +159,7 @@ export function registerDedicatedOperations(server: McpServer, submit: Submit, a
   });
   server.registerTool('wordrava_patch_builder', {
     outputSchema:queuedJobSchema,title:'Patch native page builder field',
-    description:'Preview: replace one exact unique fragment in a supported Elementor/Gutenberg text or HTML field, after reading its current value and obtaining exact approval. Requires document hash and modified_gmt. No executable markup or generic metadata writes. Poll and verify.',
+    description:'Preview: replace one exact unique fragment in a supported Elementor/Gutenberg text or HTML field, after reading its current value and obtaining exact approval. Requires document hash and modified_gmt. No executable markup or generic metadata writes. Inspect the immediate result and verify.',
     inputSchema:{...builderIdentity,builder,node_id:nodeId,field:builderField,find:z.string().min(1).max(40000),replace:z.string().max(40000),...builderApproval},
     annotations:sensitiveWrite,_meta:builderMeta(true,'Patch page builder'),
   },async({site_id,content_type,item_id,builder,node_id,field,find,replace,expected_revision,expected_modified_gmt,user_confirmed,request_id})=>
@@ -183,7 +183,7 @@ export function registerDedicatedOperations(server: McpServer, submit: Submit, a
   });
   server.registerTool('wordrava_restore_builder_snapshot', {
     outputSchema:queuedJobSchema,title:'Restore latest native builder snapshot',
-    description:'Preview: restore only the latest protected local pre-edit snapshot of one Elementor/Gutenberg document. Read current document and snapshot revisions first. This replaces the current native tree with the previous tree and may undo an entire edit. Obtain exact explicit approval. This is not full site backup or arbitrary revision history. Poll and reread.',
+    description:'Preview: restore only the latest protected local pre-edit snapshot of one Elementor/Gutenberg document. Read current document and snapshot revisions first. This replaces the current native tree with the previous tree and may undo an entire edit. Obtain exact explicit approval. This is not full site backup or arbitrary revision history. Inspect the immediate result and reread.',
     inputSchema:{...builderIdentity,builder,snapshot_revision:builderRevision,...builderApproval},
     annotations:sensitiveWrite,_meta:builderMeta(true,'Restore builder snapshot'),
   },async({site_id,content_type,item_id,builder,snapshot_revision,expected_revision,expected_modified_gmt,user_confirmed,request_id})=>
@@ -191,7 +191,7 @@ export function registerDedicatedOperations(server: McpServer, submit: Submit, a
   server.registerTool('wordrava_list_themes', {
     outputSchema: queuedJobSchema,
     title: 'List installed themes',
-    description: 'Queue an inventory of themes already installed on one connected WordPress site, including the active theme. Does not activate or install anything. Creates a read job and reserves site quota.',
+    description: 'Read an inventory of themes already installed on one connected WordPress site, including the active theme. Does not activate or install anything. Returns the result in the same call.',
     inputSchema: { site_id: z.string().uuid() }, annotations: queuedRead, _meta: { ...auth.oauthContentRead, 'openai/toolInvocation/invoking': "WordRava: List themes…", 'openai/toolInvocation/invoked': "WordRava: Request submitted" },
   }, async ({ site_id }) => submit(site_id, { kind: 'list_themes', contentType: 'post' }, false));
   server.registerTool('wordrava_activate_theme', {
@@ -261,7 +261,7 @@ export function registerDedicatedOperations(server: McpServer, submit: Submit, a
   server.registerTool('wordrava_get_seo', {
     outputSchema: queuedJobSchema,
     title: 'Read page SEO settings',
-    description: 'Queue a read of supported per-post SEO settings from an installed, active Yoast SEO or All in One SEO adapter. Returns provider/version, fields, supported_fields, content revision and SEO revision. Auto selection fails when both providers are active. No global SEO settings, ranking guarantee or builder editing is implied.',
+    description: 'Read supported per-post SEO settings from an installed, active Yoast SEO or All in One SEO adapter. Returns provider/version, fields, supported_fields, content revision and SEO revision. Auto selection fails when both providers are active. No global SEO settings, ranking guarantee or builder editing is implied.',
     inputSchema: { site_id: z.string().uuid(), content_type: contentType, item_id: z.number().int().positive(),
       provider: z.enum(['auto', 'yoast', 'aioseo']).default('auto') },
     annotations: queuedRead, _meta: { ...auth.oauthContentRead, 'openai/toolInvocation/invoking': "WordRava: Get seo…", 'openai/toolInvocation/invoked': "WordRava: Request submitted" },
