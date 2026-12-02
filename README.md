@@ -1,4 +1,6 @@
-# WordRava for ChatGPT 1.5.0
+# WordRava for ChatGPT 1.5.5
+
+Version 1.5.5: 67 MCP tools, 104 native operations and 116 pinned plugin capability proofs. Standard EN/FA native previews are independent of the pending vendor-protected marketplace distribution. See [release scope and verification](docs/RELEASE_1.5.5.md).
 
 WordRava connects WordPress to ChatGPT and Codex through OAuth + PKCE and a remote Streamable HTTP MCP service. Version 1.5.0 exposes 53 default tools, including direct native operations and structured AI plans for plugins without a named adapter. **By ShayanOstovar**.
 

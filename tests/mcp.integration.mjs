@@ -1,11 +1,12 @@
+function removeTestDirectory(path){const actual=realpathSync(path);const boundary=realpathSync(tmpdir());assert.equal(dirname(actual),boundary);assert.match(basename(actual),/^wordrava-/);rmSync(actual,{recursive:true,force:true});}
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync,realpathSync} from 'node:fs';
 import http from 'node:http';
 import https from 'node:https';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import {join,dirname,basename} from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import test from 'node:test';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
@@ -121,7 +122,7 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
     for (const client of clients) await client.close();
     if (child.exitCode === null) { child.kill('SIGTERM'); await once(child, 'exit'); }
     center.closeAllConnections(); await new Promise(resolve => center.close(resolve));
-    rmSync(temp, { recursive: true, force: true });
+    removeTestDirectory(temp);
   });
   const endpoint = `http://127.0.0.1:${port}`;
   for (let attempt = 0; ; attempt++) {
@@ -140,7 +141,7 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
   const { tools } = await full.listTools();
   const byName = Object.fromEntries(tools.map(tool => [tool.name, tool]));
   mkdirSync('dist', { recursive: true });
-  writeFileSync('dist/tool-catalog-1.4.4.json', JSON.stringify(tools, null, 2) + '\n');
+  writeFileSync('dist/tool-catalog-1.5.5.json', JSON.stringify(tools, null, 2) + '\n');
   const call = (name, args = {}, client = full) => client.callTool({ name, arguments: args });
   const errorOf = result => JSON.parse(result.content[0].text).error;
   const postCount = () => requests.filter(r => r.method === 'POST').length;
@@ -149,10 +150,22 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
     const response = await fetch(endpoint + '/mcp', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }) });
     assert.equal(response.status, 401); assert.match(response.headers.get('www-authenticate'), /resource_metadata=/);
-    assert.equal((await (await fetch(endpoint + '/health')).json()).version, '1.5.0');
+    assert.equal((await (await fetch(endpoint + '/health')).json()).version, '1.5.5');
     const metadata = await (await fetch(endpoint + '/.well-known/oauth-protected-resource')).json();
     assert.equal(metadata.resource, 'https://wordrava.shayanostovar.com/mcp');
     assert.ok(metadata.resource_policy_uri.endsWith('/privacy'));
+  });
+  await t.test('public catalog exposes actual schemas without account data or operation calls', async () => {
+    const before = requests.length;
+    const response = await fetch(endpoint + '/mcp?catalog=1');
+    assert.equal(response.status, 200);
+    const catalog = await response.json();
+    assert.equal(catalog.version, '1.5.5');
+    assert.equal(catalog.metadata_only, true);
+    assert.equal(catalog.authentication_required_for_execution, true);
+    assert.equal(catalog.tool_count, tools.length);
+    assert.deepEqual(catalog.tools.map(tool => tool.name).sort(), tools.map(tool => tool.name).sort());
+    assert.equal(requests.length, before, 'catalog must not contact Center');
   });
   await t.test('all reviewed tools have explicit annotations, output schemas and OAuth metadata', () => {
     for (const tool of tools) {

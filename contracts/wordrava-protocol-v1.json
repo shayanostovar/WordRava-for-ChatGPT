@@ -3,7 +3,7 @@
   "protocol": "wordrava",
   "protocolVersion": "1.0",
   "minimumConnectorProtocol": "1.0",
-  "centerVersion": "1.5.0",
+  "centerVersion": "1.5.5",
   "pairing": {
     "issuer": "center",
     "claimant": "wordpress-connector",
@@ -56,7 +56,16 @@
       "wordrava_read_polylang_translation",
       "wordrava_read_builder",
       "wordrava_list_themes",
-      "wordrava_get_seo"
+      "wordrava_get_seo",
+      "wordrava_inspect_frontend",
+      "wordrava_measure_performance",
+      "wordrava_frontend_reports",
+      "wordrava_compare_performance",
+      "wordrava_check_syntax",
+      "wordrava_frontend_artifact",
+      "wordrava_builder_recipes",
+      "wordrava_prepare_builder_recipe",
+      "wordrava_fleet_status"
     ],
     "writeMcpTools": [
       "wordrava_execute_plugin_plan",
@@ -82,10 +91,15 @@
       "wordrava_update_published",
       "wordrava_trash_content",
       "wordrava_restore_content",
-      "wordrava_update_seo"
+      "wordrava_update_seo",
+      "wordrava_fleet_plan",
+      "wordrava_fleet_execute",
+      "wordrava_fleet_cancel",
+      "wordrava_save_builder_recipe",
+      "wordrava_delete_builder_recipe"
     ],
     "writeFeatureFlag": "WORDRAVA_WRITES_ENABLED",
-    "mcpToolCount": 53,
+    "mcpToolCount": 67,
     "toolReviewPolicy": "Named, individually described tools only. Generic future-operation, arbitrary REST and arbitrary ability dispatch are not exposed to models.",
     "readOnlyAnnotation": "Submitting a read job changes server state and is annotated readOnlyHint=false."
   },
@@ -307,9 +321,9 @@
     "chatgptSetupPrompt": "Static public MCP URL, OAuth setup and discovery instructions. Never contains a pairing secret. Plugin Creator availability depends on the account."
   },
   "releaseComponents": {
-    "center": "1.5.0",
-    "wordpressConnector": "1.5.0",
-    "chatgptMcp": "1.5.0",
+    "center": "1.5.5",
+    "wordpressConnector": "1.5.5",
+    "chatgptMcp": "1.5.5",
     "protocol": "1.0",
     "writes": "feature-gated; site owner WordPress opt-in, native capabilities and explicit user approval",
     "wordpressConnectorPublishedArchive": "1.3.1"
@@ -329,8 +343,8 @@
     "directUploadMaxBytes": 2000000
   },
   "cloudRelease": {
-    "version": "1.5.0",
-    "scope": "tested-source-preview",
+    "version": "1.5.5",
+    "scope": "tested-native-source-preview",
     "fullPluginCoverage": false,
     "marketplaceApproval": false,
     "wordpressDirectoryApproval": false,
@@ -338,19 +352,20 @@
     "legacyChatgptReviewBundle": "1.2.0",
     "minimumExtendedConnector": "1.2.3",
     "minimumSensitiveConnector": "1.3.0",
-    "security": "Native permission checks, OAuth scopes, source/state revisions, signed direct receipts, exact local approvals or explicit reversible-operation policy; no arbitrary PHP, shell or executable ZIP installation.",
-    "publication": "Reviewable 1.5.0 source with signed direct execution, native operational primitives and AI plan handoff. Live rollout and current-version three-channel Connector release are separate.",
+    "security": "OAuth/site ownership/native capabilities, explicit local grants and revision-bound receipts; native plugin/theme installation has its own local grant. No arbitrary PHP/shell RPC; PHP snippets require human WPCode activation.",
+    "publication": "Coordinated 1.5.5 native advanced operations, private Chromium/Lighthouse, persistent fleet and version-bound builder recipes. EN/FA standard native previews are independent of the pending vendor-protected marketplace distribution.",
     "universalProductionEnabled": false,
     "universalSchemaDeferred": true,
-    "marketplaceDraftVersion": "1.5.0",
+    "marketplaceDraftVersion": "1.5.5",
     "billingSchema": "002_annual_pricing",
     "billingPeriod": "monthly",
     "billingPeriods": [
       "monthly",
       "annual"
     ],
-    "connectorPreview": "1.5.0",
-    "connectorSourceVersion": "1.5.0"
+    "connectorPreview": "1.5.5",
+    "connectorSourceVersion": "1.5.5",
+    "chatgptReviewBundle": "1.5.5"
   },
   "connectionStatus": {
     "endpoint": "POST /api/v1/connector-connection",
@@ -389,5 +404,16 @@
     "sameCallResult": true,
     "cronRequired": false,
     "unknownOutcome": "Keep exact UUID, verify state, never automatically submit a new write UUID"
+  },
+  "advancedOperations": {
+    "version": "1.5.5",
+    "minimumConnectorVersion": "1.5.5",
+    "contract": "advanced-operations-1.5.5.json",
+    "nativeReadCount": 57,
+    "nativeWriteCount": 47,
+    "browser": "real isolated Chromium, private PNG/HAR/JSON artifacts",
+    "performance": "real Lighthouse/PSI; CrUX only when provider records are available",
+    "fleet": "persisted ownership/quota/approval-bound ordered steps",
+    "phpSnippets": "saved inactive; human activation in WPCode"
   }
 }

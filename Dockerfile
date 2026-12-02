@@ -1,4 +1,4 @@
-FROM node:22-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --no-audit --no-fund
@@ -7,7 +7,7 @@ COPY src/ src/
 RUN npm run build && ./node_modules/.bin/tsc --noEmit false --outDir dist
 RUN npm prune --omit=dev
 
-FROM node:22-alpine
+FROM node:24-alpine
 ENV NODE_ENV=production PORT=3100 WORDRAVA_UNIVERSAL_DISCOVERY_ENABLED=false
 WORKDIR /app
 COPY --from=build /app/node_modules/ ./node_modules/

@@ -4,8 +4,14 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { registerDedicatedOperations } from './operations.js';
 import { registerPluginRuntimeTools } from './plugin-runtime.js';
 import { registerNativeTools } from './native.js';
-import { randomUUID } from 'node:crypto';
+import { registerFrontendTools } from './frontend.js';
+import { registerFleetTools } from './fleet.js';
+import { registerRecipeTools } from './recipes.js';
+import { guardAdvancedTools } from './advanced-guard.js';
+import { randomUUID, createHash } from 'node:crypto';
 import { queuedJobSchema, jobStatusSchema, sitesSchema, quotaSchema, accountUsageSchema, capabilitySchema, catalogSchema, pairingStatusSchema, connectionHelpSchema } from './schemas.js';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 
@@ -32,7 +38,7 @@ const protectedResourceMetadata = publicOrigin + '/.well-known/oauth-protected-r
 const app = express();
 app.disable('x-powered-by');
 app.use(express.json({ limit: '256kb' }));
-app.get('/health', (_req, res) => res.json({ status: 'ok', component: 'mcp', version: '1.5.0' }));
+app.get('/health', (_req, res) => res.json({ status: 'ok', component: 'mcp', version: '1.5.5' }));
 
 // OAuth 2.1 / RFC 9728 protected-resource metadata. Nginx routes this path to MCP.
 const metadata = {
@@ -135,7 +141,7 @@ function scopeError(scope: string) {
 }
 
 function createServer(token: string, session: Session): McpServer {
-  const server = new McpServer({ name: 'WordRava', version: '1.5.0' },{instructions:'For a plugin task without a dedicated tool, call wordrava_plugin_context, follow all capability pages, generate a plugin-runtime-v1 plan from the actual capability IDs and schemas, and submit it through wordrava_run_plugin_read or wordrava_preview_plugin_plan. Inspect the immediate direct result and verify it. If no typed capability is found, read wordrava_native_guide, discover actual namespaces/Abilities, inspect targeted plugin source and use the native operation tools to implement the request. Missing catalog membership does not mean unsupported. Never invent interfaces or success. Exact user and WordPress administrator approval remains required for changes.'});
+  const server = new McpServer({ name: 'WordRava', version: '1.5.5' },{instructions:'For a plugin task without a dedicated tool, call wordrava_plugin_context, follow all capability pages, generate a plugin-runtime-v1 plan from the actual capability IDs and schemas, and submit it through wordrava_run_plugin_read or wordrava_preview_plugin_plan. Inspect the immediate direct result and verify it. If no typed capability is found, read wordrava_native_guide, discover actual namespaces/Abilities, inspect targeted plugin source and use the native operation tools to implement the request. Missing catalog membership does not mean unsupported. Never invent interfaces or success. Exact user and WordPress administrator approval remains required for changes.'});
   server.registerTool('wordrava_list_sites', {
     outputSchema: sitesSchema,
     description: 'List only the WordPress sites in the signed-in WordRava account, including whether each site is blocked. Does not query site content.',
@@ -221,7 +227,7 @@ function createServer(token: string, session: Session): McpServer {
   }, async () => {
     try {
       const capabilities = await centerGet<Record<string, unknown>>('/api/v1/capabilities', token);
-      return good({ ...capabilities, universal_discovery_enabled: capabilities.universal_discovery_enabled === true && process.env.WORDRAVA_UNIVERSAL_DISCOVERY_ENABLED === 'true' && process.env.NODE_ENV !== 'production', mcp_version: '1.5.0', mcp_protocol_version: '1.0' }, capabilitySchema);
+      return good({ ...capabilities, universal_discovery_enabled: capabilities.universal_discovery_enabled === true && process.env.WORDRAVA_UNIVERSAL_DISCOVERY_ENABLED === 'true' && process.env.NODE_ENV !== 'production', mcp_version: '1.5.5', mcp_protocol_version: '1.0' }, capabilitySchema);
     }
     catch { return bad('Unable to retrieve current WordRava capabilities.'); }
   });
@@ -279,6 +285,7 @@ function createServer(token: string, session: Session): McpServer {
         last_worker_poll_utc:latest?.last_worker_poll_utc,
         requires_local_human_approval: sensitive, next_step: next }, queuedJobSchema);
     } catch (error) {
+      if(error instanceof CenterHttpError&&error.code==='native_connector_1_5_5_required')return bad('This advanced operation requires Connector 1.5.5 or newer. Install the matching standard native preview and retain its local permissions.',error.code,{http_status:409,minimum_connector_version:'1.5.5'});
       if(error instanceof CenterHttpError&&error.code==='direct_connector_upgrade_required')return bad('Direct execution requires Connector 1.5.0 or newer on this site. Update the Connector; no job was queued.',error.code,{http_status:409,minimum_connector_version:'1.5.0'});
       if (error instanceof CenterHttpError && error.status === 503) {
         if (error.code === 'builder_preview_disabled') return bad('Native page-builder operations are disabled by the Center administrator.', error.code, { http_status: 503 });
@@ -311,6 +318,25 @@ function createServer(token: string, session: Session): McpServer {
   };
   registerPluginRuntimeTools(server,submit,{oauthContentRead,oauthContentWrite});
   registerNativeTools(server,submit,{oauthContentRead,oauthContentWrite});
+  const advancedServer=guardAdvancedTools(server,{can,denied:scopeError,failure:(error,input)=>{
+    const details={...(typeof input.request_id==='string'?{request_id:input.request_id,do_not_retry_with_new_id:true}:{}),...(error instanceof CenterHttpError?{http_status:error.status}:{})};
+    if(error instanceof CenterHttpError&&error.status===401)return {...bad('The WordRava connection expired. Reauthorize and retrieve the same request.',error.code,details),_meta:{'mcp/www_authenticate':[`Bearer resource_metadata="${protectedResourceMetadata}", error="invalid_token"`]}};
+    return bad('WordRava could not complete this tool call. Use the reported code and retrieve the same request before retrying an uncertain operation.',error instanceof CenterHttpError?error.code:'advanced_result_unavailable',details);
+  }});
+  registerRecipeTools(advancedServer,{get:path=>centerGet(path,token),post:(path,input,id,timeout)=>centerPost(path,token,input,id,timeout),remove:async path=>{const response=await fetch(base+path,{method:'DELETE',headers:{Authorization:`Bearer ${token}`},redirect:'error',signal:AbortSignal.timeout(20000)});if(!response.ok)throw await responseError(response);return response.json();}},{oauthContentRead,oauthContentWrite});
+  registerFleetTools(advancedServer,{get:path=>centerGet(path,token),post:(path,input,id,timeout)=>centerPost(path,token,input,id,timeout)},{oauthContentRead,oauthContentWrite});
+  registerFrontendTools(advancedServer,{
+    post:(path,payload,id,timeout)=>centerPost(path,token,payload,id,timeout),
+    get:path=>centerGet(path,token),
+    artifact:async(id,site)=>{
+      const response=await fetch(base+`/api/v1/frontend/artifacts/${id}`,{headers:{Authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000),redirect:'error'});
+      if(!response.ok)throw await responseError(response);
+      if(response.headers.get('x-wordrava-site')!==site)throw new CenterHttpError(409,'artifact_site_mismatch');
+      const mime=response.headers.get('content-type')?.split(';')[0]??'';if(!['image/png','application/json'].includes(mime))throw new CenterHttpError(502,'artifact_mime_mismatch');
+      let size=0;const chunks:Buffer[]=[];if(!response.body)throw new CenterHttpError(502,'artifact_empty');for await(const chunk of response.body){size+=chunk.length;if(size>8388608)throw new CenterHttpError(502,'artifact_size_limit');chunks.push(Buffer.from(chunk));}
+      const bytes=Buffer.concat(chunks);const sha256=createHash('sha256').update(bytes).digest('hex');if(response.headers.get('x-wordrava-sha256')!==sha256)throw new CenterHttpError(502,'artifact_checksum_mismatch');return {mime,bytes,sha256};
+    },
+  },{oauthContentRead});
   // Experimental, explicitly named adapters: invisible in the production tool catalog.
   if (process.env.WORDRAVA_PLUGIN_ADAPTERS_DEV === 'true' && process.env.NODE_ENV === 'development') {
     const productId = z.number().int().positive().max(2147483647);
@@ -576,7 +602,12 @@ app.post('/mcp', async (req: Request, res: Response) => {
     if (!res.headersSent) res.status(500).json({ error: 'MCP request failed' });
   }
 });
-app.get('/mcp', (_req, res) => { challenge(res); });
+let catalogPromise:Promise<unknown>|undefined;
+async function publicCatalog(){
+  if(!catalogPromise)catalogPromise=(async()=>{const server=createServer('',{owner_id:'00000000-0000-4000-8000-000000000000',scope:'sites:read content:read content:write',token_type:'oauth'});const client=new Client({name:'WordRava public schema catalog',version:'1.5.5'});const [a,b]=InMemoryTransport.createLinkedPair();try{await server.connect(b);await client.connect(a);const listed=await client.listTools();return {component:'mcp',version:'1.5.5',metadata_only:true,authentication_required_for_execution:true,tool_count:listed.tools.length,tools:listed.tools};}finally{await client.close();await server.close();}})();
+  return catalogPromise;
+}
+app.get('/mcp', async(req,res)=>{if(req.query.catalog==='1'){try{res.setHeader('Cache-Control','public, max-age=60');res.json(await publicCatalog());}catch{res.status(503).json({error:'catalog_unavailable'});}return;}challenge(res);});
 app.delete('/mcp', (_req, res) => res.status(405).send('Stateless MCP: DELETE is not supported'));
 
 const port = Number(process.env.PORT ?? '3100');

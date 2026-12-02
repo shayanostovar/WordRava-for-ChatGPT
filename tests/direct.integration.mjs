@@ -1,9 +1,10 @@
+function removeTestDirectory(path){const actual=realpathSync(path);const boundary=realpathSync(tmpdir());assert.equal(dirname(actual),boundary);assert.match(basename(actual),/^wordrava-/);rmSync(actual,{recursive:true,force:true});}
 import assert from 'node:assert/strict';
 import {spawn,execFileSync} from 'node:child_process';
 import {once} from 'node:events';
-import {mkdtempSync,readFileSync,rmSync,writeFileSync,mkdirSync} from 'node:fs';
+import {mkdtempSync,readFileSync,rmSync,writeFileSync,mkdirSync,realpathSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {join,dirname,basename} from 'node:path';
 import https from 'node:https';
 import http from 'node:http';
 import {setTimeout as delay} from 'node:timers/promises';
@@ -20,10 +21,10 @@ test('direct MCP results, permissions and uncertain outcomes never fall back to 
   return reply({error:'unexpected_queue_or_poll'},500);
  });await new Promise(r=>center.listen(0,'127.0.0.1',r));const probe=http.createServer();await new Promise(r=>probe.listen(0,'127.0.0.1',r));const port=probe.address().port;await new Promise(r=>probe.close(r));
  const child=spawn(process.execPath,['--import','tsx','src/server.ts'],{env:{...process.env,PORT:String(port),WORDRAVA_CENTER_URL:`https://127.0.0.1:${center.address().port}`,NODE_EXTRA_CA_CERTS:cert,WORDRAVA_LEGACY_QUEUE_FALLBACK:'false'},stdio:['ignore','pipe','pipe']});let log='';child.stdout.on('data',v=>log+=v);child.stderr.on('data',v=>log+=v);const clients=[];
- t.after(async()=>{for(const client of clients)await client.close();if(child.exitCode===null){child.kill('SIGTERM');await once(child,'exit');}center.closeAllConnections();await new Promise(r=>center.close(r));rmSync(temp,{recursive:true,force:true});});
+ t.after(async()=>{for(const client of clients)await client.close();if(child.exitCode===null){child.kill('SIGTERM');await once(child,'exit');}center.closeAllConnections();await new Promise(r=>center.close(r));removeTestDirectory(temp);});
  for(let n=0;;n++){try{if((await fetch(`http://127.0.0.1:${port}/health`)).ok)break;}catch{}if(n>100||child.exitCode!==null)throw Error(log);await delay(50);}
  const connect=async token=>{const client=new Client({name:'direct-test',version:'1.5.0'});await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${port}/mcp`),{requestInit:{headers:{authorization:`Bearer ${token}`}}}));clients.push(client);return client;};const full=await connect('full'),read=await connect('readonly');
- mkdirSync('dist',{recursive:true});writeFileSync('dist/tool-catalog-1.5.0.json',JSON.stringify((await full.listTools()).tools,null,2)+'\n');
+ mkdirSync('dist',{recursive:true});writeFileSync('dist/tool-catalog-1.5.5.json',JSON.stringify((await full.listTools()).tools,null,2)+'\n');
  const call=(operation,parameters={},write=false,client=full)=>client.callTool({name:write?'wordrava_change_wordpress':'wordrava_read_wordpress',arguments:{site_id:site,operation,parameters,...(write?{user_confirmed:true,request_id:id}:{})}});
  await t.test('read returns its completed result in one call without polling',async()=>{const r=await call('post_types');assert.equal(r.structuredContent.operation,'completed');assert.equal(r.structuredContent.execution_mode,'direct');assert.equal(JSON.parse(r.structuredContent.result).result.operation,'post_types');const request=requests.find(r=>r.path.endsWith('/execute'));assert.equal(request.body.kind,'native_read');assert.match(request.id,/^[a-f0-9-]{36}$/);});
  await t.test('write preserves exact parameters, confirmation and stable UUID',async()=>{const parameters={id:12,field:'post_content',expected_revision:'a'.repeat(64),find:'before',replace:'after',expected_matches:1};const r=await call('patch_post',parameters,true);assert.equal(r.structuredContent.operation_id,id);const last=requests.filter(r=>r.path.endsWith('/execute')).at(-1);assert.equal(last.id,id);assert.equal(last.body.confirmChanges,true);assert.deepEqual(JSON.parse(last.body.content),{operation:'patch_post',parameters});});

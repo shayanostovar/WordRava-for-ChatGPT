@@ -17,13 +17,13 @@ package = json.loads((repo / "package.json").read_text())
 contract = json.loads((repo / "contracts/wordrava-protocol-v1.json").read_text())
 review_version = contract["cloudRelease"]["marketplaceDraftVersion"]
 validate_package({name: (repo / "marketplace" / name).read_bytes() for name in PACKAGE_PATHS}, review_version)
-source = "\n".join((repo / file).read_text() for file in ["src/server.ts", "src/operations.ts","src/plugin-runtime.ts","src/native.ts"])
+source = "\n".join((repo / file).read_text() for file in ["src/server.ts", "src/operations.ts","src/plugin-runtime.ts","src/native.ts","src/frontend.ts","src/fleet.ts","src/recipes.ts"])
 names = set(re.findall(r"registerTool\('([^']+)'", source))
 ext = plugin["extensions"]["com.openai"]
 ui, review = ext["interface"], ext["review"]
 assert plugin["name"] == "wordrava" and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", plugin["name"])
-assert plugin["version"] == review_version == "1.5.0"
-assert package["version"] == contract["centerVersion"] == "1.5.0"
+assert plugin["version"] == review_version == "1.5.5"
+assert package["version"] == contract["centerVersion"] == "1.5.5"
 assert plugin.get("$schema") == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", "Unsupported plugin manifest schema"
 assert mcp.get("$schema") == "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json", "Unsupported MCP manifest schema"
 for field, maximum in {"displayName": 30, "shortDescription": 30, "developerName": 80, "longDescription": 4000}.items():
@@ -67,7 +67,7 @@ assert not cfg.get("headers") and "clientSecret" not in json.dumps(mcp)
 adapter_contract = json.loads((repo / "contracts/plugin-adapters-development-v1.json").read_text())
 adapter_names = {op["tool"] for op in adapter_contract["operations"]}
 assert adapter_contract["production_enabled"] is False
-assert len(names - {'wordrava_deep_discover','wordrava_capability_catalog','wordrava_capability_details','wordrava_list_resources'} - adapter_names) == 53
+assert len(names - {'wordrava_deep_discover','wordrava_capability_catalog','wordrava_capability_details','wordrava_list_resources'} - adapter_names) == 67
 assert not adapter_names.intersection(contract["capabilities"]["readOnlyMcpTools"] + contract["capabilities"]["writeMcpTools"])
 assert "process.env.WORDRAVA_PLUGIN_ADAPTERS_DEV === 'true' && process.env.NODE_ENV === 'development'" in source
 assert "WORDRAVA_UNIVERSAL_DISCOVERY_ENABLED === 'true'" in source
@@ -86,5 +86,5 @@ for field in ["logo", "composerIcon"]:
     width, height = struct.unpack(">II", raw[16:24])
     assert width == height and 48 <= width <= 4096
     assert hashlib.sha256(raw).hexdigest() == "aab2538babaceec8fe09363a9dec59a6e332e208c2959993e155db4fac2f7264"
-print("Public plugin metadata checks passed: 53 named tools, 5 positive/3 negative cases, OAuth schema and original logo.")
+print("Public plugin metadata checks passed: 67 named tools, 5 positive/3 negative cases, OAuth schema and original logo.")
 print("Owner identity, domain challenge, reviewer credentials/video and the OpenAI scan remain external review steps.")
