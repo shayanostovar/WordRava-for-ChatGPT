@@ -27,4 +27,4 @@ This is not a complete three-channel Connector release. The exact vendor-protect
 
 ## Deployment
 
-Main pushes trigger the existing free trusted Center self-hosted pipeline and the public MCP image pipeline. Browser execution uses a nonroot internal service, pinned public egress, read-only filesystem, dropped capabilities and the unmodified official Playwright seccomp profile. No Docker or sudo access is granted to the GitHub runner. Linux acceptance and production health/version/artifact verification must pass before claiming the rollout complete.
+Main pushes trigger the existing free trusted Center self-hosted pipeline and the public MCP image pipeline. Browser execution uses a nonroot internal service, pinned public egress, read-only filesystem, dropped capabilities and a minimally derived Playwright seccomp profile that permits Chromium’s own namespace chroot without restoring any container capabilities. No Docker or sudo access is granted to the GitHub runner. Linux acceptance and production health/version/artifact verification must pass before claiming the rollout complete.

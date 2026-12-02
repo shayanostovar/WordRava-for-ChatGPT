@@ -36,3 +36,5 @@ Direct mode requires Center and Connector 1.5.0. The explicit operator setting `
 The Plugin Creator ZIP is a review draft. Its existence does not mean it is installed, publicly approved or deployed. Existing OAuth identity, domain verification, review/scan requirements and complete three-channel Connector distribution gates remain applicable. Retired ZIP installation tools are not restored.
 
 [نتیجهٔ آزمون‌های هماهنگ نسخهٔ 1.5.0](contracts/native-acceptance-1.5.0.json).
+
+Standard WordPress 1.5.5 native preview installers: [Persian ZIP](downloads/native-preview/wordrava-connector-1.5.5-native-preview-fa.zip), [English ZIP](downloads/native-preview/wordrava-connector-1.5.5-native-preview-en.zip). Exact hashes and the independent pending RTL scope are recorded in [the download manifest](downloads/native-preview/manifest.json).

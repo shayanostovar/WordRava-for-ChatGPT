@@ -1,0 +1,25 @@
+{
+  "version": "1.5.5",
+  "scope": "tested-native-source-preview",
+  "complete_connector_release": false,
+  "production_published": false,
+  "marketplace": {
+    "status": "pending vendor protection and real runtime acceptance"
+  },
+  "packages": [
+    {
+      "locale": "en",
+      "file": "wordrava-connector-1.5.5-native-preview-en.zip",
+      "bytes": 938680,
+      "sha256": "67e26a5f729bedc22f2cb2dbc2cb64071f189dfd3b8a8ed58e1d1f2efb109a67"
+    },
+    {
+      "locale": "fa",
+      "file": "wordrava-connector-1.5.5-native-preview-fa.zip",
+      "bytes": 938680,
+      "sha256": "ee601ca24372a08ca86e2f904e4110566f20428c9f9ad62020d6b9bb900598de"
+    }
+  ],
+  "download_published": true,
+  "source_connector_commit": "65d47aa7cbb6febea3df4b10cbb206e09bbb7114"
+}
