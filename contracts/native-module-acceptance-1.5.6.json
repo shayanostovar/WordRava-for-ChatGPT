@@ -1,0 +1,227 @@
+{
+  "version": "1.5.6",
+  "scope": "Actual isolated WordPress native module tests. Local fixtures are not licensed premium, production-site, payment, email or legal-compliance certification.",
+  "tests": [
+    {
+      "file": "wordpress_business_e2e.php",
+      "ok": true,
+      "passed_checks": 17,
+      "observed_at_utc": "2026-12-04T12:05:48.532455+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_business_e2e.json"
+    },
+    {
+      "file": "wordpress_editorial_parity_e2e.php",
+      "ok": true,
+      "passed_checks": 79,
+      "observed_at_utc": "2026-12-04T12:50:12.421300+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_editorial_parity_e2e.json"
+    },
+    {
+      "file": "wordpress_file_operations_e2e.php",
+      "ok": true,
+      "passed_checks": 20,
+      "observed_at_utc": "2026-12-04T12:05:58.666233+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_file_operations_e2e.json"
+    },
+    {
+      "file": "wordpress_forms_menus_consent_e2e.php",
+      "ok": true,
+      "passed_checks": 18,
+      "observed_at_utc": "2026-12-04T12:05:50.764523+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_forms_menus_consent_e2e.json"
+    },
+    {
+      "file": "wordpress_managed_direct_e2e.php",
+      "ok": true,
+      "passed_checks": 11,
+      "observed_at_utc": "2026-12-04T12:06:05.362383+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_managed_direct_e2e.json"
+    },
+    {
+      "file": "wordpress_managed_e2e.php",
+      "ok": true,
+      "passed_checks": 24,
+      "observed_at_utc": "2026-12-04T12:18:03.891921+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_managed_e2e.json"
+    },
+    {
+      "file": "wordpress_media_variants_e2e.php",
+      "ok": true,
+      "passed_checks": 12,
+      "observed_at_utc": "2026-12-02T13:28:40.901102+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_media_variants_e2e.json"
+    },
+    {
+      "file": "api_token",
+      "ok": true,
+      "passed_checks": 66,
+      "observed_at_utc": "2026-12-04T12:18:06.324260+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_native_e2e.json"
+    },
+    {
+      "file": "wordpress_operation_engine_e2e.php",
+      "ok": true,
+      "passed_checks": 15,
+      "observed_at_utc": "2026-12-04T12:05:40.374865+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_operation_engine_e2e.json"
+    },
+    {
+      "file": "wordpress_resources_e2e.php",
+      "ok": true,
+      "passed_checks": 13,
+      "observed_at_utc": "2026-12-02T13:28:18.893645+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_resources_e2e.json"
+    },
+    {
+      "file": "wordpress_seo_managed_e2e.php",
+      "ok": true,
+      "passed_checks": 22,
+      "observed_at_utc": "2026-12-02T13:34:23.106626+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_seo_managed_e2e-aioseo.json"
+    },
+    {
+      "file": "wordpress_seo_managed_e2e.php",
+      "ok": true,
+      "passed_checks": 26,
+      "observed_at_utc": "2026-12-02T13:34:03.567683+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_seo_managed_e2e-rank_math.json"
+    },
+    {
+      "file": "wordpress_seo_managed_e2e.php",
+      "ok": true,
+      "passed_checks": 22,
+      "observed_at_utc": "2026-12-02T13:34:12.506737+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_seo_managed_e2e-yoast.json"
+    },
+    {
+      "file": "wordpress_system_e2e.php",
+      "ok": true,
+      "passed_checks": 22,
+      "observed_at_utc": "2026-12-04T12:05:57.505842+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_system_e2e.json"
+    },
+    {
+      "file": "wordpress_templates_e2e.php",
+      "ok": true,
+      "passed_checks": 15,
+      "observed_at_utc": "2026-12-04T12:05:56.163620+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_templates_e2e.json"
+    },
+    {
+      "file": "wordpress_translation_e2e.php",
+      "ok": true,
+      "passed_checks": 18,
+      "observed_at_utc": "2026-12-04T12:05:39.774383+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_translation_e2e.json"
+    },
+    {
+      "file": "wordpress_workflow_e2e.php",
+      "ok": true,
+      "passed_checks": 15,
+      "observed_at_utc": "2026-12-04T12:05:52.434192+00:00",
+      "runtime": {
+        "wordpress": "7.1.5",
+        "php": "8.3.37",
+        "database": "MariaDB 11.8.10",
+        "isolated_database": "wordrava_wp156_ci"
+      },
+      "evidence_file": "wordpress_workflow_e2e.json"
+    }
+  ]
+}

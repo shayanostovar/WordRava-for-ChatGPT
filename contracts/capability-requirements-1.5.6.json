@@ -1,0 +1,3967 @@
+[
+  {
+    "operation": "wordrava_discover_capabilities",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "شناسایی تمام قابلیت‌های واقعی سایت."
+  },
+  {
+    "operation": "wordrava_discover_abilities",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "دریافت WordPress Abilities ثبت‌شده."
+  },
+  {
+    "operation": "wordrava_get_ability_info",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "دریافت اطلاعات و Schema یک Ability."
+  },
+  {
+    "operation": "wordrava_run_ability",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "اجرای کنترل‌شده Ability."
+  },
+  {
+    "operation": "wordrava_discover_rest_routes",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "شناسایی REST API Namespaceها و Routeها."
+  },
+  {
+    "operation": "wordrava_get_rest_route_schema",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "دریافت Schema و متدهای مجاز Route."
+  },
+  {
+    "operation": "wordrava_rest_api",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "اجرای درخواست REST API مجاز.",
+    "additional_parity_requirement": "دسترسی کنترل‌شده به WordPress REST API و REST Endpointهای افزونه‌های نصب‌شده، با پشتیبانی از GET، POST، PUT، PATCH و DELETE، محدود به مجوزها و سیاست‌های امنیتی."
+  },
+  {
+    "operation": "wordrava_get_operation_schema",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "دریافت قرارداد ورودی و خروجی عملیات."
+  },
+  {
+    "operation": "wordrava_plan_operation",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "برنامه‌ریزی عملیات و بررسی امکان اجرا."
+  },
+  {
+    "operation": "wordrava_preview_operation",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "پیش‌نمایش تغییرات بدون اعمال آن‌ها."
+  },
+  {
+    "operation": "wordrava_validate_operation",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "اعتبارسنجی عملیات قبل از اجرا."
+  },
+  {
+    "operation": "wordrava_execute_operation",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "اجرای عملیات تأییدشده."
+  },
+  {
+    "operation": "wordrava_verify_operation",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "بررسی واقعی نتیجه عملیات."
+  },
+  {
+    "operation": "wordrava_get_operation_status",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "دریافت وضعیت عملیات."
+  },
+  {
+    "operation": "wordrava_cancel_operation",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "لغو عملیات قابل‌لغو."
+  },
+  {
+    "operation": "wordrava_rollback_operation",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "بازگردانی عملیات."
+  },
+  {
+    "operation": "wordrava_plugin_runtime_context",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "دریافت Context افزونه هدف."
+  },
+  {
+    "operation": "wordrava_plugin_runtime_read",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "خواندن داده‌های مجاز افزونه."
+  },
+  {
+    "operation": "wordrava_plugin_runtime_preview",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "پیش‌نمایش تغییرات افزونه."
+  },
+  {
+    "operation": "wordrava_plugin_runtime_execute",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "اجرای عملیات Native افزونه."
+  },
+  {
+    "operation": "wordrava_get_plugin_settings",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "دریافت تنظیمات افزونه."
+  },
+  {
+    "operation": "wordrava_update_plugin_settings",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "تغییر کنترل‌شده تنظیمات."
+  },
+  {
+    "operation": "wordrava_get_option_schema",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "شناسایی ساختار تنظیمات."
+  },
+  {
+    "operation": "wordrava_discover_custom_fields",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "شناسایی Custom Fieldها."
+  },
+  {
+    "operation": "wordrava_discover_plugin_adapters",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "شناسایی Adapterهای قابل‌استفاده."
+  },
+  {
+    "operation": "wordrava_get_capability_matrix",
+    "section": "۲. Universal Operation Engine",
+    "requirement": "دریافت ماتریس قابلیت‌ها و محدودیت‌ها."
+  },
+  {
+    "operation": "wordrava_list_content",
+    "section": "۳. Content Management",
+    "requirement": "دریافت تمام محتوا با Pagination.",
+    "additional_parity_requirement": "توسعه متد موجود برای پشتیبانی واقعی MCP از page، per_page، status، language، search، parent و orderby. در نسخه فعلی ابزار MCP فقط ۲۰ رکورد اولیه را برمی‌گرداند و Pagination قابل فراخوانی نیست."
+  },
+  {
+    "operation": "wordrava_search_content",
+    "section": "۳. Content Management",
+    "requirement": "جستجوی پیشرفته صفحات و مطالب."
+  },
+  {
+    "operation": "wordrava_get_content",
+    "section": "۳. Content Management",
+    "requirement": "دریافت کامل محتوای مشخص."
+  },
+  {
+    "operation": "wordrava_get_content_by_slug",
+    "section": "۳. Content Management",
+    "requirement": "دریافت محتوا براساس Slug."
+  },
+  {
+    "operation": "wordrava_get_content_by_url",
+    "section": "۳. Content Management",
+    "requirement": "دریافت محتوا براساس URL."
+  },
+  {
+    "operation": "wordrava_create_draft",
+    "section": "۳. Content Management",
+    "requirement": "ایجاد پیش‌نویس."
+  },
+  {
+    "operation": "wordrava_update_draft",
+    "section": "۳. Content Management",
+    "requirement": "ویرایش پیش‌نویس."
+  },
+  {
+    "operation": "wordrava_create_page",
+    "section": "۳. Content Management",
+    "requirement": "ایجاد صفحه."
+  },
+  {
+    "operation": "wordrava_create_post",
+    "section": "۳. Content Management",
+    "requirement": "ایجاد مطلب."
+  },
+  {
+    "operation": "wordrava_update_published",
+    "section": "۳. Content Management",
+    "requirement": "ویرایش محتوای منتشرشده."
+  },
+  {
+    "operation": "wordrava_publish_draft",
+    "section": "۳. Content Management",
+    "requirement": "انتشار پیش‌نویس."
+  },
+  {
+    "operation": "wordrava_unpublish_content",
+    "section": "۳. Content Management",
+    "requirement": "بازگرداندن محتوا به Draft."
+  },
+  {
+    "operation": "wordrava_schedule_content",
+    "section": "۳. Content Management",
+    "requirement": "زمان‌بندی انتشار."
+  },
+  {
+    "operation": "wordrava_clone_page",
+    "section": "۳. Content Management",
+    "requirement": "تکثیر کامل صفحه همراه با طراحی."
+  },
+  {
+    "operation": "wordrava_duplicate_post",
+    "section": "۳. Content Management",
+    "requirement": "تکثیر مطلب."
+  },
+  {
+    "operation": "wordrava_trash_content",
+    "section": "۳. Content Management",
+    "requirement": "انتقال محتوا به زباله‌دان."
+  },
+  {
+    "operation": "wordrava_restore_content",
+    "section": "۳. Content Management",
+    "requirement": "بازیابی محتوا از زباله‌دان."
+  },
+  {
+    "operation": "wordrava_delete_content",
+    "section": "۳. Content Management",
+    "requirement": "حذف دائمی با تأیید صریح."
+  },
+  {
+    "operation": "wordrava_bulk_create_content",
+    "section": "۳. Content Management",
+    "requirement": "ایجاد گروهی محتوا."
+  },
+  {
+    "operation": "wordrava_bulk_update_content",
+    "section": "۳. Content Management",
+    "requirement": "ویرایش گروهی."
+  },
+  {
+    "operation": "wordrava_bulk_publish",
+    "section": "۳. Content Management",
+    "requirement": "انتشار گروهی."
+  },
+  {
+    "operation": "wordrava_bulk_trash",
+    "section": "۳. Content Management",
+    "requirement": "انتقال گروهی به زباله‌دان."
+  },
+  {
+    "operation": "wordrava_bulk_restore_content",
+    "section": "۳. Content Management",
+    "requirement": "بازیابی گروهی."
+  },
+  {
+    "operation": "wordrava_get_post_meta",
+    "section": "۳. Content Management",
+    "requirement": "خواندن متادیتای مجاز."
+  },
+  {
+    "operation": "wordrava_update_post_meta",
+    "section": "۳. Content Management",
+    "requirement": "ویرایش متادیتای مجاز."
+  },
+  {
+    "operation": "wordrava_patch_post_meta",
+    "section": "۳. Content Management",
+    "requirement": "تغییر بخشی از متادیتا."
+  },
+  {
+    "operation": "wordrava_get_revisions",
+    "section": "۳. Content Management",
+    "requirement": "دریافت تاریخچه نسخه‌ها."
+  },
+  {
+    "operation": "wordrava_restore_revision",
+    "section": "۳. Content Management",
+    "requirement": "بازگردانی Revision مشخص.",
+    "additional_parity_requirement": "امکان بازیابی Revision تاریخی مشخص، نه صرفاً آخرین Snapshot داخلی WordRava."
+  },
+  {
+    "operation": "wordrava_compare_revisions",
+    "section": "۳. Content Management",
+    "requirement": "مقایسه دو نسخه محتوا.",
+    "additional_parity_requirement": "مقایسه دو Revision یا مقایسه Revision تاریخی با نسخه فعلی، در سطح محتوا، ویجت‌ها، تنظیمات، CSS و ساختار Elementor."
+  },
+  {
+    "operation": "wordrava_list_post_types",
+    "section": "۳. Content Management",
+    "requirement": "شناسایی Post Typeهای ثبت‌شده."
+  },
+  {
+    "operation": "wordrava_get_post_type_schema",
+    "section": "۳. Content Management",
+    "requirement": "دریافت Schema نوع محتوا."
+  },
+  {
+    "operation": "wordrava_manage_custom_posts",
+    "section": "۳. Content Management",
+    "requirement": "مدیریت Custom Post Types."
+  },
+  {
+    "operation": "wordrava_manage_taxonomies",
+    "section": "۳. Content Management",
+    "requirement": "مدیریت Taxonomyها."
+  },
+  {
+    "operation": "wordrava_list_categories",
+    "section": "۳. Content Management",
+    "requirement": "دریافت دسته‌بندی‌ها."
+  },
+  {
+    "operation": "wordrava_create_category",
+    "section": "۳. Content Management",
+    "requirement": "ایجاد دسته‌بندی."
+  },
+  {
+    "operation": "wordrava_update_category",
+    "section": "۳. Content Management",
+    "requirement": "ویرایش دسته‌بندی."
+  },
+  {
+    "operation": "wordrava_list_tags",
+    "section": "۳. Content Management",
+    "requirement": "دریافت برچسب‌ها."
+  },
+  {
+    "operation": "wordrava_manage_tags",
+    "section": "۳. Content Management",
+    "requirement": "مدیریت برچسب‌ها."
+  },
+  {
+    "operation": "wordrava_search_replace_content",
+    "section": "۳. Content Management",
+    "requirement": "جستجو و جایگزینی ساختاریافته."
+  },
+  {
+    "operation": "wordrava_set_featured_image",
+    "section": "۳. Content Management",
+    "requirement": "تعیین تصویر شاخص."
+  },
+  {
+    "operation": "wordrava_set_page_parent",
+    "section": "۳. Content Management",
+    "requirement": "تعیین صفحه والد."
+  },
+  {
+    "operation": "wordrava_set_page_template",
+    "section": "۳. Content Management",
+    "requirement": "تعیین Template صفحه."
+  },
+  {
+    "operation": "wordrava_update_content_slug",
+    "section": "۳. Content Management",
+    "requirement": "اصلاح Slug با بررسی Redirect."
+  },
+  {
+    "operation": "wordrava_export_content",
+    "section": "۳. Content Management",
+    "requirement": "خروجی استاندارد محتوا."
+  },
+  {
+    "operation": "wordrava_import_content",
+    "section": "۳. Content Management",
+    "requirement": "واردکردن محتوای معتبر."
+  },
+  {
+    "operation": "wordrava_elementor_get_document",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "دریافت ساختار کامل Document."
+  },
+  {
+    "operation": "wordrava_elementor_save_document",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "ذخیره از طریق چرخه Native Elementor."
+  },
+  {
+    "operation": "wordrava_elementor_clone_document",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "تکثیر کامل Document."
+  },
+  {
+    "operation": "wordrava_elementor_list_documents",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "دریافت تمام Documentها."
+  },
+  {
+    "operation": "wordrava_elementor_list_widgets",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "شناسایی ویجت‌های نصب‌شده."
+  },
+  {
+    "operation": "wordrava_elementor_get_widget_schema",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "دریافت Schema واقعی ویجت."
+  },
+  {
+    "operation": "wordrava_elementor_get_widget_settings",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "دریافت تنظیمات ویجت."
+  },
+  {
+    "operation": "wordrava_elementor_update_widget_settings",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "تغییر تنظیمات ویجت."
+  },
+  {
+    "operation": "wordrava_elementor_get_widget_controls",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "دریافت Controls."
+  },
+  {
+    "operation": "wordrava_elementor_set_widget_control",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "تغییر Control معتبر."
+  },
+  {
+    "operation": "wordrava_elementor_add_widget",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "افزودن ویجت."
+  },
+  {
+    "operation": "wordrava_elementor_remove_widget",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "حذف ویجت."
+  },
+  {
+    "operation": "wordrava_elementor_move_widget",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "انتقال ویجت."
+  },
+  {
+    "operation": "wordrava_elementor_duplicate_node",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "تکثیر Node."
+  },
+  {
+    "operation": "wordrava_elementor_copy_section",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "کپی Section."
+  },
+  {
+    "operation": "wordrava_elementor_insert_section",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "افزودن Section."
+  },
+  {
+    "operation": "wordrava_elementor_move_section",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "انتقال Section."
+  },
+  {
+    "operation": "wordrava_elementor_remove_section",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "حذف Section."
+  },
+  {
+    "operation": "wordrava_elementor_create_container",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "ایجاد Container."
+  },
+  {
+    "operation": "wordrava_elementor_update_container",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "مدیریت Container."
+  },
+  {
+    "operation": "wordrava_elementor_bulk_patch",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "ویرایش گروهی Nodeها."
+  },
+  {
+    "operation": "wordrava_elementor_search_replace",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "جایگزینی ساختاریافته محتوا."
+  },
+  {
+    "operation": "wordrava_elementor_get_global_settings",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "دریافت Global Settings."
+  },
+  {
+    "operation": "wordrava_elementor_update_global_settings",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "تغییر Global Settings."
+  },
+  {
+    "operation": "wordrava_elementor_get_kit",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "دریافت Elementor Kit."
+  },
+  {
+    "operation": "wordrava_elementor_update_kit",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "ویرایش کنترل‌شده Kit."
+  },
+  {
+    "operation": "wordrava_elementor_list_templates",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "دریافت Templateها."
+  },
+  {
+    "operation": "wordrava_elementor_get_template",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "دریافت Template."
+  },
+  {
+    "operation": "wordrava_elementor_create_template",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "ایجاد Template."
+  },
+  {
+    "operation": "wordrava_elementor_update_template",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "ویرایش Template."
+  },
+  {
+    "operation": "wordrava_elementor_delete_template",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "حذف Template با بررسی وابستگی‌ها."
+  },
+  {
+    "operation": "wordrava_elementor_import_template",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "Import قالب."
+  },
+  {
+    "operation": "wordrava_elementor_export_template",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "Export قالب."
+  },
+  {
+    "operation": "wordrava_elementor_manage_templates",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "مدیریت چرخه Templateها."
+  },
+  {
+    "operation": "wordrava_elementor_get_template_conditions",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "دریافت Display Conditions."
+  },
+  {
+    "operation": "wordrava_elementor_set_template_conditions",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "تغییر Display Conditions."
+  },
+  {
+    "operation": "wordrava_elementor_get_responsive_settings",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "دریافت تنظیمات Responsive."
+  },
+  {
+    "operation": "wordrava_elementor_update_responsive_settings",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "تغییر تنظیمات هر Breakpoint."
+  },
+  {
+    "operation": "wordrava_elementor_get_breakpoints",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "دریافت Breakpointهای فعال."
+  },
+  {
+    "operation": "wordrava_elementor_update_breakpoints",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "تغییر کنترل‌شده Breakpointها."
+  },
+  {
+    "operation": "wordrava_elementor_get_background",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "دریافت Background."
+  },
+  {
+    "operation": "wordrava_elementor_set_background",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "تغییر Background."
+  },
+  {
+    "operation": "wordrava_elementor_set_background_image",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "تغییر تصویر Hero یا Background."
+  },
+  {
+    "operation": "wordrava_elementor_set_widget_image",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "تغییر تصویر ویجت."
+  },
+  {
+    "operation": "wordrava_elementor_get_links",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "دریافت لینک‌های تمام ویجت‌ها."
+  },
+  {
+    "operation": "wordrava_elementor_update_link",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "اصلاح لینک ویجت."
+  },
+  {
+    "operation": "wordrava_elementor_update_typography",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "تغییر Typography."
+  },
+  {
+    "operation": "wordrava_elementor_update_spacing",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "تغییر Margin و Padding."
+  },
+  {
+    "operation": "wordrava_elementor_update_colors",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "مدیریت رنگ‌ها."
+  },
+  {
+    "operation": "wordrava_elementor_update_visibility",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "مدیریت نمایش براساس دستگاه."
+  },
+  {
+    "operation": "wordrava_elementor_get_dynamic_tags",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "دریافت Dynamic Tags."
+  },
+  {
+    "operation": "wordrava_elementor_manage_dynamic_tags",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "مدیریت Dynamic Tags مجاز."
+  },
+  {
+    "operation": "wordrava_elementor_get_animations",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "دریافت تنظیمات انیمیشن."
+  },
+  {
+    "operation": "wordrava_elementor_update_animations",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "مدیریت انیمیشن."
+  },
+  {
+    "operation": "wordrava_elementor_regenerate_css",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "بازسازی CSS."
+  },
+  {
+    "operation": "wordrava_elementor_clear_cache",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "پاک‌سازی Cache داخلی."
+  },
+  {
+    "operation": "wordrava_elementor_validate_document",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "اعتبارسنجی کامل ساختار."
+  },
+  {
+    "operation": "wordrava_elementor_create_snapshot",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "تهیه Snapshot."
+  },
+  {
+    "operation": "wordrava_elementor_restore_snapshot",
+    "section": "۴. Complete Elementor Support",
+    "requirement": "بازگردانی Snapshot."
+  },
+  {
+    "operation": "wordrava_discover_builders",
+    "section": "۵. سایر Page Builderها",
+    "requirement": "شناسایی Builderهای فعال."
+  },
+  {
+    "operation": "wordrava_get_builder_schema",
+    "section": "۵. سایر Page Builderها",
+    "requirement": "دریافت Schema Builder."
+  },
+  {
+    "operation": "wordrava_read_builder",
+    "section": "۵. سایر Page Builderها",
+    "requirement": "خواندن ساختار Builder."
+  },
+  {
+    "operation": "wordrava_patch_builder",
+    "section": "۵. سایر Page Builderها",
+    "requirement": "اصلاح بخش مشخص."
+  },
+  {
+    "operation": "wordrava_set_builder_control",
+    "section": "۵. سایر Page Builderها",
+    "requirement": "تغییر Control."
+  },
+  {
+    "operation": "wordrava_edit_builder_structure",
+    "section": "۵. سایر Page Builderها",
+    "requirement": "تغییر ساختار."
+  },
+  {
+    "operation": "wordrava_clone_builder_document",
+    "section": "۵. سایر Page Builderها",
+    "requirement": "تکثیر Document."
+  },
+  {
+    "operation": "wordrava_validate_builder_document",
+    "section": "۵. سایر Page Builderها",
+    "requirement": "اعتبارسنجی ساختار."
+  },
+  {
+    "operation": "wordrava_regenerate_builder_assets",
+    "section": "۵. سایر Page Builderها",
+    "requirement": "بازسازی Assetها."
+  },
+  {
+    "operation": "wordrava_list_builder_snapshots",
+    "section": "۵. سایر Page Builderها",
+    "requirement": "تاریخچه Snapshotها.",
+    "additional_parity_requirement": "نگهداری و نمایش تاریخچه چندین Snapshot قابل بازیابی، به‌جای نگهداری صرفاً آخرین Snapshot داخلی."
+  },
+  {
+    "operation": "wordrava_restore_builder_snapshot",
+    "section": "۵. سایر Page Builderها",
+    "requirement": "بازگردانی Snapshot."
+  },
+  {
+    "operation": "wordrava_discover_theme_options",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "شناسایی تنظیمات اختصاصی قالب."
+  },
+  {
+    "operation": "wordrava_discover_theme_frameworks",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "شناسایی Frameworkهای قالب."
+  },
+  {
+    "operation": "wordrava_get_theme_option_schema",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "دریافت Schema هر تنظیم."
+  },
+  {
+    "operation": "wordrava_get_theme_option",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "خواندن تنظیم مشخص."
+  },
+  {
+    "operation": "wordrava_update_theme_option",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "تغییر تنظیم."
+  },
+  {
+    "operation": "wordrava_patch_theme_option",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "تغییر Nested Option."
+  },
+  {
+    "operation": "wordrava_bulk_update_theme_options",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "ویرایش گروهی تنظیمات."
+  },
+  {
+    "operation": "wordrava_backup_theme_options",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "پشتیبان‌گیری تنظیمات."
+  },
+  {
+    "operation": "wordrava_restore_theme_options",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "بازیابی تنظیمات."
+  },
+  {
+    "operation": "wordrava_get_theme_framework_settings",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "دریافت تنظیمات Framework."
+  },
+  {
+    "operation": "wordrava_update_theme_framework_settings",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "ویرایش تنظیمات Framework."
+  },
+  {
+    "operation": "wordrava_get_theme_settings",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "دریافت تنظیمات قالب فعال."
+  },
+  {
+    "operation": "wordrava_update_theme_settings",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "تغییر تنظیمات."
+  },
+  {
+    "operation": "wordrava_get_theme_page_templates",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "شناسایی Templateها."
+  },
+  {
+    "operation": "wordrava_get_theme_page_settings",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "دریافت تنظیمات هر نوع صفحه."
+  },
+  {
+    "operation": "wordrava_update_theme_page_settings",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "تغییر تنظیمات نوع صفحه."
+  },
+  {
+    "operation": "wordrava_get_page_title_settings",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "دریافت تنظیمات Hero و Page Title."
+  },
+  {
+    "operation": "wordrava_update_page_title_settings",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "تغییر Hero، عنوان و ارتفاع."
+  },
+  {
+    "operation": "wordrava_manage_theme_backgrounds",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "مدیریت Backgroundها."
+  },
+  {
+    "operation": "wordrava_manage_theme_layouts",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "مدیریت Layoutها."
+  },
+  {
+    "operation": "wordrava_manage_theme_breadcrumbs",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "مدیریت Breadcrumb."
+  },
+  {
+    "operation": "wordrava_manage_theme_typography",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "مدیریت Typography."
+  },
+  {
+    "operation": "wordrava_manage_theme_colors",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "مدیریت رنگ‌ها."
+  },
+  {
+    "operation": "wordrava_manage_theme_sidebars",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "مدیریت Sidebar."
+  },
+  {
+    "operation": "wordrava_manage_theme_preloader",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "مدیریت Preloader."
+  },
+  {
+    "operation": "wordrava_manage_theme_animations",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "مدیریت انیمیشن‌ها."
+  },
+  {
+    "operation": "wordrava_manage_theme_responsive_settings",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "تنظیمات Responsive قالب."
+  },
+  {
+    "operation": "wordrava_get_theme_mods",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "دریافت Theme Mods."
+  },
+  {
+    "operation": "wordrava_manage_theme_mods",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "مدیریت Theme Mods."
+  },
+  {
+    "operation": "wordrava_get_customizer_settings",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "دریافت تنظیمات Customizer."
+  },
+  {
+    "operation": "wordrava_update_customizer_settings",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "تغییر تنظیمات Customizer."
+  },
+  {
+    "operation": "wordrava_regenerate_theme_css",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "بازسازی Dynamic CSS."
+  },
+  {
+    "operation": "wordrava_clear_theme_cache",
+    "section": "۶. Theme Framework & Theme Options",
+    "requirement": "پاک‌سازی Cache اختصاصی قالب."
+  },
+  {
+    "operation": "wordrava_get_404_settings",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "دریافت تنظیمات صفحه خطا."
+  },
+  {
+    "operation": "wordrava_update_404_settings",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "تغییر تنظیمات 404."
+  },
+  {
+    "operation": "wordrava_create_404_template",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "طراحی Template اختصاصی."
+  },
+  {
+    "operation": "wordrava_assign_404_template",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "اتصال Template به 404 واقعی."
+  },
+  {
+    "operation": "wordrava_update_404_hero",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "تغییر Hero صفحه خطا."
+  },
+  {
+    "operation": "wordrava_manage_404_translations",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "مدیریت زبان‌های صفحه 404."
+  },
+  {
+    "operation": "wordrava_get_search_page_settings",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "دریافت تنظیمات جستجو."
+  },
+  {
+    "operation": "wordrava_update_search_page_settings",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "ویرایش صفحه نتایج جستجو."
+  },
+  {
+    "operation": "wordrava_create_search_template",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "طراحی Template جستجو."
+  },
+  {
+    "operation": "wordrava_manage_archive_templates",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "مدیریت Archiveها."
+  },
+  {
+    "operation": "wordrava_manage_category_templates",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "مدیریت دسته‌بندی‌ها."
+  },
+  {
+    "operation": "wordrava_manage_tag_templates",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "مدیریت Template برچسب‌ها."
+  },
+  {
+    "operation": "wordrava_manage_author_templates",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "مدیریت صفحات نویسندگان."
+  },
+  {
+    "operation": "wordrava_manage_single_post_templates",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "مدیریت Single Post."
+  },
+  {
+    "operation": "wordrava_manage_custom_post_templates",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "مدیریت Custom Post Templates."
+  },
+  {
+    "operation": "wordrava_manage_maintenance_template",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "طراحی صفحه نگهداری."
+  },
+  {
+    "operation": "wordrava_manage_coming_soon_template",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "طراحی Coming Soon."
+  },
+  {
+    "operation": "wordrava_verify_http_status",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "اعتبارسنجی HTTP Status."
+  },
+  {
+    "operation": "wordrava_validate_template_assignment",
+    "section": "۷. System Pages & Special Templates",
+    "requirement": "بررسی تخصیص Template."
+  },
+  {
+    "operation": "wordrava_get_theme_parts",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "دریافت اجزای قالب."
+  },
+  {
+    "operation": "wordrava_list_headers",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "دریافت Headerها."
+  },
+  {
+    "operation": "wordrava_get_header",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "دریافت Header مشخص."
+  },
+  {
+    "operation": "wordrava_create_header",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "طراحی Header."
+  },
+  {
+    "operation": "wordrava_update_header",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "ویرایش Header."
+  },
+  {
+    "operation": "wordrava_assign_header",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "تخصیص Header."
+  },
+  {
+    "operation": "wordrava_list_footers",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "دریافت Footerها."
+  },
+  {
+    "operation": "wordrava_get_footer",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "دریافت Footer."
+  },
+  {
+    "operation": "wordrava_create_footer",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "طراحی Footer."
+  },
+  {
+    "operation": "wordrava_update_footer",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "ویرایش Footer."
+  },
+  {
+    "operation": "wordrava_assign_footer",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "تخصیص Footer."
+  },
+  {
+    "operation": "wordrava_update_theme_parts",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "ویرایش Theme Parts."
+  },
+  {
+    "operation": "wordrava_get_theme_part_conditions",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "دریافت شرایط نمایش."
+  },
+  {
+    "operation": "wordrava_set_theme_part_conditions",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "تغییر شرایط نمایش."
+  },
+  {
+    "operation": "wordrava_get_site_identity",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "دریافت هویت سایت."
+  },
+  {
+    "operation": "wordrava_update_site_identity",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "مدیریت هویت سایت."
+  },
+  {
+    "operation": "wordrava_update_site_logo",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "تغییر لوگو."
+  },
+  {
+    "operation": "wordrava_update_site_favicon",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "تغییر Favicon."
+  },
+  {
+    "operation": "wordrava_manage_sticky_header",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "تنظیم Sticky Header."
+  },
+  {
+    "operation": "wordrava_manage_mobile_header",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "مدیریت Header موبایل."
+  },
+  {
+    "operation": "wordrava_manage_mobile_menu",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "مدیریت منوی موبایل."
+  },
+  {
+    "operation": "wordrava_manage_side_panel",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "مدیریت Side Panel."
+  },
+  {
+    "operation": "wordrava_get_custom_css",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "دریافت Custom CSS."
+  },
+  {
+    "operation": "wordrava_update_custom_css",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "تغییر کنترل‌شده CSS."
+  },
+  {
+    "operation": "wordrava_validate_custom_css",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "اعتبارسنجی CSS."
+  },
+  {
+    "operation": "wordrava_restore_custom_css",
+    "section": "۸. Header, Footer & Theme Parts",
+    "requirement": "بازیابی CSS قبلی."
+  },
+  {
+    "operation": "wordrava_list_languages",
+    "section": "۹. Polylang & WPML",
+    "requirement": "دریافت زبان‌ها."
+  },
+  {
+    "operation": "wordrava_get_language",
+    "section": "۹. Polylang & WPML",
+    "requirement": "دریافت زبان محتوا."
+  },
+  {
+    "operation": "wordrava_set_language",
+    "section": "۹. Polylang & WPML",
+    "requirement": "تعیین زبان."
+  },
+  {
+    "operation": "wordrava_get_default_language",
+    "section": "۹. Polylang & WPML",
+    "requirement": "دریافت زبان پیش‌فرض."
+  },
+  {
+    "operation": "wordrava_get_translations",
+    "section": "۹. Polylang & WPML",
+    "requirement": "دریافت Translation Group."
+  },
+  {
+    "operation": "wordrava_link_translations",
+    "section": "۹. Polylang & WPML",
+    "requirement": "اتصال ترجمه‌ها."
+  },
+  {
+    "operation": "wordrava_unlink_translation",
+    "section": "۹. Polylang & WPML",
+    "requirement": "جداسازی کنترل‌شده ترجمه."
+  },
+  {
+    "operation": "wordrava_find_missing_translations",
+    "section": "۹. Polylang & WPML",
+    "requirement": "شناسایی ترجمه‌های ناقص."
+  },
+  {
+    "operation": "wordrava_clone_translation",
+    "section": "۹. Polylang & WPML",
+    "requirement": "تکثیر صفحه برای زبان دیگر."
+  },
+  {
+    "operation": "wordrava_translate_document",
+    "section": "۹. Polylang & WPML",
+    "requirement": "ترجمه کامل Document."
+  },
+  {
+    "operation": "wordrava_translate_builder_content",
+    "section": "۹. Polylang & WPML",
+    "requirement": "ترجمه محتوای Page Builder."
+  },
+  {
+    "operation": "wordrava_translate_internal_links",
+    "section": "۹. Polylang & WPML",
+    "requirement": "اصلاح لینک‌ها براساس زبان."
+  },
+  {
+    "operation": "wordrava_translation_audit",
+    "section": "۹. Polylang & WPML",
+    "requirement": "بررسی کیفیت و کامل‌بودن ترجمه."
+  },
+  {
+    "operation": "wordrava_sync_translation_menus",
+    "section": "۹. Polylang & WPML",
+    "requirement": "هماهنگ‌سازی منوها."
+  },
+  {
+    "operation": "wordrava_list_translation_strings",
+    "section": "۹. Polylang & WPML",
+    "requirement": "دریافت Translation Strings."
+  },
+  {
+    "operation": "wordrava_get_translation_string",
+    "section": "۹. Polylang & WPML",
+    "requirement": "دریافت رشته مشخص."
+  },
+  {
+    "operation": "wordrava_update_translation_string",
+    "section": "۹. Polylang & WPML",
+    "requirement": "تغییر رشته ترجمه."
+  },
+  {
+    "operation": "wordrava_bulk_update_translation_strings",
+    "section": "۹. Polylang & WPML",
+    "requirement": "ترجمه گروهی رشته‌ها."
+  },
+  {
+    "operation": "wordrava_translate_theme_parts",
+    "section": "۹. Polylang & WPML",
+    "requirement": "ترجمه Header و Footer."
+  },
+  {
+    "operation": "wordrava_translate_custom_posts",
+    "section": "۹. Polylang & WPML",
+    "requirement": "ترجمه CPTها."
+  },
+  {
+    "operation": "wordrava_translate_taxonomies",
+    "section": "۹. Polylang & WPML",
+    "requirement": "ترجمه Taxonomyها."
+  },
+  {
+    "operation": "wordrava_translate_media_metadata",
+    "section": "۹. Polylang & WPML",
+    "requirement": "ترجمه Alt و Metadata رسانه."
+  },
+  {
+    "operation": "wordrava_audit_mixed_language_content",
+    "section": "۹. Polylang & WPML",
+    "requirement": "شناسایی محتوای چندزبانه اشتباه."
+  },
+  {
+    "operation": "wordrava_get_language_switcher_settings",
+    "section": "۹. Polylang & WPML",
+    "requirement": "تنظیمات Language Switcher."
+  },
+  {
+    "operation": "wordrava_update_language_switcher_settings",
+    "section": "۹. Polylang & WPML",
+    "requirement": "مدیریت Language Switcher."
+  },
+  {
+    "operation": "wordrava_validate_translation_group",
+    "section": "۹. Polylang & WPML",
+    "requirement": "اعتبارسنجی گروه ترجمه."
+  },
+  {
+    "operation": "wordrava_audit_translation_links",
+    "section": "۹. Polylang & WPML",
+    "requirement": "بررسی لینک‌های متقابل ترجمه‌ها."
+  },
+  {
+    "operation": "wordrava_list_menus",
+    "section": "۱۰. Menu Management",
+    "requirement": "دریافت تمام منوها."
+  },
+  {
+    "operation": "wordrava_get_menu_tree",
+    "section": "۱۰. Menu Management",
+    "requirement": "دریافت ساختار سلسله‌مراتبی."
+  },
+  {
+    "operation": "wordrava_create_menu",
+    "section": "۱۰. Menu Management",
+    "requirement": "ایجاد منو."
+  },
+  {
+    "operation": "wordrava_update_menu",
+    "section": "۱۰. Menu Management",
+    "requirement": "ویرایش منو."
+  },
+  {
+    "operation": "wordrava_delete_menu",
+    "section": "۱۰. Menu Management",
+    "requirement": "حذف منو."
+  },
+  {
+    "operation": "wordrava_clone_menu",
+    "section": "۱۰. Menu Management",
+    "requirement": "تکثیر منو."
+  },
+  {
+    "operation": "wordrava_get_menu_item",
+    "section": "۱۰. Menu Management",
+    "requirement": "دریافت Menu Item."
+  },
+  {
+    "operation": "wordrava_add_menu_item",
+    "section": "۱۰. Menu Management",
+    "requirement": "افزودن آیتم."
+  },
+  {
+    "operation": "wordrava_update_menu_item",
+    "section": "۱۰. Menu Management",
+    "requirement": "تغییر آیتم."
+  },
+  {
+    "operation": "wordrava_delete_menu_item",
+    "section": "۱۰. Menu Management",
+    "requirement": "حذف آیتم."
+  },
+  {
+    "operation": "wordrava_reorder_menu_items",
+    "section": "۱۰. Menu Management",
+    "requirement": "تغییر ترتیب."
+  },
+  {
+    "operation": "wordrava_set_menu_parent",
+    "section": "۱۰. Menu Management",
+    "requirement": "تعیین Parent."
+  },
+  {
+    "operation": "wordrava_bulk_update_menu_items",
+    "section": "۱۰. Menu Management",
+    "requirement": "ویرایش گروهی."
+  },
+  {
+    "operation": "wordrava_list_menu_locations",
+    "section": "۱۰. Menu Management",
+    "requirement": "دریافت موقعیت‌های منو."
+  },
+  {
+    "operation": "wordrava_assign_menu_location",
+    "section": "۱۰. Menu Management",
+    "requirement": "تخصیص موقعیت."
+  },
+  {
+    "operation": "wordrava_get_menu_language",
+    "section": "۱۰. Menu Management",
+    "requirement": "دریافت زبان منو."
+  },
+  {
+    "operation": "wordrava_set_menu_language",
+    "section": "۱۰. Menu Management",
+    "requirement": "تعیین زبان منو."
+  },
+  {
+    "operation": "wordrava_manage_mega_menu",
+    "section": "۱۰. Menu Management",
+    "requirement": "مدیریت Mega Menu."
+  },
+  {
+    "operation": "wordrava_get_mega_menu_template",
+    "section": "۱۰. Menu Management",
+    "requirement": "دریافت Template منوی بزرگ."
+  },
+  {
+    "operation": "wordrava_assign_mega_menu_template",
+    "section": "۱۰. Menu Management",
+    "requirement": "تخصیص Template."
+  },
+  {
+    "operation": "wordrava_manage_block_navigation",
+    "section": "۱۰. Menu Management",
+    "requirement": "مدیریت Block Navigation."
+  },
+  {
+    "operation": "wordrava_validate_menu_links",
+    "section": "۱۰. Menu Management",
+    "requirement": "بررسی لینک‌های منو."
+  },
+  {
+    "operation": "wordrava_restore_menu_snapshot",
+    "section": "۱۰. Menu Management",
+    "requirement": "بازگردانی ساختار قبلی."
+  },
+  {
+    "operation": "wordrava_render_page",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "رندر واقعی صفحه در Chromium."
+  },
+  {
+    "operation": "wordrava_get_page_html",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "دریافت HTML نهایی.",
+    "additional_parity_requirement": "دریافت HTML واقعی و Renderشده صفحه Frontend، نه صرفاً Post Content ذخیره‌شده در دیتابیس."
+  },
+  {
+    "operation": "wordrava_get_dom_tree",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "دریافت DOM."
+  },
+  {
+    "operation": "wordrava_take_screenshot",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "تهیه Screenshot."
+  },
+  {
+    "operation": "wordrava_mobile_screenshot",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "Screenshot موبایل."
+  },
+  {
+    "operation": "wordrava_desktop_screenshot",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "Screenshot دسکتاپ."
+  },
+  {
+    "operation": "wordrava_tablet_screenshot",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "Screenshot تبلت."
+  },
+  {
+    "operation": "wordrava_full_page_screenshot",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "Screenshot کامل صفحه."
+  },
+  {
+    "operation": "wordrava_element_screenshot",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "Screenshot عنصر مشخص."
+  },
+  {
+    "operation": "wordrava_get_computed_styles",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "دریافت Computed CSS."
+  },
+  {
+    "operation": "wordrava_inspect_element",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "بررسی عنصر."
+  },
+  {
+    "operation": "wordrava_get_element_bounds",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "دریافت ابعاد و موقعیت عنصر."
+  },
+  {
+    "operation": "wordrava_responsive_audit",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "بررسی Responsive."
+  },
+  {
+    "operation": "wordrava_detect_overflow",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "تشخیص Overflow."
+  },
+  {
+    "operation": "wordrava_detect_layout_overlap",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "تشخیص هم‌پوشانی عناصر."
+  },
+  {
+    "operation": "wordrava_detect_horizontal_scroll",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "تشخیص اسکرول افقی ناخواسته."
+  },
+  {
+    "operation": "wordrava_browser_console",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "دریافت Console Logs."
+  },
+  {
+    "operation": "wordrava_browser_network",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "دریافت Network Requests."
+  },
+  {
+    "operation": "wordrava_get_failed_requests",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "شناسایی درخواست‌های ناموفق."
+  },
+  {
+    "operation": "wordrava_test_interaction",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "تست تعامل با عناصر."
+  },
+  {
+    "operation": "wordrava_test_navigation",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "تست منو و ناوبری."
+  },
+  {
+    "operation": "wordrava_test_buttons",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "تست لینک دکمه‌ها."
+  },
+  {
+    "operation": "wordrava_test_mobile_menu",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "تست منوی موبایل."
+  },
+  {
+    "operation": "wordrava_test_cookie_banner",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "تست بنر کوکی."
+  },
+  {
+    "operation": "wordrava_test_form_rendering",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "تست نمایش فرم‌ها."
+  },
+  {
+    "operation": "wordrava_visual_regression",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "بررسی Regression بصری."
+  },
+  {
+    "operation": "wordrava_compare_screenshots",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "مقایسه Screenshotها."
+  },
+  {
+    "operation": "wordrava_crawl_website",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "Crawl کنترل‌شده سایت."
+  },
+  {
+    "operation": "wordrava_check_broken_links",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "شناسایی لینک‌های خراب."
+  },
+  {
+    "operation": "wordrava_check_missing_assets",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "شناسایی Assetهای ناموجود."
+  },
+  {
+    "operation": "wordrava_check_javascript_errors",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "بررسی خطاهای JS."
+  },
+  {
+    "operation": "wordrava_audit_accessibility",
+    "section": "۱۱. Browser Rendering & Visual Testing",
+    "requirement": "اجرای Accessibility Audit."
+  },
+  {
+    "operation": "wordrava_create_batch_job",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "ایجاد Job گروهی."
+  },
+  {
+    "operation": "wordrava_batch_preview",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "پیش‌نمایش مجموعه تغییرات."
+  },
+  {
+    "operation": "wordrava_approve_batch",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "ثبت تأیید گروهی معتبر."
+  },
+  {
+    "operation": "wordrava_execute_batch",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "اجرای مجموعه."
+  },
+  {
+    "operation": "wordrava_batch_status",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "دریافت وضعیت."
+  },
+  {
+    "operation": "wordrava_get_batch_results",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "دریافت نتیجه جزئی عملیات."
+  },
+  {
+    "operation": "wordrava_get_batch_errors",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "دریافت خطاهای گروهی."
+  },
+  {
+    "operation": "wordrava_retry_failed_operations",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "Retry فقط عملیات ناموفق."
+  },
+  {
+    "operation": "wordrava_pause_job",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "توقف موقت."
+  },
+  {
+    "operation": "wordrava_resume_job",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "ادامه عملیات."
+  },
+  {
+    "operation": "wordrava_cancel_job",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "لغو عملیات."
+  },
+  {
+    "operation": "wordrava_rollback_batch",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "Rollback گروهی."
+  },
+  {
+    "operation": "wordrava_list_jobs",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "دریافت Jobهای اجرایی."
+  },
+  {
+    "operation": "wordrava_get_job_logs",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "دریافت Logهای Job."
+  },
+  {
+    "operation": "wordrava_get_job_checkpoint",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "دریافت Checkpoint."
+  },
+  {
+    "operation": "wordrava_fleet_dashboard",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "داشبورد سایت‌های متصل."
+  },
+  {
+    "operation": "wordrava_fleet_update",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "عملیات گروهی بین سایت‌ها."
+  },
+  {
+    "operation": "wordrava_verify_changes",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "تأیید واقعی تغییرات."
+  },
+  {
+    "operation": "wordrava_estimate_usage",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "تخمین مصرف Quota."
+  },
+  {
+    "operation": "wordrava_get_operation_cost",
+    "section": "۱۲. Batch Operations & Workflows",
+    "requirement": "محاسبه هزینه عملیات."
+  },
+  {
+    "operation": "wordrava_pagespeed_audit",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "اجرای PageSpeed Audit."
+  },
+  {
+    "operation": "wordrava_lighthouse_audit",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "اجرای Lighthouse واقعی."
+  },
+  {
+    "operation": "wordrava_performance_trace",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "دریافت Performance Trace."
+  },
+  {
+    "operation": "wordrava_get_core_web_vitals",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "دریافت CWV آزمایشگاهی و میدانی در صورت وجود."
+  },
+  {
+    "operation": "wordrava_get_lcp_breakdown",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تحلیل اجزای LCP."
+  },
+  {
+    "operation": "wordrava_get_lcp_element",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "شناسایی عنصر LCP."
+  },
+  {
+    "operation": "wordrava_analyze_lcp_discovery",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی شناسایی و اولویت دانلود LCP."
+  },
+  {
+    "operation": "wordrava_analyze_fcp",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تحلیل FCP."
+  },
+  {
+    "operation": "wordrava_analyze_tbt",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تحلیل Total Blocking Time."
+  },
+  {
+    "operation": "wordrava_analyze_cls",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تحلیل Layout Shift."
+  },
+  {
+    "operation": "wordrava_analyze_speed_index",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تحلیل Speed Index."
+  },
+  {
+    "operation": "wordrava_analyze_inp",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تحلیل INP براساس داده معتبر."
+  },
+  {
+    "operation": "wordrava_analyze_ttfb",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تحلیل زمان پاسخ اولیه."
+  },
+  {
+    "operation": "wordrava_analyze_document_latency",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی زمان دریافت HTML."
+  },
+  {
+    "operation": "wordrava_check_dns_latency",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی زمان DNS."
+  },
+  {
+    "operation": "wordrava_check_tcp_latency",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی زمان اتصال TCP."
+  },
+  {
+    "operation": "wordrava_check_tls_latency",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی TLS Handshake."
+  },
+  {
+    "operation": "wordrava_check_http_headers",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "دریافت HTTP Headers."
+  },
+  {
+    "operation": "wordrava_check_http_protocol",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تشخیص HTTP/1.1، HTTP/2 و HTTP/3."
+  },
+  {
+    "operation": "wordrava_check_alpn",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی پروتکل مذاکره‌شده TLS."
+  },
+  {
+    "operation": "wordrava_check_ssl",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی گواهی و TLS."
+  },
+  {
+    "operation": "wordrava_check_redirect_chain",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی Redirect Chain."
+  },
+  {
+    "operation": "wordrava_check_server_response",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی پاسخ سرور."
+  },
+  {
+    "operation": "wordrava_diagnose_timeout",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تشخیص Timeout و مرحله احتمالی وقوع."
+  },
+  {
+    "operation": "wordrava_check_site_availability",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی دسترسی عمومی سایت."
+  },
+  {
+    "operation": "wordrava_check_asset_availability",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی دسترسی Assetها."
+  },
+  {
+    "operation": "wordrava_check_server_compression",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی Gzip و Brotli."
+  },
+  {
+    "operation": "wordrava_check_cache_headers",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی Cache-Control، Expires و ETag."
+  },
+  {
+    "operation": "wordrava_check_cdn_status",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی وضعیت CDN قابل‌شناسایی."
+  },
+  {
+    "operation": "wordrava_check_hosting_limits",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی محدودیت‌های قابل‌مشاهده هاست."
+  },
+  {
+    "operation": "wordrava_get_network_waterfall",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "دریافت Network Waterfall."
+  },
+  {
+    "operation": "wordrava_get_network_dependency_tree",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "دریافت زنجیره وابستگی درخواست‌ها."
+  },
+  {
+    "operation": "wordrava_resource_inventory",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "فهرست منابع صفحه."
+  },
+  {
+    "operation": "wordrava_get_resource_timings",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "دریافت زمان‌بندی منابع."
+  },
+  {
+    "operation": "wordrava_analyze_render_blocking",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تحلیل منابع مسدودکننده رندر."
+  },
+  {
+    "operation": "wordrava_analyze_unused_css",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی CSS Coverage."
+  },
+  {
+    "operation": "wordrava_analyze_unused_js",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی JS Coverage."
+  },
+  {
+    "operation": "wordrava_analyze_duplicate_js",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بررسی JS تکراری."
+  },
+  {
+    "operation": "wordrava_analyze_main_thread",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تحلیل Main Thread."
+  },
+  {
+    "operation": "wordrava_analyze_long_tasks",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تحلیل Long Taskها."
+  },
+  {
+    "operation": "wordrava_analyze_animations",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "شناسایی انیمیشن‌های سنگین."
+  },
+  {
+    "operation": "wordrava_analyze_forced_reflow",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تحلیل Forced Reflow."
+  },
+  {
+    "operation": "wordrava_analyze_dom_size",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تحلیل اندازه DOM."
+  },
+  {
+    "operation": "wordrava_analyze_third_party_scripts",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تحلیل منابع شخص ثالث."
+  },
+  {
+    "operation": "wordrava_analyze_font_loading",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تحلیل بارگذاری فونت‌ها."
+  },
+  {
+    "operation": "wordrava_analyze_image_sizes",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تحلیل اندازه تصاویر."
+  },
+  {
+    "operation": "wordrava_generate_critical_css",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تولید Critical CSS."
+  },
+  {
+    "operation": "wordrava_preview_critical_css",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "پیش‌نمایش Critical CSS."
+  },
+  {
+    "operation": "wordrava_apply_critical_css",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "اعمال پس از اعتبارسنجی."
+  },
+  {
+    "operation": "wordrava_manage_asset_loading",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "مدیریت بارگذاری Assetها."
+  },
+  {
+    "operation": "wordrava_manage_conditional_assets",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بارگذاری شرطی منابع."
+  },
+  {
+    "operation": "wordrava_manage_script_strategy",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "مدیریت Defer و Async براساس وابستگی."
+  },
+  {
+    "operation": "wordrava_optimize_images",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بهینه‌سازی تصاویر."
+  },
+  {
+    "operation": "wordrava_generate_responsive_images",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تولید نسخه‌های Responsive."
+  },
+  {
+    "operation": "wordrava_optimize_hero_image",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بهینه‌سازی Hero."
+  },
+  {
+    "operation": "wordrava_manage_image_preload",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "مدیریت Preload تصاویر."
+  },
+  {
+    "operation": "wordrava_manage_fetch_priority",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "مدیریت اولویت دریافت منابع."
+  },
+  {
+    "operation": "wordrava_manage_lazy_loading",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "مدیریت Lazy Loading."
+  },
+  {
+    "operation": "wordrava_optimize_fonts",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بهینه‌سازی فونت‌ها."
+  },
+  {
+    "operation": "wordrava_manage_font_preload",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "مدیریت Font Preload."
+  },
+  {
+    "operation": "wordrava_optimize_animations",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بهینه‌سازی انیمیشن‌ها."
+  },
+  {
+    "operation": "wordrava_cache_status",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "وضعیت Cache."
+  },
+  {
+    "operation": "wordrava_purge_cache",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "پاک‌سازی Cache."
+  },
+  {
+    "operation": "wordrava_manage_cache",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "مدیریت Cacheهای پشتیبانی‌شده."
+  },
+  {
+    "operation": "wordrava_manage_public_asset_cache",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "مدیریت کش منابع عمومی."
+  },
+  {
+    "operation": "wordrava_performance_baseline",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "ثبت وضعیت پایه."
+  },
+  {
+    "operation": "wordrava_performance_comparison",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "مقایسه قبل و بعد."
+  },
+  {
+    "operation": "wordrava_performance_regression_test",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "تشخیص افت عملکرد."
+  },
+  {
+    "operation": "wordrava_preview_optimization",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "پیش‌نمایش بهینه‌سازی."
+  },
+  {
+    "operation": "wordrava_apply_safe_optimization",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "اعمال بهینه‌سازی تأییدشده."
+  },
+  {
+    "operation": "wordrava_rollback_optimization",
+    "section": "۱۳. Performance, Network & Hosting Diagnostics",
+    "requirement": "بازگردانی بهینه‌سازی ناموفق."
+  },
+  {
+    "operation": "wordrava_get_seo",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "دریافت اطلاعات SEO."
+  },
+  {
+    "operation": "wordrava_update_seo",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "تغییر SEO."
+  },
+  {
+    "operation": "wordrava_seo_audit",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "بررسی SEO."
+  },
+  {
+    "operation": "wordrava_bulk_update_seo",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "تغییر گروهی."
+  },
+  {
+    "operation": "wordrava_set_focus_keyphrase",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "تعیین Focus Keyphrase."
+  },
+  {
+    "operation": "wordrava_get_focus_keyphrase",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "دریافت Focus Keyphrase."
+  },
+  {
+    "operation": "wordrava_get_global_seo",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "دریافت تنظیمات عمومی."
+  },
+  {
+    "operation": "wordrava_update_global_seo",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "تغییر تنظیمات عمومی."
+  },
+  {
+    "operation": "wordrava_update_meta_title",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "تغییر Meta Title."
+  },
+  {
+    "operation": "wordrava_update_meta_description",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "تغییر Description."
+  },
+  {
+    "operation": "wordrava_update_open_graph",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "مدیریت Open Graph."
+  },
+  {
+    "operation": "wordrava_update_social_metadata",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "مدیریت Social Metadata."
+  },
+  {
+    "operation": "wordrava_set_canonical",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "تعیین Canonical."
+  },
+  {
+    "operation": "wordrava_set_robots_meta",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "مدیریت Robots Meta."
+  },
+  {
+    "operation": "wordrava_manage_schema",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "مدیریت Schema Markup."
+  },
+  {
+    "operation": "wordrava_validate_schema",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "اعتبارسنجی Structured Data."
+  },
+  {
+    "operation": "wordrava_manage_organization_schema",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "مدیریت Organization Schema."
+  },
+  {
+    "operation": "wordrava_manage_author_schema",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "مدیریت Author Schema."
+  },
+  {
+    "operation": "wordrava_manage_schema_aggregation",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "مدیریت Schema Aggregation."
+  },
+  {
+    "operation": "wordrava_get_sitemap",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "دریافت Sitemap."
+  },
+  {
+    "operation": "wordrava_manage_sitemap",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "مدیریت Sitemap."
+  },
+  {
+    "operation": "wordrava_validate_sitemap",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "بررسی صحت Sitemap."
+  },
+  {
+    "operation": "wordrava_get_robots",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "دریافت robots.txt."
+  },
+  {
+    "operation": "wordrava_manage_robots",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "مدیریت robots.txt."
+  },
+  {
+    "operation": "wordrava_list_redirects",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "دریافت Redirectها."
+  },
+  {
+    "operation": "wordrava_create_redirect",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "ایجاد Redirect."
+  },
+  {
+    "operation": "wordrava_update_redirect",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "تغییر Redirect."
+  },
+  {
+    "operation": "wordrava_delete_redirect",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "حذف Redirect."
+  },
+  {
+    "operation": "wordrava_manage_redirects",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "مدیریت Redirectها."
+  },
+  {
+    "operation": "wordrava_audit_redirects",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "بررسی Redirect Loop و Chain."
+  },
+  {
+    "operation": "wordrava_audit_internal_links",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "بررسی لینک‌های داخلی."
+  },
+  {
+    "operation": "wordrava_audit_hreflang",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "بررسی Hreflang."
+  },
+  {
+    "operation": "wordrava_audit_canonical",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "بررسی Canonical."
+  },
+  {
+    "operation": "wordrava_audit_heading_structure",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "بررسی H1 تا H6."
+  },
+  {
+    "operation": "wordrava_audit_image_alt",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "بررسی Alt تصاویر."
+  },
+  {
+    "operation": "wordrava_detect_duplicate_metadata",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "شناسایی Metadata تکراری."
+  },
+  {
+    "operation": "wordrava_detect_thin_content",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "شناسایی صفحات کم‌محتوا."
+  },
+  {
+    "operation": "wordrava_detect_orphan_pages",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "شناسایی صفحات بدون لینک داخلی."
+  },
+  {
+    "operation": "wordrava_detect_indexing_issues",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "شناسایی مشکلات Indexing."
+  },
+  {
+    "operation": "wordrava_manage_cornerstone_content",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "مدیریت Cornerstone."
+  },
+  {
+    "operation": "wordrava_get_seo_scores",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "دریافت SEO Score."
+  },
+  {
+    "operation": "wordrava_get_readability_scores",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "دریافت Readability Score."
+  },
+  {
+    "operation": "wordrava_manage_special_page_seo",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "SEO صفحات سیستمی."
+  },
+  {
+    "operation": "wordrava_google_search_console",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "اتصال مجاز Search Console."
+  },
+  {
+    "operation": "wordrava_get_search_performance",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "دریافت عملکرد جستجو."
+  },
+  {
+    "operation": "wordrava_inspect_url_indexing",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "بررسی Indexing URL."
+  },
+  {
+    "operation": "wordrava_submit_sitemap",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "ثبت Sitemap با مجوز."
+  },
+  {
+    "operation": "wordrava_google_analytics",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "اتصال Google Analytics."
+  },
+  {
+    "operation": "wordrava_get_analytics_report",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "دریافت گزارش Analytics."
+  },
+  {
+    "operation": "wordrava_manage_conversion_tracking",
+    "section": "۱۴. Advanced SEO Management",
+    "requirement": "مدیریت Conversion Tracking."
+  },
+  {
+    "operation": "wordrava_get_cookie_consent_settings",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "دریافت تنظیمات رضایت."
+  },
+  {
+    "operation": "wordrava_update_cookie_consent_settings",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "تغییر کنترل‌شده تنظیمات."
+  },
+  {
+    "operation": "wordrava_get_cookie_documents",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "دریافت اسناد کوکی."
+  },
+  {
+    "operation": "wordrava_create_cookie_document",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "ایجاد سند Native."
+  },
+  {
+    "operation": "wordrava_update_cookie_document",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "تغییر سند."
+  },
+  {
+    "operation": "wordrava_link_cookie_documents",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "اتصال سند به Banner."
+  },
+  {
+    "operation": "wordrava_get_consent_banner",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "دریافت تنظیمات Banner."
+  },
+  {
+    "operation": "wordrava_manage_consent_banner",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "مدیریت Banner."
+  },
+  {
+    "operation": "wordrava_manage_consent_translations",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "ترجمه Banner."
+  },
+  {
+    "operation": "wordrava_get_cookie_categories",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "دریافت دسته‌بندی کوکی‌ها."
+  },
+  {
+    "operation": "wordrava_audit_cookie_banner",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "بررسی Banner."
+  },
+  {
+    "operation": "wordrava_validate_consent_links",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "اعتبارسنجی لینک اسناد."
+  },
+  {
+    "operation": "wordrava_test_consent_behavior",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "تست رفتار Consent."
+  },
+  {
+    "operation": "wordrava_test_consent_accept",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "تست Accept."
+  },
+  {
+    "operation": "wordrava_test_consent_reject",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "تست Reject."
+  },
+  {
+    "operation": "wordrava_test_consent_preferences",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "تست Preferences."
+  },
+  {
+    "operation": "wordrava_audit_cookie_scripts",
+    "section": "۱۵. Complianz & Cookie Consent",
+    "requirement": "بررسی اسکریپت‌های مشروط به رضایت."
+  },
+  {
+    "operation": "wordrava_agentic_browsing_audit",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "بررسی آمادگی برای AI Agentها."
+  },
+  {
+    "operation": "wordrava_accessibility_tree_audit",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "بررسی Accessibility Tree."
+  },
+  {
+    "operation": "wordrava_get_accessibility_tree",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "دریافت Accessibility Tree."
+  },
+  {
+    "operation": "wordrava_detect_empty_links",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "شناسایی لینک‌های خالی."
+  },
+  {
+    "operation": "wordrava_audit_accessible_names",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "بررسی Accessible Name."
+  },
+  {
+    "operation": "wordrava_manage_aria_attributes",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "مدیریت ARIA معتبر."
+  },
+  {
+    "operation": "wordrava_audit_keyboard_navigation",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "بررسی ناوبری کیبورد."
+  },
+  {
+    "operation": "wordrava_audit_focus_management",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "بررسی Focus."
+  },
+  {
+    "operation": "wordrava_audit_color_contrast",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "بررسی کنتراست."
+  },
+  {
+    "operation": "wordrava_audit_viewport",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "بررسی Viewport و Zoom."
+  },
+  {
+    "operation": "wordrava_audit_touch_targets",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "بررسی ابعاد عناصر لمسی."
+  },
+  {
+    "operation": "wordrava_get_ard_manifest",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "دریافت ARD Manifest."
+  },
+  {
+    "operation": "wordrava_create_ard_manifest",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "تولید Manifest."
+  },
+  {
+    "operation": "wordrava_update_ard_manifest",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "به‌روزرسانی Manifest."
+  },
+  {
+    "operation": "wordrava_validate_ard_manifest",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "اعتبارسنجی Schema."
+  },
+  {
+    "operation": "wordrava_publish_ard_manifest",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "انتشار Manifest در مسیر استاندارد."
+  },
+  {
+    "operation": "wordrava_manage_well_known_resources",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "مدیریت منابع عمومی `.well-known`."
+  },
+  {
+    "operation": "wordrava_get_llms_txt",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "دریافت llms.txt."
+  },
+  {
+    "operation": "wordrava_generate_llms_txt",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "تولید llms.txt."
+  },
+  {
+    "operation": "wordrava_manage_llms_txt",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "مدیریت llms.txt."
+  },
+  {
+    "operation": "wordrava_validate_llms_txt",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "اعتبارسنجی llms.txt."
+  },
+  {
+    "operation": "wordrava_discover_webmcp_tools",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "شناسایی WebMCP Tools."
+  },
+  {
+    "operation": "wordrava_manage_webmcp_tools",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "مدیریت ابزارهای عمومی WebMCP."
+  },
+  {
+    "operation": "wordrava_validate_webmcp",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "اعتبارسنجی WebMCP."
+  },
+  {
+    "operation": "wordrava_test_webmcp_tool",
+    "section": "۱۶. Accessibility & Agentic Browsing",
+    "requirement": "تست کنترل‌شده ابزار عمومی."
+  },
+  {
+    "operation": "wordrava_list_files",
+    "section": "۱۷. Secure File Management",
+    "requirement": "دریافت فهرست فایل‌های مجاز."
+  },
+  {
+    "operation": "wordrava_get_file_info",
+    "section": "۱۷. Secure File Management",
+    "requirement": "دریافت Metadata فایل."
+  },
+  {
+    "operation": "wordrava_read_file",
+    "section": "۱۷. Secure File Management",
+    "requirement": "خواندن فایل."
+  },
+  {
+    "operation": "wordrava_search_files",
+    "section": "۱۷. Secure File Management",
+    "requirement": "جستجو در فایل‌ها."
+  },
+  {
+    "operation": "wordrava_get_file_outline",
+    "section": "۱۷. Secure File Management",
+    "requirement": "دریافت ساختار فایل."
+  },
+  {
+    "operation": "wordrava_edit_file",
+    "section": "۱۷. Secure File Management",
+    "requirement": "اصلاح بخش مشخص."
+  },
+  {
+    "operation": "wordrava_write_file",
+    "section": "۱۷. Secure File Management",
+    "requirement": "نوشتن فایل در مسیر مجاز."
+  },
+  {
+    "operation": "wordrava_create_file",
+    "section": "۱۷. Secure File Management",
+    "requirement": "ایجاد فایل."
+  },
+  {
+    "operation": "wordrava_delete_file",
+    "section": "۱۷. Secure File Management",
+    "requirement": "حذف کنترل‌شده."
+  },
+  {
+    "operation": "wordrava_rename_file",
+    "section": "۱۷. Secure File Management",
+    "requirement": "تغییر نام فایل."
+  },
+  {
+    "operation": "wordrava_move_file",
+    "section": "۱۷. Secure File Management",
+    "requirement": "انتقال فایل."
+  },
+  {
+    "operation": "wordrava_copy_file",
+    "section": "۱۷. Secure File Management",
+    "requirement": "کپی فایل."
+  },
+  {
+    "operation": "wordrava_download_file",
+    "section": "۱۷. Secure File Management",
+    "requirement": "دریافت فایل مجاز."
+  },
+  {
+    "operation": "wordrava_upload_file",
+    "section": "۱۷. Secure File Management",
+    "requirement": "آپلود فایل معتبر."
+  },
+  {
+    "operation": "wordrava_create_directory",
+    "section": "۱۷. Secure File Management",
+    "requirement": "ایجاد پوشه مجاز."
+  },
+  {
+    "operation": "wordrava_list_directories",
+    "section": "۱۷. Secure File Management",
+    "requirement": "دریافت پوشه‌ها."
+  },
+  {
+    "operation": "wordrava_validate_php",
+    "section": "۱۷. Secure File Management",
+    "requirement": "بررسی Syntax PHP."
+  },
+  {
+    "operation": "wordrava_validate_json",
+    "section": "۱۷. Secure File Management",
+    "requirement": "اعتبارسنجی JSON."
+  },
+  {
+    "operation": "wordrava_validate_javascript",
+    "section": "۱۷. Secure File Management",
+    "requirement": "اعتبارسنجی JS."
+  },
+  {
+    "operation": "wordrava_create_file_backup",
+    "section": "۱۷. Secure File Management",
+    "requirement": "Backup فایل."
+  },
+  {
+    "operation": "wordrava_restore_file_backup",
+    "section": "۱۷. Secure File Management",
+    "requirement": "بازیابی فایل."
+  },
+  {
+    "operation": "wordrava_compare_files",
+    "section": "۱۷. Secure File Management",
+    "requirement": "مقایسه فایل‌ها."
+  },
+  {
+    "operation": "wordrava_check_file_permissions",
+    "section": "۱۷. Secure File Management",
+    "requirement": "بررسی Permission."
+  },
+  {
+    "operation": "wordrava_get_public_resource",
+    "section": "۱۷. Secure File Management",
+    "requirement": "دریافت فایل عمومی."
+  },
+  {
+    "operation": "wordrava_publish_public_resource",
+    "section": "۱۷. Secure File Management",
+    "requirement": "انتشار فایل عمومی غیر اجرایی."
+  },
+  {
+    "operation": "wordrava_validate_public_resource",
+    "section": "۱۷. Secure File Management",
+    "requirement": "بررسی HTTP Status و Content-Type."
+  },
+  {
+    "operation": "wordrava_run_wp_cli",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "اجرای دستورات Allowlist شده WP-CLI."
+  },
+  {
+    "operation": "wordrava_list_supported_cli_commands",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "دریافت دستورات مجاز."
+  },
+  {
+    "operation": "wordrava_list_database_tables",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "شناسایی جدول‌های مجاز."
+  },
+  {
+    "operation": "wordrava_describe_table",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "دریافت Schema جدول."
+  },
+  {
+    "operation": "wordrava_database_query",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "عملیات محدود و مجاز دیتابیس."
+  },
+  {
+    "operation": "wordrava_database_dry_run",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "پیش‌نمایش عملیات دیتابیس."
+  },
+  {
+    "operation": "wordrava_database_backup",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "تهیه Backup کنترل‌شده."
+  },
+  {
+    "operation": "wordrava_database_restore",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "بازیابی Backup."
+  },
+  {
+    "operation": "wordrava_database_health",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "بررسی سلامت دیتابیس."
+  },
+  {
+    "operation": "wordrava_get_option",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "دریافت Option مجاز."
+  },
+  {
+    "operation": "wordrava_list_options",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "فهرست Optionهای قابل‌دسترسی."
+  },
+  {
+    "operation": "wordrava_update_option",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "تغییر Option معتبر."
+  },
+  {
+    "operation": "wordrava_patch_option",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "اصلاح Nested Option."
+  },
+  {
+    "operation": "wordrava_compare_option_values",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "مقایسه مقادیر Option."
+  },
+  {
+    "operation": "wordrava_backup_option",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "Backup مقدار Option."
+  },
+  {
+    "operation": "wordrava_restore_option",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "بازیابی Option."
+  },
+  {
+    "operation": "wordrava_search_replace_database",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "Search & Replace ساختاریافته."
+  },
+  {
+    "operation": "wordrava_preview_search_replace",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "Dry Run جایگزینی."
+  },
+  {
+    "operation": "wordrava_analyze_autoload_options",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "بررسی Autoload Options."
+  },
+  {
+    "operation": "wordrava_analyze_database_size",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "بررسی حجم دیتابیس."
+  },
+  {
+    "operation": "wordrava_optimize_database",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "بهینه‌سازی کنترل‌شده دیتابیس."
+  },
+  {
+    "operation": "wordrava_manage_transients",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "مدیریت Transientها."
+  },
+  {
+    "operation": "wordrava_clear_expired_transients",
+    "section": "۱۸. Database & WP-CLI",
+    "requirement": "حذف Transientهای منقضی."
+  },
+  {
+    "operation": "wordrava_list_themes",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "دریافت قالب‌ها."
+  },
+  {
+    "operation": "wordrava_get_theme_info",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "اطلاعات قالب."
+  },
+  {
+    "operation": "wordrava_search_themes",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "جستجوی قالب."
+  },
+  {
+    "operation": "wordrava_install_theme_zip",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "نصب یا Upgrade کنترل‌شده ZIP."
+  },
+  {
+    "operation": "wordrava_install_repository_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "نصب از Repository."
+  },
+  {
+    "operation": "wordrava_activate_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "فعال‌سازی."
+  },
+  {
+    "operation": "wordrava_update_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "به‌روزرسانی."
+  },
+  {
+    "operation": "wordrava_delete_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "حذف کنترل‌شده."
+  },
+  {
+    "operation": "wordrava_create_child_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "ساخت Child Theme."
+  },
+  {
+    "operation": "wordrava_create_draft_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "ایجاد Draft Theme."
+  },
+  {
+    "operation": "wordrava_create_classic_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "ساخت قالب Classic."
+  },
+  {
+    "operation": "wordrava_create_block_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "ساخت Block Theme."
+  },
+  {
+    "operation": "wordrava_get_draft_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "دریافت Draft."
+  },
+  {
+    "operation": "wordrava_edit_draft_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "ویرایش Draft."
+  },
+  {
+    "operation": "wordrava_preview_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "پیش‌نمایش."
+  },
+  {
+    "operation": "wordrava_validate_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "بررسی قالب."
+  },
+  {
+    "operation": "wordrava_test_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "تست قالب."
+  },
+  {
+    "operation": "wordrava_publish_draft_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "انتشار کنترل‌شده."
+  },
+  {
+    "operation": "wordrava_delete_draft_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "حذف Draft."
+  },
+  {
+    "operation": "wordrava_rollback_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "بازگردانی قالب قبلی."
+  },
+  {
+    "operation": "wordrava_export_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "Export قالب."
+  },
+  {
+    "operation": "wordrava_import_theme",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "Import قالب."
+  },
+  {
+    "operation": "wordrava_manage_theme_json",
+    "section": "۱۹. Theme Development & Deployment",
+    "requirement": "مدیریت theme.json."
+  },
+  {
+    "operation": "wordrava_list_plugins",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "دریافت افزونه‌ها."
+  },
+  {
+    "operation": "wordrava_get_plugin_info",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "دریافت اطلاعات افزونه."
+  },
+  {
+    "operation": "wordrava_search_plugins",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "جستجوی افزونه."
+  },
+  {
+    "operation": "wordrava_install_repository_plugin",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "نصب از Repository."
+  },
+  {
+    "operation": "wordrava_stage_package",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "آماده‌سازی بسته."
+  },
+  {
+    "operation": "wordrava_inspect_plugin_zip",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "اعتبارسنجی ZIP."
+  },
+  {
+    "operation": "wordrava_install_plugin_zip",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "نصب بسته تأییدشده."
+  },
+  {
+    "operation": "wordrava_activate_plugin",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "فعال‌سازی."
+  },
+  {
+    "operation": "wordrava_deactivate_plugin",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "غیرفعال‌سازی."
+  },
+  {
+    "operation": "wordrava_update_plugin",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "به‌روزرسانی."
+  },
+  {
+    "operation": "wordrava_upgrade_plugin_zip",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "Upgrade از ZIP."
+  },
+  {
+    "operation": "wordrava_delete_plugin",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "حذف افزونه."
+  },
+  {
+    "operation": "wordrava_rollback_plugin",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "بازگردانی نسخه قبلی."
+  },
+  {
+    "operation": "wordrava_check_plugin_compatibility",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "بررسی سازگاری."
+  },
+  {
+    "operation": "wordrava_check_plugin_dependencies",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "بررسی وابستگی‌ها."
+  },
+  {
+    "operation": "wordrava_check_updates",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "دریافت Updateهای موجود."
+  },
+  {
+    "operation": "wordrava_update_core",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "به‌روزرسانی WordPress Core."
+  },
+  {
+    "operation": "wordrava_verify_checksums",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "بررسی Checksum."
+  },
+  {
+    "operation": "wordrava_site_health",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "بررسی Site Health."
+  },
+  {
+    "operation": "wordrava_get_environment_info",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "دریافت اطلاعات محیط."
+  },
+  {
+    "operation": "wordrava_read_error_logs",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "دریافت Logهای مجاز."
+  },
+  {
+    "operation": "wordrava_get_recent_errors",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "دریافت خطاهای اخیر."
+  },
+  {
+    "operation": "wordrava_list_cron_events",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "دریافت Cron Events."
+  },
+  {
+    "operation": "wordrava_manage_cron",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "مدیریت Cronهای مجاز."
+  },
+  {
+    "operation": "wordrava_run_cron_event",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "اجرای Cron مشخص و مجاز."
+  },
+  {
+    "operation": "wordrava_maintenance_mode",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "مدیریت Maintenance Mode."
+  },
+  {
+    "operation": "wordrava_create_site_backup",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "پشتیبان‌گیری سایت."
+  },
+  {
+    "operation": "wordrava_list_site_backups",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "دریافت Backupها."
+  },
+  {
+    "operation": "wordrava_verify_site_backup",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "اعتبارسنجی Backup."
+  },
+  {
+    "operation": "wordrava_restore_site_backup",
+    "section": "۲۰. Plugin Management & Maintenance",
+    "requirement": "بازیابی با تأیید صریح."
+  },
+  {
+    "operation": "wordrava_list_media",
+    "section": "۲۱. Media Library",
+    "requirement": "دریافت Media با Pagination."
+  },
+  {
+    "operation": "wordrava_search_media",
+    "section": "۲۱. Media Library",
+    "requirement": "جستجوی پیشرفته."
+  },
+  {
+    "operation": "wordrava_get_media",
+    "section": "۲۱. Media Library",
+    "requirement": "دریافت Attachment."
+  },
+  {
+    "operation": "wordrava_get_media_metadata",
+    "section": "۲۱. Media Library",
+    "requirement": "دریافت Metadata."
+  },
+  {
+    "operation": "wordrava_upload_media",
+    "section": "۲۱. Media Library",
+    "requirement": "آپلود رسانه."
+  },
+  {
+    "operation": "wordrava_import_media_url",
+    "section": "۲۱. Media Library",
+    "requirement": "Import از URL مجاز."
+  },
+  {
+    "operation": "wordrava_bulk_upload_media",
+    "section": "۲۱. Media Library",
+    "requirement": "آپلود گروهی."
+  },
+  {
+    "operation": "wordrava_update_media",
+    "section": "۲۱. Media Library",
+    "requirement": "تغییر Metadata."
+  },
+  {
+    "operation": "wordrava_update_media_alt",
+    "section": "۲۱. Media Library",
+    "requirement": "تغییر Alt Text."
+  },
+  {
+    "operation": "wordrava_bulk_update_media_alt",
+    "section": "۲۱. Media Library",
+    "requirement": "تغییر گروهی Alt."
+  },
+  {
+    "operation": "wordrava_replace_media",
+    "section": "۲۱. Media Library",
+    "requirement": "جایگزینی رسانه."
+  },
+  {
+    "operation": "wordrava_delete_media",
+    "section": "۲۱. Media Library",
+    "requirement": "حذف پس از بررسی وابستگی."
+  },
+  {
+    "operation": "wordrava_find_media_usage",
+    "section": "۲۱. Media Library",
+    "requirement": "شناسایی محل استفاده تصویر."
+  },
+  {
+    "operation": "wordrava_find_unused_media",
+    "section": "۲۱. Media Library",
+    "requirement": "شناسایی موارد احتمالی بلااستفاده."
+  },
+  {
+    "operation": "wordrava_find_duplicate_media",
+    "section": "۲۱. Media Library",
+    "requirement": "شناسایی موارد تکراری."
+  },
+  {
+    "operation": "wordrava_regenerate_thumbnails",
+    "section": "۲۱. Media Library",
+    "requirement": "بازسازی Thumbnail."
+  },
+  {
+    "operation": "wordrava_get_image_variants",
+    "section": "۲۱. Media Library",
+    "requirement": "دریافت نسخه‌های تصویر."
+  },
+  {
+    "operation": "wordrava_generate_image_variant",
+    "section": "۲۱. Media Library",
+    "requirement": "تولید نسخه تصویر."
+  },
+  {
+    "operation": "wordrava_convert_webp",
+    "section": "۲۱. Media Library",
+    "requirement": "تولید WebP."
+  },
+  {
+    "operation": "wordrava_convert_avif",
+    "section": "۲۱. Media Library",
+    "requirement": "تولید AVIF."
+  },
+  {
+    "operation": "wordrava_compress_media",
+    "section": "۲۱. Media Library",
+    "requirement": "فشرده‌سازی کنترل‌شده."
+  },
+  {
+    "operation": "wordrava_crop_image",
+    "section": "۲۱. Media Library",
+    "requirement": "Crop با حفظ تصویر اصلی."
+  },
+  {
+    "operation": "wordrava_resize_image",
+    "section": "۲۱. Media Library",
+    "requirement": "Resize."
+  },
+  {
+    "operation": "wordrava_restore_original_media",
+    "section": "۲۱. Media Library",
+    "requirement": "بازیابی نسخه اصلی."
+  },
+  {
+    "operation": "wordrava_search_stock_images",
+    "section": "۲۱. Media Library",
+    "requirement": "جستجوی تصویر با مجوز استفاده معتبر."
+  },
+  {
+    "operation": "wordrava_validate_media_url",
+    "section": "۲۱. Media Library",
+    "requirement": "بررسی URL و Content-Type."
+  },
+  {
+    "operation": "wordrava_get_media_storage_usage",
+    "section": "۲۱. Media Library",
+    "requirement": "بررسی مصرف فضای رسانه."
+  },
+  {
+    "operation": "wordrava_list_forms",
+    "section": "۲۲. Forms Management",
+    "requirement": "دریافت فرم‌ها."
+  },
+  {
+    "operation": "wordrava_get_form",
+    "section": "۲۲. Forms Management",
+    "requirement": "دریافت فرم."
+  },
+  {
+    "operation": "wordrava_create_form",
+    "section": "۲۲. Forms Management",
+    "requirement": "ایجاد فرم."
+  },
+  {
+    "operation": "wordrava_update_form",
+    "section": "۲۲. Forms Management",
+    "requirement": "ویرایش فرم."
+  },
+  {
+    "operation": "wordrava_clone_form",
+    "section": "۲۲. Forms Management",
+    "requirement": "تکثیر فرم."
+  },
+  {
+    "operation": "wordrava_delete_form",
+    "section": "۲۲. Forms Management",
+    "requirement": "حذف کنترل‌شده."
+  },
+  {
+    "operation": "wordrava_manage_form_fields",
+    "section": "۲۲. Forms Management",
+    "requirement": "مدیریت فیلدها."
+  },
+  {
+    "operation": "wordrava_add_form_field",
+    "section": "۲۲. Forms Management",
+    "requirement": "افزودن فیلد."
+  },
+  {
+    "operation": "wordrava_update_form_field",
+    "section": "۲۲. Forms Management",
+    "requirement": "تغییر فیلد."
+  },
+  {
+    "operation": "wordrava_remove_form_field",
+    "section": "۲۲. Forms Management",
+    "requirement": "حذف فیلد."
+  },
+  {
+    "operation": "wordrava_manage_form_notifications",
+    "section": "۲۲. Forms Management",
+    "requirement": "مدیریت Notification."
+  },
+  {
+    "operation": "wordrava_manage_form_validation",
+    "section": "۲۲. Forms Management",
+    "requirement": "مدیریت Validation."
+  },
+  {
+    "operation": "wordrava_manage_form_confirmation",
+    "section": "۲۲. Forms Management",
+    "requirement": "تنظیم پیام تأیید."
+  },
+  {
+    "operation": "wordrava_manage_form_integrations",
+    "section": "۲۲. Forms Management",
+    "requirement": "مدیریت Integrationها."
+  },
+  {
+    "operation": "wordrava_embed_form",
+    "section": "۲۲. Forms Management",
+    "requirement": "قرار دادن فرم در صفحه."
+  },
+  {
+    "operation": "wordrava_test_form",
+    "section": "۲۲. Forms Management",
+    "requirement": "تست کنترل‌شده."
+  },
+  {
+    "operation": "wordrava_list_form_submissions",
+    "section": "۲۲. Forms Management",
+    "requirement": "دریافت مجاز Submissionها."
+  },
+  {
+    "operation": "wordrava_export_form_submissions",
+    "section": "۲۲. Forms Management",
+    "requirement": "Export مجاز."
+  },
+  {
+    "operation": "wordrava_manage_form_spam_protection",
+    "section": "۲۲. Forms Management",
+    "requirement": "مدیریت Anti-Spam."
+  },
+  {
+    "operation": "wordrava_list_job_openings",
+    "section": "۲۳. Recruitment Management",
+    "requirement": "دریافت فرصت‌های شغلی."
+  },
+  {
+    "operation": "wordrava_get_job",
+    "section": "۲۳. Recruitment Management",
+    "requirement": "دریافت موقعیت شغلی."
+  },
+  {
+    "operation": "wordrava_create_job",
+    "section": "۲۳. Recruitment Management",
+    "requirement": "ایجاد فرصت شغلی."
+  },
+  {
+    "operation": "wordrava_update_job",
+    "section": "۲۳. Recruitment Management",
+    "requirement": "ویرایش فرصت شغلی."
+  },
+  {
+    "operation": "wordrava_publish_job",
+    "section": "۲۳. Recruitment Management",
+    "requirement": "انتشار."
+  },
+  {
+    "operation": "wordrava_close_job",
+    "section": "۲۳. Recruitment Management",
+    "requirement": "بستن فرصت شغلی."
+  },
+  {
+    "operation": "wordrava_manage_job_categories",
+    "section": "۲۳. Recruitment Management",
+    "requirement": "مدیریت دسته‌بندی‌ها."
+  },
+  {
+    "operation": "wordrava_manage_job_settings",
+    "section": "۲۳. Recruitment Management",
+    "requirement": "مدیریت تنظیمات استخدام."
+  },
+  {
+    "operation": "wordrava_manage_application_form",
+    "section": "۲۳. Recruitment Management",
+    "requirement": "مدیریت فرم استخدام."
+  },
+  {
+    "operation": "wordrava_list_job_applications",
+    "section": "۲۳. Recruitment Management",
+    "requirement": "دریافت مجاز درخواست‌ها."
+  },
+  {
+    "operation": "wordrava_get_job_application",
+    "section": "۲۳. Recruitment Management",
+    "requirement": "دریافت درخواست مشخص."
+  },
+  {
+    "operation": "wordrava_update_application_status",
+    "section": "۲۳. Recruitment Management",
+    "requirement": "تغییر وضعیت."
+  },
+  {
+    "operation": "wordrava_manage_application_notifications",
+    "section": "۲۳. Recruitment Management",
+    "requirement": "مدیریت اعلان‌ها."
+  },
+  {
+    "operation": "wordrava_translate_job_openings",
+    "section": "۲۳. Recruitment Management",
+    "requirement": "مدیریت ترجمه فرصت‌های شغلی."
+  },
+  {
+    "operation": "wordrava_list_products",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_search_products",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_product",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_create_product",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_update_product",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_delete_product",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_duplicate_product",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_bulk_update_products",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_manage_product_images",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_manage_product_categories",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_manage_product_tags",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_manage_product_attributes",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_manage_product_variations",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_manage_product_prices",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_manage_inventory",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_low_stock_products",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_list_orders",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_order",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_search_orders",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_create_order",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_update_order",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_update_order_status",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_manage_order_notes",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_manage_order_refunds",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_order_tracking",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_list_customers",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_customer",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_manage_coupons",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_manage_shipping",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_manage_shipping_zones",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_manage_tax_settings",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_payment_settings",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_update_payment_settings",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_store_reports",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_sales_report",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_inventory_report",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_store_settings",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_update_store_settings",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_manage_store_pages",
+    "section": "۲۴. WooCommerce",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_list_users",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "دریافت کاربران مجاز."
+  },
+  {
+    "operation": "wordrava_get_user",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "دریافت کاربر."
+  },
+  {
+    "operation": "wordrava_create_user",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "ایجاد کاربر."
+  },
+  {
+    "operation": "wordrava_update_user",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "ویرایش کاربر."
+  },
+  {
+    "operation": "wordrava_delete_user",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "حذف کاربر با بررسی وابستگی."
+  },
+  {
+    "operation": "wordrava_list_roles",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "دریافت نقش‌ها."
+  },
+  {
+    "operation": "wordrava_get_role",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "دریافت نقش."
+  },
+  {
+    "operation": "wordrava_manage_roles",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "مدیریت Roleها."
+  },
+  {
+    "operation": "wordrava_manage_capabilities",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "مدیریت Capabilityها."
+  },
+  {
+    "operation": "wordrava_assign_user_role",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "تخصیص Role."
+  },
+  {
+    "operation": "wordrava_get_effective_permissions",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "بررسی مجوز مؤثر."
+  },
+  {
+    "operation": "wordrava_security_audit",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "Security Audit."
+  },
+  {
+    "operation": "wordrava_audit_security_headers",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "بررسی Security Headers."
+  },
+  {
+    "operation": "wordrava_audit_user_permissions",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "بررسی مجوز کاربران."
+  },
+  {
+    "operation": "wordrava_audit_plugin_vulnerabilities",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "بررسی آسیب‌پذیری‌های شناخته‌شده."
+  },
+  {
+    "operation": "wordrava_audit_theme_vulnerabilities",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "بررسی آسیب‌پذیری قالب."
+  },
+  {
+    "operation": "wordrava_audit_file_integrity",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "بررسی یکپارچگی فایل‌ها."
+  },
+  {
+    "operation": "wordrava_audit_log",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "دریافت Audit Log."
+  },
+  {
+    "operation": "wordrava_export_audit_log",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "خروجی Audit Log."
+  },
+  {
+    "operation": "wordrava_list_comments",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "دریافت دیدگاه‌ها."
+  },
+  {
+    "operation": "wordrava_manage_comments",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "مدیریت دیدگاه‌ها."
+  },
+  {
+    "operation": "wordrava_manage_comment_moderation",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "مدیریت Moderation."
+  },
+  {
+    "operation": "wordrava_discover_site",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "شناسایی کامل Plugin، Theme، Builder، Framework، REST Route و Ability."
+  },
+  {
+    "operation": "wordrava_site_usage",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": "مصرف دقیق و باقی‌مانده Quota."
+  },
+  {
+    "operation": "wordrava_get_connection_status",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_connector_health",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_runtime_versions",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_check_version_compatibility",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_connector_capabilities",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_test_connector_connection",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_refresh_capabilities",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_queue_health",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_pending_jobs",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_failed_jobs",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_job_status",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_job_result",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_retry_job",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_request_status",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_request_history",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_approval_status",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_pending_approvals",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_site_permissions",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_site_usage",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_quota_details",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_usage_history",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_get_rate_limit_status",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_list_tenants",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_get_tenant",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_list_sites",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_get_site",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_manage_site_status",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_get_site_health",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_list_plans",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_get_plan",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_update_plan",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_get_quota_usage",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_get_job_statistics",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_get_error_statistics",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_get_operation_metrics",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_get_connector_versions",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_get_mcp_versions",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_get_capability_matrix",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_get_security_events",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_get_audit_logs",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_revoke_connection",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_admin_manage_feature_flags",
+    "section": "۲۵. Users, Permissions & Security",
+    "requirement": ""
+  },
+  {
+    "operation": "wordrava_list_revisions",
+    "section": "WPVibe feature parity",
+    "requirement": "دریافت فهرست کامل Revisionهای تاریخی هر Post و Page وردپرس، شامل ID، تاریخ، نویسنده، حجم محتوا و وضعیت.",
+    "additional_parity_requirement": "دریافت فهرست کامل Revisionهای تاریخی هر Post و Page وردپرس، شامل ID، تاریخ، نویسنده، حجم محتوا و وضعیت."
+  },
+  {
+    "operation": "wordrava_read_revision",
+    "section": "WPVibe feature parity",
+    "requirement": "خواندن محتوای کامل هر Revision تاریخی، شامل post_content، متادیتا و _elementor_data. در حال حاضر WordRava هنگام خواندن Revision تاریخی خطای content_not_found می‌دهد.",
+    "additional_parity_requirement": "خواندن محتوای کامل هر Revision تاریخی، شامل post_content، متادیتا و _elementor_data. در حال حاضر WordRava هنگام خواندن Revision تاریخی خطای content_not_found می‌دهد."
+  },
+  {
+    "operation": "wordrava_analyze_revision_history",
+    "section": "WPVibe feature parity",
+    "requirement": "بررسی تاریخچه تغییرات و شناسایی آخرین Revision سالم، زمان حذف محتوا و تعداد ویجت‌های خالی در هر نسخه.",
+    "additional_parity_requirement": "بررسی تاریخچه تغییرات و شناسایی آخرین Revision سالم، زمان حذف محتوا و تعداد ویجت‌های خالی در هر نسخه."
+  },
+  {
+    "operation": "wordrava_restore_revision_fields",
+    "section": "WPVibe feature parity",
+    "requirement": "بازیابی انتخابی فیلدهای ازدست‌رفته از Revision سالم با تطبیق Node ID و Widget Type، بدون بازگرداندن کل صفحه و بدون حذف تغییرات جدید.",
+    "additional_parity_requirement": "بازیابی انتخابی فیلدهای ازدست‌رفته از Revision سالم با تطبیق Node ID و Widget Type، بدون بازگرداندن کل صفحه و بدون حذف تغییرات جدید."
+  },
+  {
+    "operation": "wordrava_read_builder_document",
+    "section": "WPVibe feature parity",
+    "requirement": "دریافت ساختار کامل و خام Elementor JSON شامل تمام Containers، Widgets، Settings، Custom CSS، Global Bindings و Nested Elements؛ نه صرفاً فهرست محدود Nodeها.",
+    "additional_parity_requirement": "دریافت ساختار کامل و خام Elementor JSON شامل تمام Containers، Widgets، Settings، Custom CSS، Global Bindings و Nested Elements؛ نه صرفاً فهرست محدود Nodeها."
+  },
+  {
+    "operation": "wordrava_read_builder_fields",
+    "section": "WPVibe feature parity",
+    "requirement": "خواندن هم‌زمان چندین فیلد از چندین ویجت در یک درخواست، به‌جای ارسال درخواست مستقل برای هر فیلد.",
+    "additional_parity_requirement": "خواندن هم‌زمان چندین فیلد از چندین ویجت در یک درخواست، به‌جای ارسال درخواست مستقل برای هر فیلد."
+  },
+  {
+    "operation": "wordrava_set_builder_field",
+    "section": "WPVibe feature parity",
+    "requirement": "مقداردهی مستقیم فیلدهای editor، title، html و سایر فیلدهای مجاز، حتی زمانی که مقدار فعلی کاملاً خالی است. متد فعلی wordrava_patch_builder به find غیرخالی نیاز دارد.",
+    "additional_parity_requirement": "مقداردهی مستقیم فیلدهای editor، title، html و سایر فیلدهای مجاز، حتی زمانی که مقدار فعلی کاملاً خالی است. متد فعلی wordrava_patch_builder به find غیرخالی نیاز دارد."
+  },
+  {
+    "operation": "wordrava_batch_builder_update",
+    "section": "WPVibe feature parity",
+    "requirement": "تغییر هم‌زمان صدها فیلد، کنترل و ویجت یک صفحه در یک عملیات Atomic، با یک Revision و یک مرحله ذخیره‌سازی.",
+    "additional_parity_requirement": "تغییر هم‌زمان صدها فیلد، کنترل و ویجت یک صفحه در یک عملیات Atomic، با یک Revision و یک مرحله ذخیره‌سازی."
+  },
+  {
+    "operation": "wordrava_bulk_builder_update",
+    "section": "WPVibe feature parity",
+    "requirement": "اجرای اصلاحات اعتبارسنجی‌شده روی چندین صفحه در یک Batch، همراه با گزارش مستقل موفقیت یا شکست هر صفحه.",
+    "additional_parity_requirement": "اجرای اصلاحات اعتبارسنجی‌شده روی چندین صفحه در یک Batch، همراه با گزارش مستقل موفقیت یا شکست هر صفحه."
+  },
+  {
+    "operation": "wordrava_save_builder_document",
+    "section": "WPVibe feature parity",
+    "requirement": "قابلیت ذخیره کامل ساختار Elementor از مسیر Native Document Save، مشابه POST /wpvibe/v1/elementor/save-page، بدون آسیب به ساختار و تنظیمات فعلی.",
+    "additional_parity_requirement": "قابلیت ذخیره کامل ساختار Elementor از مسیر Native Document Save، مشابه POST /wpvibe/v1/elementor/save-page، بدون آسیب به ساختار و تنظیمات فعلی."
+  },
+  {
+    "operation": "wordrava_insert_builder_node",
+    "section": "WPVibe feature parity",
+    "requirement": "ایجاد ویجت یا Container همراه با تمام Settings، محتوای اولیه، CSS Classes، موقعیت و تنظیمات Responsive در همان درخواست. متد فعلی Structure فقط Insert/Move/Remove محدود دارد.",
+    "additional_parity_requirement": "ایجاد ویجت یا Container همراه با تمام Settings، محتوای اولیه، CSS Classes، موقعیت و تنظیمات Responsive در همان درخواست. متد فعلی Structure فقط Insert/Move/Remove محدود دارد."
+  },
+  {
+    "operation": "wordrava_read_post_meta",
+    "section": "WPVibe feature parity",
+    "requirement": "خواندن امن متادیتای Post، Page و Revision، شامل متادیتای محافظت‌شده موردنیاز Page Builderها مانند _elementor_data.",
+    "additional_parity_requirement": "خواندن امن متادیتای Post، Page و Revision، شامل متادیتای محافظت‌شده موردنیاز Page Builderها مانند _elementor_data."
+  },
+  {
+    "operation": "wordrava_search_post_meta",
+    "section": "WPVibe feature parity",
+    "requirement": "جست‌وجوی عبارت دقیق در متادیتا و Elementor JSON همراه با Context، تعداد نتایج و موقعیت عبارت، مشابه /wpvibe/v1/content/search.",
+    "additional_parity_requirement": "جست‌وجوی عبارت دقیق در متادیتا و Elementor JSON همراه با Context، تعداد نتایج و موقعیت عبارت، مشابه /wpvibe/v1/content/search."
+  },
+  {
+    "operation": "wordrava_read_content_range",
+    "section": "WPVibe feature parity",
+    "requirement": "خواندن بخش مشخصی از محتوای بزرگ با offset و length، بدون محدودیت ثابت ۱۰۰ هزار کاراکتری فعلی.",
+    "additional_parity_requirement": "خواندن بخش مشخصی از محتوای بزرگ با offset و length، بدون محدودیت ثابت ۱۰۰ هزار کاراکتری فعلی."
+  },
+  {
+    "operation": "wordrava_edit_content_fragment",
+    "section": "WPVibe feature parity",
+    "requirement": "جایگزینی امن و دقیق یک Fragment در Post Content، Metadata یا تنظیمات مجاز با کنترل تعداد Matchها، مشابه /wpvibe/v1/content/edit.",
+    "additional_parity_requirement": "جایگزینی امن و دقیق یک Fragment در Post Content، Metadata یا تنظیمات مجاز با کنترل تعداد Matchها، مشابه /wpvibe/v1/content/edit."
+  },
+  {
+    "operation": "wordrava_batch_content_edit",
+    "section": "WPVibe feature parity",
+    "requirement": "اجرای مجموعه‌ای از اصلاحات Fragmentها در یک درخواست، با Preview، Validation و گزارش تعداد تغییرات.",
+    "additional_parity_requirement": "اجرای مجموعه‌ای از اصلاحات Fragmentها در یک درخواست، با Preview، Validation و گزارش تعداد تغییرات."
+  },
+  {
+    "operation": "wordrava_wp_cli",
+    "section": "WPVibe feature parity",
+    "requirement": "پیاده‌سازی WP-CLI Emulator مشابه WPVibe برای اجرای فرمان‌های مجاز وردپرس از طریق Native PHP APIs؛ بدون دسترسی Shell یا اجرای PHP دلخواه.",
+    "additional_parity_requirement": "پیاده‌سازی WP-CLI Emulator مشابه WPVibe برای اجرای فرمان‌های مجاز وردپرس از طریق Native PHP APIs؛ بدون دسترسی Shell یا اجرای PHP دلخواه."
+  },
+  {
+    "operation": "wordrava_db_query",
+    "section": "WPVibe feature parity",
+    "requirement": "اجرای کوئری‌های Read-Only SELECT روی جداول مجاز وردپرس با پشتیبانی از Table Prefix، JOIN، COUNT، Aggregation، LIMIT و گزارش‌های تحلیلی. اطلاعات حساس و Credentialها باید محافظت شوند.",
+    "additional_parity_requirement": "اجرای کوئری‌های Read-Only SELECT روی جداول مجاز وردپرس با پشتیبانی از Table Prefix، JOIN، COUNT، Aggregation، LIMIT و گزارش‌های تحلیلی. اطلاعات حساس و Credentialها باید محافظت شوند."
+  },
+  {
+    "operation": "wordrava_audit_builder_content",
+    "section": "WPVibe feature parity",
+    "requirement": "اسکن کامل ساختار Elementor برای شناسایی ویجت‌های متنی خالی، Headingهای خالی، کارت‌های بدون محتوا، کانتینرهای ناقص و فیلدهای ازدست‌رفته.",
+    "additional_parity_requirement": "اسکن کامل ساختار Elementor برای شناسایی ویجت‌های متنی خالی، Headingهای خالی، کارت‌های بدون محتوا، کانتینرهای ناقص و فیلدهای ازدست‌رفته."
+  },
+  {
+    "operation": "wordrava_bulk_content_audit",
+    "section": "WPVibe feature parity",
+    "requirement": "بررسی هم‌زمان تمام صفحات منتشرشده سایت و ارائه گزارش تعداد ویجت‌ها، فیلدهای خالی، صفحات مشکل‌دار، زبان و Sectionهای آسیب‌دیده؛ بدون نیاز به صدها درخواست مستقل.",
+    "additional_parity_requirement": "بررسی هم‌زمان تمام صفحات منتشرشده سایت و ارائه گزارش تعداد ویجت‌ها، فیلدهای خالی، صفحات مشکل‌دار، زبان و Sectionهای آسیب‌دیده؛ بدون نیاز به صدها درخواست مستقل."
+  },
+  {
+    "operation": "wordrava_get_page_section_html",
+    "section": "WPVibe feature parity",
+    "requirement": "استخراج HTML یک Section یا Widget از Frontend با CSS Selector، Element ID یا Class برای بررسی دقیق DOM.",
+    "additional_parity_requirement": "استخراج HTML یک Section یا Widget از Frontend با CSS Selector، Element ID یا Class برای بررسی دقیق DOM."
+  },
+  {
+    "operation": "wordrava_get_builder_custom_css",
+    "section": "WPVibe feature parity",
+    "requirement": "خواندن CSS اختصاصی صفحات، ویجت‌های HTML، Elementor Custom CSS و Styleهای مرتبط با Page Builder.",
+    "additional_parity_requirement": "خواندن CSS اختصاصی صفحات، ویجت‌های HTML، Elementor Custom CSS و Styleهای مرتبط با Page Builder."
+  },
+  {
+    "operation": "wordrava_update_builder_custom_css",
+    "section": "WPVibe feature parity",
+    "requirement": "افزودن یا اصلاح CSS اختصاصی در محدوده یک صفحه یا Section، با پشتیبانی از Responsive Media Queries، CSS Variables، Selectors و !important. خطای unsafe_builder_fragment نباید CSS معتبر و غیرمخرب را بی‌دلیل مسدود کند.",
+    "additional_parity_requirement": "افزودن یا اصلاح CSS اختصاصی در محدوده یک صفحه یا Section، با پشتیبانی از Responsive Media Queries، CSS Variables، Selectors و !important. خطای unsafe_builder_fragment نباید CSS معتبر و غیرمخرب را بی‌دلیل مسدود کند."
+  },
+  {
+    "operation": "wordrava_update_inline_style",
+    "section": "WPVibe feature parity",
+    "requirement": "اصلاح Inline CSS تگ‌های HTML مانند H1، H2، P و Span، با CSS Sanitization مناسب و بدون مجاز کردن JavaScript یا محتوای اجرایی.",
+    "additional_parity_requirement": "اصلاح Inline CSS تگ‌های HTML مانند H1، H2، P و Span، با CSS Sanitization مناسب و بدون مجاز کردن JavaScript یا محتوای اجرایی."
+  },
+  {
+    "operation": "wordrava_discover_builder_widgets",
+    "section": "WPVibe feature parity",
+    "requirement": "دریافت فهرست کامل ویجت‌های ثبت‌شده Elementor، Elementor Pro و افزونه‌های جانبی مانند WGL Extensions.",
+    "additional_parity_requirement": "دریافت فهرست کامل ویجت‌های ثبت‌شده Elementor، Elementor Pro و افزونه‌های جانبی مانند WGL Extensions."
+  },
+  {
+    "operation": "wordrava_get_widget_schema",
+    "section": "WPVibe feature parity",
+    "requirement": "خواندن Schema واقعی Controls و Settings هر Widget، شامل نوع داده، مقدار پیش‌فرض، Responsive Controls و شرایط فعال‌سازی، مشابه /wpvibe/v1/elementor/schema.",
+    "additional_parity_requirement": "خواندن Schema واقعی Controls و Settings هر Widget، شامل نوع داده، مقدار پیش‌فرض، Responsive Controls و شرایط فعال‌سازی، مشابه /wpvibe/v1/elementor/schema."
+  },
+  {
+    "operation": "wordrava_set_builder_controls",
+    "section": "WPVibe feature parity",
+    "requirement": "توسعه کنترل‌های Elementor برای پشتیبانی از تمام Settings معتبر و ثبت‌شده ویجت‌ها، به‌خصوص Third-Party Widgets، به‌جای Allowlist محدود فعلی.",
+    "additional_parity_requirement": "توسعه کنترل‌های Elementor برای پشتیبانی از تمام Settings معتبر و ثبت‌شده ویجت‌ها، به‌خصوص Third-Party Widgets، به‌جای Allowlist محدود فعلی."
+  },
+  {
+    "operation": "wordrava_create_builder_revision",
+    "section": "WPVibe feature parity",
+    "requirement": "ایجاد Revision دائمی وردپرس قبل از هر تغییر ساختاری یا محتوایی، همراه با بازگرداندن undo_revision_id.",
+    "additional_parity_requirement": "ایجاد Revision دائمی وردپرس قبل از هر تغییر ساختاری یا محتوایی، همراه با بازگرداندن undo_revision_id."
+  },
+  {
+    "operation": "wordrava_regenerate_builder_css",
+    "section": "WPVibe feature parity",
+    "requirement": "بازسازی فایل‌های CSS تولیدشده Elementor پس از تغییر محتوا، استایل یا تنظیمات.",
+    "additional_parity_requirement": "بازسازی فایل‌های CSS تولیدشده Elementor پس از تغییر محتوا، استایل یا تنظیمات."
+  },
+  {
+    "operation": "wordrava_clear_builder_cache",
+    "section": "WPVibe feature parity",
+    "requirement": "پاک‌سازی Element Cache، Document Cache و CSS Cache مرتبط با صفحه اصلاح‌شده.",
+    "additional_parity_requirement": "پاک‌سازی Element Cache، Document Cache و CSS Cache مرتبط با صفحه اصلاح‌شده."
+  },
+  {
+    "operation": "wordrava_purge_page_cache",
+    "section": "WPVibe feature parity",
+    "requirement": "پاک‌سازی هدفمند کش صفحات تغییرکرده و پشتیبانی از افزونه‌های کش نصب‌شده مانند WP-Optimize.",
+    "additional_parity_requirement": "پاک‌سازی هدفمند کش صفحات تغییرکرده و پشتیبانی از افزونه‌های کش نصب‌شده مانند WP-Optimize."
+  },
+  {
+    "operation": "wordrava_verify_builder_update",
+    "section": "WPVibe feature parity",
+    "requirement": "بازخوانی خودکار ساختار ذخیره‌شده پس از Write و تطبیق مقادیر واقعی با تغییرات درخواستی.",
+    "additional_parity_requirement": "بازخوانی خودکار ساختار ذخیره‌شده پس از Write و تطبیق مقادیر واقعی با تغییرات درخواستی."
+  },
+  {
+    "operation": "wordrava_verify_frontend",
+    "section": "WPVibe feature parity",
+    "requirement": "بررسی HTML واقعی Frontend پس از تغییر برای اطمینان از اینکه محتوای بازیابی‌شده واقعاً در خروجی سایت وجود دارد.",
+    "additional_parity_requirement": "بررسی HTML واقعی Frontend پس از تغییر برای اطمینان از اینکه محتوای بازیابی‌شده واقعاً در خروجی سایت وجود دارد."
+  },
+  {
+    "operation": "wordrava_operation_report",
+    "section": "WPVibe feature parity",
+    "requirement": "ارائه گزارش ساختاریافته شامل تعداد فیلدهای تغییرکرده، موارد ناموفق، Revision قبل و بعد، Undo Revision ID، وضعیت Cache Invalidation و هشدارهای ذخیره‌سازی.",
+    "additional_parity_requirement": "ارائه گزارش ساختاریافته شامل تعداد فیلدهای تغییرکرده، موارد ناموفق، Revision قبل و بعد، Undo Revision ID، وضعیت Cache Invalidation و هشدارهای ذخیره‌سازی."
+  }
+]

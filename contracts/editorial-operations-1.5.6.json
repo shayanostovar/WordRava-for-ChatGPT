@@ -1,0 +1,1937 @@
+{
+  "version": "1.5.6",
+  "required_tools": [
+    "wordrava_analyze_revision_history",
+    "wordrava_audit_builder_content",
+    "wordrava_batch_builder_update",
+    "wordrava_batch_content_edit",
+    "wordrava_bulk_builder_update",
+    "wordrava_bulk_content_audit",
+    "wordrava_clear_builder_cache",
+    "wordrava_compare_revisions",
+    "wordrava_create_builder_revision",
+    "wordrava_db_query",
+    "wordrava_discover_builder_widgets",
+    "wordrava_edit_content_fragment",
+    "wordrava_get_builder_custom_css",
+    "wordrava_get_page_html",
+    "wordrava_get_page_section_html",
+    "wordrava_get_widget_schema",
+    "wordrava_insert_builder_node",
+    "wordrava_list_builder_snapshots",
+    "wordrava_list_content",
+    "wordrava_list_revisions",
+    "wordrava_operation_report",
+    "wordrava_patch_builder",
+    "wordrava_purge_page_cache",
+    "wordrava_read_builder_document",
+    "wordrava_read_builder_fields",
+    "wordrava_read_content_range",
+    "wordrava_read_post_meta",
+    "wordrava_read_revision",
+    "wordrava_regenerate_builder_css",
+    "wordrava_rest_api",
+    "wordrava_restore_revision",
+    "wordrava_restore_revision_fields",
+    "wordrava_save_builder_document",
+    "wordrava_search_post_meta",
+    "wordrava_set_builder_controls",
+    "wordrava_set_builder_field",
+    "wordrava_update_builder_custom_css",
+    "wordrava_update_inline_style",
+    "wordrava_verify_builder_update",
+    "wordrava_verify_frontend",
+    "wordrava_wp_cli"
+  ],
+  "actual_default_tool_count": 121,
+  "operations": [
+    {
+      "operation": "wordrava_list_revisions",
+      "action": "list_revisions",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_read_revision",
+      "action": "read_revision",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "revision_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "post_title",
+                "post_content",
+                "post_excerpt"
+              ]
+            }
+          },
+          "meta_keys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 150
+            },
+            "maxItems": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60000
+          }
+        },
+        "required": [
+          "revision_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_compare_revisions",
+      "action": "compare_revisions",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "left_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "right_id": {
+            "$ref": "#/properties/left_id"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "left_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_analyze_revision_history",
+      "action": "history",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_read_builder_document",
+      "action": "document",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60000
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_read_builder_fields",
+      "action": "fields",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "node_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "field": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 150
+                },
+                "widget_type": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 60000
+                }
+              },
+              "required": [
+                "node_id",
+                "field"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 500
+          }
+        },
+        "required": [
+          "id",
+          "fields"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_read_post_meta",
+      "action": "metadata",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150
+            },
+            "minItems": 1,
+            "maxItems": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60000
+          }
+        },
+        "required": [
+          "id",
+          "keys"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_search_post_meta",
+      "action": "search_meta",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/id"
+            },
+            "maxItems": 100
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 150
+            },
+            "maxItems": 20
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_read_content_range",
+      "action": "range",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "field": {
+            "type": "string",
+            "enum": [
+              "post_content",
+              "post_title",
+              "post_excerpt"
+            ],
+            "default": "post_content"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60000
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_audit_builder_content",
+      "action": "audit",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_bulk_content_audit",
+      "action": "bulk_audit",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "post_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "maxItems": 20
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "resume_offset": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_get_page_html",
+      "action": "html",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "post_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "expected_status": {
+            "type": "integer",
+            "minimum": 200,
+            "maximum": 599
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_get_page_section_html",
+      "action": "section_html",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "post_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "selector": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "expected_status": {
+            "type": "integer",
+            "minimum": 200,
+            "maximum": 599
+          }
+        },
+        "required": [
+          "selector"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_get_builder_custom_css",
+      "action": "css",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60000
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_discover_builder_widgets",
+      "action": "widgets",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_get_widget_schema",
+      "action": "widget_schema",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "widget": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "control": {
+            "type": "string",
+            "maxLength": 150
+          },
+          "control_page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60000
+          }
+        },
+        "required": [
+          "widget"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_list_builder_snapshots",
+      "action": "snapshots",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_verify_builder_update",
+      "action": "verify",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "expected_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "node_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "field": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 150
+                },
+                "widget_type": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "value": {}
+              },
+              "required": [
+                "node_id",
+                "field"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1000,
+            "default": []
+          }
+        },
+        "required": [
+          "id",
+          "expected_revision"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_verify_frontend",
+      "action": "frontend_verify",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "post_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "selector": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "contains": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "not_contains": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "maxItems": 10
+          },
+          "expected_status": {
+            "type": "integer",
+            "minimum": 200,
+            "maximum": 599
+          }
+        },
+        "required": [
+          "contains"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_operation_report",
+      "action": "report",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "report_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "report_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_db_query",
+      "action": "db",
+      "write": false,
+      "method": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12000
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "maxItems": 50
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "meta_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20
+          },
+          "option_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20
+          },
+          "custom_pages": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "required": [
+          "sql"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_restore_revision",
+      "action": "restore_revision",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "revision_id": {
+            "$ref": "#/properties/id"
+          },
+          "expected_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "revision_id",
+          "expected_revision"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_restore_revision_fields",
+      "action": "restore_fields",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "revision_id": {
+            "$ref": "#/properties/id"
+          },
+          "expected_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "node_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "field": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 150
+                },
+                "widget_type": {
+                  "type": "string",
+                  "maxLength": 100
+                }
+              },
+              "required": [
+                "node_id",
+                "field"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1000
+          },
+          "overwrite_selected": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "id",
+          "revision_id",
+          "expected_revision",
+          "fields"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_set_builder_field",
+      "action": "set_fields",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "expected_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "node_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "widget_type": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "value": {}
+        },
+        "required": [
+          "id",
+          "expected_revision",
+          "node_id",
+          "field"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_batch_builder_update",
+      "action": "set_fields",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "expected_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "node_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "field": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 150
+                },
+                "widget_type": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "value": {}
+              },
+              "required": [
+                "node_id",
+                "field"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1000
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {}
+            },
+            "minItems": 1,
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "id",
+          "expected_revision"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_bulk_builder_update",
+      "action": "bulk_builder",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                "expected_revision": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "node_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "field": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 150
+                      },
+                      "widget_type": {
+                        "type": "string",
+                        "maxLength": 100
+                      },
+                      "value": {}
+                    },
+                    "required": [
+                      "node_id",
+                      "field"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 1000
+                },
+                "changes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  },
+                  "minItems": 1,
+                  "maxItems": 1000
+                }
+              },
+              "required": [
+                "id",
+                "expected_revision"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "atomic": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "pages"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_save_builder_document",
+      "action": "save_document",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "expected_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "document": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": {}
+              },
+              {
+                "type": "string",
+                "maxLength": 85000
+              }
+            ]
+          },
+          "upload_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision_id": {
+            "$ref": "#/properties/id"
+          },
+          "expected_removed_node_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3000,
+            "default": []
+          },
+          "expected_removed_settings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10000,
+            "default": []
+          },
+          "expected_removed_page_settings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 1000,
+            "default": []
+          }
+        },
+        "required": [
+          "id",
+          "expected_revision"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_insert_builder_node",
+      "action": "insert_node",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "expected_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "parent_id": {
+            "type": "string",
+            "maxLength": 80,
+            "default": "__document__"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "node": {
+            "type": "object",
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "id",
+          "expected_revision",
+          "position",
+          "node"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_edit_content_fragment",
+      "action": "fragments",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "edit": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "enum": [
+                  "content",
+                  "meta",
+                  "option"
+                ],
+                "default": "content"
+              },
+              "id": {
+                "type": "integer",
+                "exclusiveMinimum": 0
+              },
+              "key": {
+                "type": "string",
+                "maxLength": 150
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 150
+              },
+              "field": {
+                "type": "string",
+                "enum": [
+                  "post_content",
+                  "post_title",
+                  "post_excerpt"
+                ]
+              },
+              "pointer": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "expected_revision": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "find": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 30000
+              },
+              "replace": {
+                "type": "string",
+                "maxLength": 40000
+              },
+              "expected_matches": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000
+              }
+            },
+            "required": [
+              "expected_revision",
+              "find",
+              "replace",
+              "expected_matches"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "edit"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_batch_content_edit",
+      "action": "fragments",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "content",
+                    "meta",
+                    "option"
+                  ],
+                  "default": "content"
+                },
+                "id": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 150
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 150
+                },
+                "field": {
+                  "type": "string",
+                  "enum": [
+                    "post_content",
+                    "post_title",
+                    "post_excerpt"
+                  ]
+                },
+                "pointer": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "expected_revision": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "find": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 30000
+                },
+                "replace": {
+                  "type": "string",
+                  "maxLength": 40000
+                },
+                "expected_matches": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                }
+              },
+              "required": [
+                "expected_revision",
+                "find",
+                "replace",
+                "expected_matches"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "edits"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_update_builder_custom_css",
+      "action": "builder_css",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "expected_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "node_id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "expected_css_revision": {
+            "$ref": "#/properties/expected_revision"
+          },
+          "css": {
+            "type": "string",
+            "maxLength": 40000
+          }
+        },
+        "required": [
+          "id",
+          "expected_revision",
+          "css"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_update_inline_style",
+      "action": "inline_style",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "expected_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "node_id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "field": {
+            "type": "string",
+            "maxLength": 150,
+            "default": "html"
+          },
+          "selector": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "style": {
+            "type": "string",
+            "maxLength": 10000
+          },
+          "expected_matches": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "id",
+          "expected_revision",
+          "node_id",
+          "selector",
+          "style",
+          "expected_matches"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_set_builder_controls",
+      "action": "set_fields",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "expected_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "node_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "field": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 150
+                },
+                "widget_type": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "value": {}
+              },
+              "required": [
+                "node_id",
+                "field"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "id",
+          "expected_revision",
+          "fields"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_create_builder_revision",
+      "action": "create_revision",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_regenerate_builder_css",
+      "action": "regenerate_css",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_clear_builder_cache",
+      "action": "clear_builder_cache",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_purge_page_cache",
+      "action": "purge_page_cache",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_begin_builder_document",
+      "action": "upload_begin",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "expected_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3500000
+          },
+          "sha256": {
+            "$ref": "#/properties/expected_revision"
+          }
+        },
+        "required": [
+          "id",
+          "expected_revision",
+          "bytes",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_append_builder_document",
+      "action": "upload_chunk",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "upload_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "data_base64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60000
+          }
+        },
+        "required": [
+          "id",
+          "upload_id",
+          "index",
+          "data_base64"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_finish_builder_document",
+      "action": "upload_finish",
+      "write": true,
+      "method": "apply",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "upload_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id",
+          "upload_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_rest_api",
+      "handler": "mcp_tool",
+      "action": null,
+      "write": true,
+      "method": "wordrava_rest_api",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "site_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "default": false
+          },
+          "user_confirmed": {
+            "type": "boolean",
+            "const": true
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ],
+            "default": "GET"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": {},
+            "default": {}
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "site_id",
+          "path"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_wp_cli",
+      "handler": "mcp_tool",
+      "action": null,
+      "write": true,
+      "method": "wordrava_wp_cli",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "site_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "default": false
+          },
+          "user_confirmed": {
+            "type": "boolean",
+            "const": true
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write"
+            ],
+            "default": "read"
+          },
+          "command": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 5000
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                "maxItems": 100
+              }
+            ]
+          }
+        },
+        "required": [
+          "site_id",
+          "command"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    },
+    {
+      "operation": "wordrava_restore_editor_snapshot",
+      "handler": "editorial",
+      "action": null,
+      "write": true,
+      "method": "restore",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "site_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "snapshot_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "user_confirmed": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "site_id",
+          "snapshot_id",
+          "request_id",
+          "user_confirmed"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "minimum_connector_version": "1.5.6"
+    }
+  ],
+  "scope": "Named, default MCP tools backed by native Connector handlers. Installed premium dependencies and native permission requirements still apply."
+}

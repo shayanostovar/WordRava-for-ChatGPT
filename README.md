@@ -1,8 +1,8 @@
-# WordRava for ChatGPT 1.5.5
+# WordRava for ChatGPT 1.5.6
 
-Version 1.5.5: 67 MCP tools, 104 native operations and 116 pinned plugin capability proofs. Standard EN/FA native previews are independent of the pending vendor-protected marketplace distribution. See [release scope and verification](docs/RELEASE_1.5.5.md).
+Version 1.5.6: 121 MCP tools, 119 native operations and 116 pinned plugin capability proofs. Standard EN/FA native previews are independent of the pending vendor-protected marketplace distribution. See [release scope and verification](docs/RELEASE_1.5.6.md).
 
-WordRava connects WordPress to ChatGPT and Codex through OAuth + PKCE and a remote Streamable HTTP MCP service. Version 1.5.0 exposes 53 default tools, including direct native operations and structured AI plans for plugins without a named adapter. **By ShayanOstovar**.
+WordRava connects WordPress to ChatGPT and Codex through OAuth + PKCE and a remote Streamable HTTP MCP service. Version 1.5.6 exposes 121 default tools, including direct native operations and structured AI plans for plugins without a named adapter. **By ShayanOstovar**.
 
 در نسخهٔ جدید، ابزار نتیجهٔ واقعی را در همان فراخوانی دریافت می‌کند. هوش مصنوعی برای افزونهٔ ناشناخته ساختار نسخهٔ نصب‌شده را می‌خواند، منطق درخواست را به طرح قابل‌اعتبارسنجی تبدیل می‌کند و آن را از MCP اجرا و بررسی می‌کند.
 
@@ -37,4 +37,4 @@ The Plugin Creator ZIP is a review draft. Its existence does not mean it is inst
 
 [نتیجهٔ آزمون‌های هماهنگ نسخهٔ 1.5.0](contracts/native-acceptance-1.5.0.json).
 
-Standard WordPress 1.5.5 native preview installers: [Persian ZIP](downloads/native-preview/wordrava-connector-1.5.5-native-preview-fa.zip), [English ZIP](downloads/native-preview/wordrava-connector-1.5.5-native-preview-en.zip). Exact hashes and the independent pending RTL scope are recorded in [the download manifest](downloads/native-preview/manifest.json).
+Standard WordPress 1.5.6 native preview installers: [Persian ZIP](downloads/native-preview/wordrava-connector-1.5.6-native-preview-fa.zip), [English ZIP](downloads/native-preview/wordrava-connector-1.5.6-native-preview-en.zip). Exact hashes and the independent pending RTL scope are recorded in [the download manifest](downloads/native-preview/manifest.json).

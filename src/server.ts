@@ -4,6 +4,8 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { registerDedicatedOperations } from './operations.js';
 import { registerPluginRuntimeTools } from './plugin-runtime.js';
 import { registerNativeTools } from './native.js';
+import { registerEditorialTools } from './editorial.js';
+import { registerManagedTools, managedRequest, operationName, operationParameters } from './managed.js';
 import { registerFrontendTools } from './frontend.js';
 import { registerFleetTools } from './fleet.js';
 import { registerRecipeTools } from './recipes.js';
@@ -38,7 +40,7 @@ const protectedResourceMetadata = publicOrigin + '/.well-known/oauth-protected-r
 const app = express();
 app.disable('x-powered-by');
 app.use(express.json({ limit: '256kb' }));
-app.get('/health', (_req, res) => res.json({ status: 'ok', component: 'mcp', version: '1.5.5' }));
+app.get('/health', (_req, res) => res.json({ status: 'ok', component: 'mcp', version: '1.5.6' }));
 
 // OAuth 2.1 / RFC 9728 protected-resource metadata. Nginx routes this path to MCP.
 const metadata = {
@@ -141,7 +143,7 @@ function scopeError(scope: string) {
 }
 
 function createServer(token: string, session: Session): McpServer {
-  const server = new McpServer({ name: 'WordRava', version: '1.5.5' },{instructions:'For a plugin task without a dedicated tool, call wordrava_plugin_context, follow all capability pages, generate a plugin-runtime-v1 plan from the actual capability IDs and schemas, and submit it through wordrava_run_plugin_read or wordrava_preview_plugin_plan. Inspect the immediate direct result and verify it. If no typed capability is found, read wordrava_native_guide, discover actual namespaces/Abilities, inspect targeted plugin source and use the native operation tools to implement the request. Missing catalog membership does not mean unsupported. Never invent interfaces or success. Exact user and WordPress administrator approval remains required for changes.'});
+  const server = new McpServer({ name: 'WordRava', version: '1.5.6' },{instructions:'Prefer the versioned operation catalog/schema and plan-execute-verify tools for the managed 1.5.6 features and native snapshots. Keep the complete native response envelope. Reuse an exact request UUID after a lost response. An unresolved operation returns a resolution workflow: continue with actual plugin context and a typed native plan rather than stopping at an adapter label. For a plugin task without a dedicated tool, call wordrava_plugin_context, follow all capability pages, generate a plugin-runtime-v1 plan from the actual capability IDs and schemas, and submit it through wordrava_run_plugin_read or wordrava_preview_plugin_plan. Inspect the immediate direct result and verify it. If no typed capability is found, read wordrava_native_guide, discover actual namespaces/Abilities, inspect targeted plugin source and use the native operation tools to implement the request. Missing catalog membership does not mean unsupported. Never invent interfaces or success. Exact user and WordPress administrator approval remains required for changes.'});
   server.registerTool('wordrava_list_sites', {
     outputSchema: sitesSchema,
     description: 'List only the WordPress sites in the signed-in WordRava account, including whether each site is blocked. Does not query site content.',
@@ -227,7 +229,7 @@ function createServer(token: string, session: Session): McpServer {
   }, async () => {
     try {
       const capabilities = await centerGet<Record<string, unknown>>('/api/v1/capabilities', token);
-      return good({ ...capabilities, universal_discovery_enabled: capabilities.universal_discovery_enabled === true && process.env.WORDRAVA_UNIVERSAL_DISCOVERY_ENABLED === 'true' && process.env.NODE_ENV !== 'production', mcp_version: '1.5.5', mcp_protocol_version: '1.0' }, capabilitySchema);
+      return good({ ...capabilities, universal_discovery_enabled: capabilities.universal_discovery_enabled === true && process.env.WORDRAVA_UNIVERSAL_DISCOVERY_ENABLED === 'true' && process.env.NODE_ENV !== 'production', mcp_version: '1.5.6', mcp_protocol_version: '1.0' }, capabilitySchema);
     }
     catch { return bad('Unable to retrieve current WordRava capabilities.'); }
   });
@@ -285,6 +287,7 @@ function createServer(token: string, session: Session): McpServer {
         last_worker_poll_utc:latest?.last_worker_poll_utc,
         requires_local_human_approval: sensitive, next_step: next }, queuedJobSchema);
     } catch (error) {
+      if(error instanceof CenterHttpError&&error.code==='native_connector_1_5_6_required')return bad('This operation requires Connector 1.5.6 or newer. Install the matching standard native preview and retain its local permissions.',error.code,{http_status:409,minimum_connector_version:'1.5.6'});
       if(error instanceof CenterHttpError&&error.code==='native_connector_1_5_5_required')return bad('This advanced operation requires Connector 1.5.5 or newer. Install the matching standard native preview and retain its local permissions.',error.code,{http_status:409,minimum_connector_version:'1.5.5'});
       if(error instanceof CenterHttpError&&error.code==='direct_connector_upgrade_required')return bad('Direct execution requires Connector 1.5.0 or newer on this site. Update the Connector; no job was queued.',error.code,{http_status:409,minimum_connector_version:'1.5.0'});
       if (error instanceof CenterHttpError && error.status === 503) {
@@ -323,6 +326,8 @@ function createServer(token: string, session: Session): McpServer {
     if(error instanceof CenterHttpError&&error.status===401)return {...bad('The WordRava connection expired. Reauthorize and retrieve the same request.',error.code,details),_meta:{'mcp/www_authenticate':[`Bearer resource_metadata="${protectedResourceMetadata}", error="invalid_token"`]}};
     return bad('WordRava could not complete this tool call. Use the reported code and retrieve the same request before retrying an uncertain operation.',error instanceof CenterHttpError?error.code:'advanced_result_unavailable',details);
   }});
+  registerManagedTools(advancedServer,submit,{oauthContentRead,oauthContentWrite});
+  registerEditorialTools(advancedServer,submit,{oauthContentRead,oauthContentWrite});
   registerRecipeTools(advancedServer,{get:path=>centerGet(path,token),post:(path,input,id,timeout)=>centerPost(path,token,input,id,timeout),remove:async path=>{const response=await fetch(base+path,{method:'DELETE',headers:{Authorization:`Bearer ${token}`},redirect:'error',signal:AbortSignal.timeout(20000)});if(!response.ok)throw await responseError(response);return response.json();}},{oauthContentRead,oauthContentWrite});
   registerFleetTools(advancedServer,{get:path=>centerGet(path,token),post:(path,input,id,timeout)=>centerPost(path,token,input,id,timeout)},{oauthContentRead,oauthContentWrite});
   registerFrontendTools(advancedServer,{
@@ -477,9 +482,12 @@ function createServer(token: string, session: Session): McpServer {
       { content: JSON.stringify({ page, per_page, language }) };
   server.registerTool('wordrava_list_media', {
     outputSchema: queuedJobSchema,
-    description: 'List media attachments with IDs, MIME types and URLs. With Connector 1.2.3 or newer, request page/per_page and optional Polylang language; poll the job and follow pagination.next_page until null. Older connectors return only the latest 50 without pagination. Read-only.',
-    inputSchema: { site_id: z.string().uuid(), ...inventoryOptions }, annotations: queuedReadAnnotations, _meta: { ...oauthContentRead, 'openai/toolInvocation/invoking': "WordRava: List media…", 'openai/toolInvocation/invoked': "WordRava: Request submitted" },
-  }, async ({ site_id, page, per_page, language }) => submit(site_id, { kind: 'list_media', contentType: 'post', ...inventoryPayload(page, per_page, language) }, false));
+    description:'Read the actual media library and follow pagination.next_page until null. Search, MIME, attachment IDs, parent, dates, ordering, metadata and up to 100 results per page use the version 1.5.6 engine; responses return directly with a durable receipt. Language filters use actual Polylang media configuration. Simple older requests retain compatible behavior. Never infer a complete library from the first page.',
+    inputSchema: { site_id: z.string().uuid(), ...inventoryOptions, per_page:z.number().int().min(1).max(100).optional(), search:z.string().max(300).optional(), mime:z.string().max(100).optional(), parent_id:z.number().int().min(0).optional(), ids:z.array(z.number().int().positive()).max(100).optional(), after:z.string().max(40).optional(), before:z.string().max(40).optional(), include_metadata:z.boolean().optional(), order:z.enum(['ASC','DESC']).optional(), orderby:z.enum(['ID','date','title']).optional() }, annotations: queuedReadAnnotations, _meta: { ...oauthContentRead, 'openai/toolInvocation/invoking': "WordRava: List media…", 'openai/toolInvocation/invoked': "WordRava: Request submitted" },
+  }, async ({ site_id, page, per_page, language, ...filters }) => {
+    if((per_page??0)>50||Object.values(filters).some(v=>v!==undefined)){const {parent_id,...rest}=filters;return submit(site_id,{kind:'native_read',contentType:'post',content:JSON.stringify({operation:'operation_read',parameters:{operation:'wordrava_list_media',parameters:{page,per_page,language,...rest,...(parent_id!==undefined?{parent:parent_id}:{})}}})},false);}
+    return submit(site_id,{kind:'list_media',contentType:'post',...inventoryPayload(page,per_page,language)},false);
+  });
   server.registerTool('wordrava_import_image', {
     outputSchema: queuedJobSchema,
     description: 'Import an image from an explicitly supplied public HTTPS URL into this WordPress site Media Library. Requires explicit user approval and WordPress draft-write opt-in. Only JPEG, PNG, GIF and WebP up to 8 MB are accepted; local/private network URLs are blocked. Returns a job ID.',
@@ -505,11 +513,12 @@ function createServer(token: string, session: Session): McpServer {
   // Stable tools: Center and WordPress Connector validate operation kinds.
   // Guarded administration operations require planning, site-admin opt-in, exact previous-state checks and per-item approval; do not imply unsupported operations work.
   server.registerTool('wordrava_plan_operation', {
-    outputSchema: catalogSchema,
-    description: 'List supported WordPress operation kinds, scopes and risk for a connected site. Planning never modifies WordPress. Use it to understand permissions and supported operations. Every callable operation has its own named tool in the reviewed catalog.',
-    inputSchema: { site_id: z.string().uuid() }, annotations: readAnnotations, _meta: { ...oauthContentRead, 'openai/toolInvocation/invoking': "WordRava: Plan operation…", 'openai/toolInvocation/invoked': "WordRava: Request finished" },
-  }, async ({ site_id }) => {
+    outputSchema: z.object({}).passthrough(),
+    description: 'Plan an exact versioned operation against the actual installed native handler. Supply operation and parameters to validate changes, detect conflicts and save a private 15-minute plan with plan_revision; inspect validation level and limitations before execution. Without operation, returns the compatible legacy operation catalog. Planning never changes site content.',
+    inputSchema: { site_id:z.string().uuid(), operation:operationName.optional(), operation_version:z.literal('1').default('1'), parameters:operationParameters.default({}), expected_revision:z.string().regex(/^[a-f0-9]{64}$/).optional(), expected_modified_gmt:z.string().max(40).optional(), request_id:z.string().uuid().optional(), dry_run:z.literal(true).default(true) }, annotations: readAnnotations, _meta: { ...oauthContentRead, 'openai/toolInvocation/invoking': "WordRava: Plan operation…", 'openai/toolInvocation/invoked': "WordRava: Request finished" },
+  }, async ({ site_id, operation, request_id, ...parameters }) => {
     if (!can('content:read')) return scopeError('content:read');
+    if(operation)return managedRequest(submit,site_id,'operation_plan',{operation,...parameters,...(request_id?{request_id}:{})},false,request_id);
     try { return good(await centerGet<unknown>(`/api/v1/sites/${site_id}/operations`, token), catalogSchema); }
     catch { return bad('Cannot inspect operation catalog or ownership.'); }
   });
@@ -540,14 +549,21 @@ function createServer(token: string, session: Session): McpServer {
   }, async ({ site_id }) => submit(site_id, { kind: 'list_menus', contentType: 'post' }, false));
   server.registerTool('wordrava_list_content', {
     outputSchema: queuedJobSchema,
-    description: 'Read WordPress posts or pages. With Connector 1.2.3 or newer, use page, per_page and Polylang language (all or an installed language slug). Poll the job; follow pagination.next_page until null and inspect language and translation IDs. Older connectors return only the latest 20. Do not claim a complete inventory without pagination metadata.',
-    inputSchema: { site_id: z.string().uuid(), content_type: z.enum(['post', 'page']), ...inventoryOptions }, annotations: queuedReadAnnotations, _meta: { ...oauthContentRead, 'openai/toolInvocation/invoking': "WordRava: List content…", 'openai/toolInvocation/invoked': "WordRava: Request submitted" },
-  }, async ({ site_id, content_type, page, per_page, language }) => submit(site_id, { kind: 'list_content', contentType: content_type, ...inventoryPayload(page, per_page, language) }, false));
+    description:'Read posts, pages or an installed custom post type with real pagination. Version 1.5.6 adds search, status, slug, parent, dates, ordering, targeted metadata and 100 results per page through the native operation engine. Follow pagination.next_page until null. Simple post/page requests retain older Connector compatibility. Results arrive directly with a durable receipt.',
+    inputSchema: { site_id:z.string().uuid(), content_type:z.string().regex(/^[a-z][a-z0-9_-]{0,31}$/), ...inventoryOptions,per_page:z.number().int().min(1).max(100).optional(),search:z.string().max(300).optional(),status:z.string().max(30).optional(),slug:z.string().max(300).optional(),parent_id:z.number().int().min(0).optional(),parent:z.number().int().min(0).optional(),after:z.string().max(40).optional(),before:z.string().max(40).optional(),order:z.enum(['ASC','DESC']).optional(),orderby:z.enum(['ID','title','date','modified','menu_order','name']).optional(),meta_keys:z.array(z.string().max(200)).max(50).optional() }, annotations: queuedReadAnnotations, _meta: { ...oauthContentRead, 'openai/toolInvocation/invoking': "WordRava: List content…", 'openai/toolInvocation/invoked': "WordRava: Request submitted" },
+  }, async ({ site_id, content_type, page, per_page, language, ...filters }) => {
+    if(filters.parent!==undefined){if(filters.parent_id!==undefined&&filters.parent_id!==filters.parent)return bad('The parent and parent_id filters conflict.');filters.parent_id=filters.parent;delete filters.parent;}
+    if(!['post','page'].includes(content_type)||(per_page??0)>50||Object.values(filters).some(v=>v!==undefined))return submit(site_id,{kind:'native_read',contentType:'post',content:JSON.stringify({operation:'operation_read',parameters:{operation:'wordrava_list_content',parameters:{post_type:content_type,page,per_page,language,...filters}}})},false);
+    return submit(site_id,{kind:'list_content',contentType:content_type,...inventoryPayload(page,per_page,language)},false);
+  });
   server.registerTool('wordrava_get_content', {
     outputSchema: queuedJobSchema,
-    description: 'Queue a read-only fetch of one WordPress post/page, including its modified_gmt revision and, with Connector 1.2.0, detected builder type. Use wordrava_read_builder for supported native documents. Returns an asynchronous job ID.',
-    inputSchema: { site_id: z.string().uuid(), content_type: z.enum(['post', 'page']), item_id: z.number().int().positive() }, annotations: queuedReadAnnotations, _meta: { ...oauthContentRead, 'openai/toolInvocation/invoking': "WordRava: Get content…", 'openai/toolInvocation/invoked': "WordRava: Request submitted" },
-  }, async ({ site_id, content_type, item_id }) => submit(site_id, { kind: 'get_content', contentType: content_type, itemId: item_id }, false));
+    description: 'Read a WordPress post/page or an installed custom post type. Version 1.5.6 supports exact metadata keys, current native revision, builder identity and type matching; protected fields still require local permission. Returns the same-call result in its durable receipt. Use wordrava_read_builder for targeted builder documents.',
+    inputSchema: { site_id:z.string().uuid(),content_type:z.string().regex(/^[a-z][a-z0-9_-]{0,31}$/),item_id:z.number().int().positive(),meta_keys:z.array(z.string().max(200)).max(50).optional() }, annotations: queuedReadAnnotations, _meta: { ...oauthContentRead, 'openai/toolInvocation/invoking': "WordRava: Get content…", 'openai/toolInvocation/invoked': "WordRava: Request submitted" },
+  }, async ({ site_id,content_type,item_id,meta_keys }) => {
+    if(!['post','page'].includes(content_type)||meta_keys!==undefined)return submit(site_id,{kind:'native_read',contentType:'post',content:JSON.stringify({operation:'operation_read',parameters:{operation:'wordrava_get_content',parameters:{id:item_id,post_type:content_type,meta_keys}}})},false);
+    return submit(site_id,{kind:'get_content',contentType:content_type,itemId:item_id},false);
+  });
   server.registerTool('wordrava_create_draft', {
     outputSchema: queuedJobSchema,
     description: 'Create a WordPress DRAFT post/page only, after user approval and WordPress-side opt-in. Never publish. Enqueues an asynchronous job.',
@@ -604,7 +620,7 @@ app.post('/mcp', async (req: Request, res: Response) => {
 });
 let catalogPromise:Promise<unknown>|undefined;
 async function publicCatalog(){
-  if(!catalogPromise)catalogPromise=(async()=>{const server=createServer('',{owner_id:'00000000-0000-4000-8000-000000000000',scope:'sites:read content:read content:write',token_type:'oauth'});const client=new Client({name:'WordRava public schema catalog',version:'1.5.5'});const [a,b]=InMemoryTransport.createLinkedPair();try{await server.connect(b);await client.connect(a);const listed=await client.listTools();return {component:'mcp',version:'1.5.5',metadata_only:true,authentication_required_for_execution:true,tool_count:listed.tools.length,tools:listed.tools};}finally{await client.close();await server.close();}})();
+  if(!catalogPromise)catalogPromise=(async()=>{const server=createServer('',{owner_id:'00000000-0000-4000-8000-000000000000',scope:'sites:read content:read content:write',token_type:'oauth'});const client=new Client({name:'WordRava public schema catalog',version:'1.5.6'});const [a,b]=InMemoryTransport.createLinkedPair();try{await server.connect(b);await client.connect(a);const listed=await client.listTools();return {component:'mcp',version:'1.5.6',metadata_only:true,authentication_required_for_execution:true,tool_count:listed.tools.length,tools:listed.tools};}finally{await client.close();await server.close();}})();
   return catalogPromise;
 }
 app.get('/mcp', async(req,res)=>{if(req.query.catalog==='1'){try{res.setHeader('Cache-Control','public, max-age=60');res.json(await publicCatalog());}catch{res.status(503).json({error:'catalog_unavailable'});}return;}challenge(res);});

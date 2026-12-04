@@ -63,7 +63,17 @@
     "builder_recipe_validate",
     "file_outline",
     "private_storage_read",
-    "ability_plan"
+    "ability_plan",
+    "operation_catalog",
+    "operation_schema",
+    "operation_read",
+    "operation_plan",
+    "operation_preview",
+    "operation_validate",
+    "operation_status",
+    "operation_verify",
+    "editorial_read",
+    "editorial_plan"
   ],
   "write": [
     "patch_post",
@@ -112,7 +122,12 @@
     "theme_workspace_discard",
     "builder_styles_apply",
     "private_storage_forget",
-    "media_delete"
+    "media_delete",
+    "operation_execute",
+    "operation_cancel",
+    "operation_rollback",
+    "editorial_apply",
+    "editorial_restore"
   ],
   "arbitrary_php": false,
   "shell_execution": false,
@@ -120,5 +135,6 @@
   "local_advanced_read_opt_in": true,
   "write_policy": "Exact local approval, except explicitly authorized snapshot-backed reversible operations",
   "verification": "Native readback and guarded snapshots; frontend expectations are separate actual HTTP checks",
-  "minimum_advanced_connector_version": "1.5.5"
+  "minimum_advanced_connector_version": "1.5.5",
+  "managed_operations_minimum_connector_version": "1.5.6"
 }
