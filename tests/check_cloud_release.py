@@ -15,14 +15,15 @@ s = c["cloudRelease"]
 def require(value, message):
     if not value:
         raise SystemExit(message)
-require(s["scope"] == "tested-native-source-preview" and s["version"] == "1.5.7", "Unexpected cloud release scope")
+require(s["scope"] == "tested-native-source-preview" and s["version"] == "1.6.0", "Unexpected cloud release scope")
 require(s.get("universalProductionEnabled") is False and s.get("universalSchemaDeferred") is True, "Experimental universal must stay disabled")
 u = json.loads((root / "contracts/universal-capabilities-v1.json").read_text())
 require(u["status"] == "development_not_production_approved" and u["execution"]["write_enabled"] is False, "Unverified universal release")
 require("NODE_ENV=production PORT=3100 WORDRAVA_UNIVERSAL_DISCOVERY_ENABLED=false" in (root / "Dockerfile").read_text(), "Missing production feature lock")
 require("process.env.WORDRAVA_UNIVERSAL_DISCOVERY_ENABLED === 'true' && process.env.NODE_ENV !== 'production'" in (root / "src/server.ts").read_text(), "Missing runtime feature lock")
 require(s["connectorArchive"] == c["releaseComponents"]["wordpressConnectorPublishedArchive"] == "1.3.1", "Unverified Connector package")
-require(json.loads((root / "marketplace/plugin.json").read_text())["version"] == s["marketplaceDraftVersion"] == "1.5.7", "Unverified Marketplace draft version")
+require(json.loads((root / "marketplace/plugin.json").read_text())["version"] == s["marketplaceDraftVersion"] == "1.6.0", "Unverified Marketplace draft version")
+require(s.get("nativeUniversalEngineEnabled") is True and s.get("legacyUniversalDevelopmentEnabled") is False, "Native and legacy engine states must be explicit")
 require(s["fullPluginCoverage"] is False and s["marketplaceApproval"] is False and s["wordpressDirectoryApproval"] is False, "Unverified release claims")
 require(c["centerVersion"] == s["version"] == c["releaseComponents"]["chatgptMcp"], "Cloud version mismatch")
 require(c["usage"]["freeDailyLimitDefault"] == 120, "Incorrect Free allowance")

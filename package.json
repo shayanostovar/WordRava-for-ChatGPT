@@ -1,19 +1,24 @@
 {
   "name": "wordrava-for-chatgpt",
-  "version": "1.5.7",
+  "version": "1.6.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc --noEmit",
     "start": "tsx src/server.ts",
-    "test": "node --test tests/mcp.integration.mjs tests/direct.integration.mjs tests/advanced.integration.mjs tests/managed.integration.mjs"
+    "test": "node --import tsx --test tests/*.unit.mjs tests/mcp.integration.mjs tests/direct.integration.mjs tests/advanced.integration.mjs tests/managed.integration.mjs",
+    "registry:generate": "node --import tsx scripts/generate-registry.mjs",
+    "registry:check": "node --import tsx scripts/generate-registry.mjs --check"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/node": "2.1.2",
     "@modelcontextprotocol/sdk": "^1.20.0",
+    "@modelcontextprotocol/server": "2.4.0",
     "express": "^5.1.0",
     "zod": "^3.25.0"
   },

@@ -23,6 +23,7 @@ jobs:
           set -euo pipefail
           npm ci --no-audit --no-fund
           npm run build
+          npm run registry:check
           npm test
           python3 tests/check_protocol.py
           python3 tests/check_marketplace.py

@@ -1,0 +1,144 @@
+{
+  "version": "1.6.0",
+  "observed_at_utc": "2026-12-05T12:42:03.385538+00:00",
+  "tool_count": 194,
+  "tool_catalog_hash": "c3e2dbbba0a868e6b0306f4a4667e07f1f0fdaed78b98deb7ba02aa1fe442f41",
+  "results": [
+    {
+      "suite": "mcp-default",
+      "passed": true,
+      "checks": 69
+    },
+    {
+      "suite": "mcp-development",
+      "passed": true,
+      "checks": 69
+    },
+    {
+      "suite": "browser",
+      "passed": true,
+      "checks": 18
+    },
+    {
+      "suite": "web",
+      "passed": true
+    },
+    {
+      "suite": "mcp-build",
+      "passed": true
+    },
+    {
+      "suite": "compatibility160-real-e2e",
+      "passed": true
+    },
+    {
+      "suite": "center-runtime",
+      "passed": true,
+      "checks": 46
+    },
+    {
+      "suite": "center-final-tests",
+      "passed": true,
+      "suites": 5
+    },
+    {
+      "suite": "php-regression",
+      "passed": true,
+      "suites": 8
+    },
+    {
+      "suite": "approval-ui-browser",
+      "passed": true
+    },
+    {
+      "suite": "wordpress_approval_policy160_e2e",
+      "passed": true,
+      "checks": 37
+    },
+    {
+      "suite": "wordpress_approval_ui160_e2e",
+      "passed": true
+    },
+    {
+      "suite": "wordpress_approvals157_e2e",
+      "passed": true,
+      "checks": 14
+    },
+    {
+      "suite": "wordpress_universal157_e2e",
+      "passed": true,
+      "checks": 25
+    },
+    {
+      "suite": "wordpress_legacy157_e2e",
+      "passed": true,
+      "checks": 17
+    },
+    {
+      "suite": "wordpress_editorial_parity_e2e",
+      "passed": true,
+      "checks": 79
+    },
+    {
+      "suite": "wordpress_packages_e2e",
+      "passed": true,
+      "checks": 22
+    },
+    {
+      "suite": "deployment",
+      "passed": true
+    },
+    {
+      "suite": "en-fa-installation",
+      "passed": true
+    },
+    {
+      "suite": "prepublication-static",
+      "passed": true,
+      "suites": 12
+    }
+  ],
+  "plugin_proofs": {
+    "verified": 116,
+    "attempted": 117,
+    "scope": "One actual permitted native proof per pinned plugin version; not certification of every premium or external-service feature."
+  },
+  "real_acceptance": {
+    "ok": true,
+    "observed_at_utc": "2026-12-05T12:22:50.343Z",
+    "scope": "Actual MCP legacy/2026 transports → actual Center HTTP/PostgreSQL → cryptographically signed WordPress REST → actual native metadata revision/snapshot and frontend. Only site hostname mapping is fixture-specific.",
+    "frozen_client_tool_count": 40,
+    "server_tool_count": 194,
+    "catalog_hash": "c3e2dbbba0a868e6b0306f4a4667e07f1f0fdaed78b98deb7ba02aa1fe442f41",
+    "diagnosis": "MCP_TOOL_REFRESH_SUSPECTED",
+    "diagnosis_confidence": "suspected",
+    "compatibility_no_execution_no_quota": true,
+    "post_id": 83,
+    "original_request_id": "36c19984-44f9-4cdd-9625-4a1b6ae86b21",
+    "snapshot_id": "78a7c641-6d33-4054-a350-d6c5f5572b2f",
+    "readback_verified": true,
+    "unrelated_fields_preserved": true,
+    "frontend_verified": true,
+    "same_request_not_replayed": true,
+    "oauth_preserved": true,
+    "pairing_preserved": true,
+    "modern_protocol": "2026-07-28",
+    "modern_scope_filtered": true,
+    "admin_isolation": true,
+    "signed_telemetry_ingestion": true,
+    "verified_success_after_guidance": true,
+    "telemetry_deduplicated": true,
+    "access_token_renewal_preserved_session": true,
+    "localized_guidance_pages": [
+      "en",
+      "fa",
+      "de"
+    ]
+  },
+  "limits": [
+    "Customer WordPress sites are not silently upgraded.",
+    "ChatGPT visible inventory remains unknown or suspected without a trusted signed host inventory. A list response or notification is not host refresh confirmation.",
+    "Protected RTL Market and public marketplace/directory approval remain separate pending external acceptance.",
+    "No external payment, Google or premium plugin account was used by the isolated test environment."
+  ]
+}

@@ -9,9 +9,9 @@ sys.path.insert(0,str(root/'scripts'))
 c = json.loads((root / 'contracts/wordrava-protocol-v1.json').read_text())
 version = json.loads((root / 'package.json').read_text())['version']
 assert c['schemaVersion'] == '1.4' and c['protocolVersion'] == '1.0'
-assert c['centerVersion'] == version == '1.5.7'
+assert c['centerVersion'] == version == '1.6.0'
 assert all(c['releaseComponents'][key] == version for key in ['center', 'chatgptMcp'])
-assert c['releaseComponents']['wordpressConnector'] == '1.5.7' and c['cloudRelease']['connectorArchive'] == '1.3.1'
+assert c['releaseComponents']['wordpressConnector'] == '1.6.0' and c['cloudRelease']['connectorArchive'] == '1.3.1'
 assert c['pairing']['claimEndpoint'] == 'POST /api/v1/connectors/claim'
 assert c['oauth']['token'] == 'POST /oauth/token' and 'content:write' in c['oauth']['scopes']
 assert c['capabilities']['enabledByDefault'] is False
@@ -34,11 +34,11 @@ assert adapter_contract['production_enabled'] is False
 assert names == expected | universal_names | adapter_names and len(expected) == c['capabilities']['mcpToolCount'] == 194
 assert "process.env.WORDRAVA_PLUGIN_ADAPTERS_DEV === 'true' && process.env.NODE_ENV === 'development'" in source
 assert "WORDRAVA_UNIVERSAL_DISCOVERY_ENABLED === 'true'" in source
-assert "version: '1.5.7'" in source
+assert "version: productVersion" in source and "new URL('../package.json'" in source
 for value in ['securitySchemes', 'content:write', 'mcp/www_authenticate', 'openai/profile', 'Idempotency-Key']:
     assert value in source
 assert 'https://wordrava.shayanostovar.com/mcp' in (root / 'marketplace/mcp.json').read_text()
-print('MCP 1.5.7 / protocol1.0 schema1.4: coordinated versions, browser pairing and 194 named-tool contracts passed.')
+print('MCP 1.6.0 / protocol1.0 schema1.4: coordinated versions, browser pairing and 194 named-tool contracts passed.')
 
 assert ["theme_read","theme_parts_list","theme_part_read","polylang_read"] == c['operation']['types']['read'][-8:-4]
 assert c['operation']['compatibilityDevelopment']['minimumConnectorVersion'] == '1.2.3'

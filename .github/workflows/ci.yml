@@ -13,6 +13,8 @@ jobs:
           node-version: '24'
       - run: npm ci --no-audit --no-fund
       - run: npm run build
+      - name: Verify actual SDK registry and complete schema digest
+        run: npm run registry:check
       - name: Exercise MCP transport, schemas and scope boundaries
         run: npm test
       - name: Validate shared WordRava protocol

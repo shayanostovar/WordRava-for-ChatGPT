@@ -1,5 +1,7 @@
 # WordRava for ChatGPT 1.5.6
 
+Current coordinated release: **1.6.0** — [release scope and verification](docs/RELEASE_1.6.0.md).
+
 Current coordinated release: **1.5.7** — [release scope and verification](docs/RELEASE_1.5.7.md).
 
 Version 1.5.6: 121 MCP tools, 119 native operations and 116 pinned plugin capability proofs. Standard EN/FA native previews are independent of the pending vendor-protected marketplace distribution. See [release scope and verification](docs/RELEASE_1.5.6.md).

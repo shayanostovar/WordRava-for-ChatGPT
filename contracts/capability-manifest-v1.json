@@ -1,0 +1,4275 @@
+{
+  "version": "1.0",
+  "capability_manifest_version": "wordrava-capabilities/1",
+  "source_release": "1.6.0",
+  "scope": "Requirements describe actual registered handlers. Discovery is not permission or proof of executability. No capability bypasses plugin policy, object-level WordPress capabilities or host tool controls.",
+  "capabilities": [
+    {
+      "id": "custom_post_types",
+      "label": "Custom Post Types",
+      "risk": "content",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_list_content"
+          ],
+          "minimum_connector_version": "1.5.6",
+          "minimum_mcp_version": "1.5.6",
+          "minimum_center_version": "1.5.6",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "operation_read"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_read_wordpress"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "query_posts"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_read_wordpress"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "read_post"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_native_write"
+          ],
+          "minimum_connector_version": "1.5.7",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes"
+          ],
+          "native_operations": [
+            "operation_apply"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "native.post_types",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.search_content",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_audit_builder_content",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_audit_builder_content_parameters"
+        },
+        {
+          "operation": "wordrava_batch_content_edit",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_batch_content_edit_parameters"
+        },
+        {
+          "operation": "wordrava_bulk_content_audit",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_bulk_content_audit_parameters"
+        },
+        {
+          "operation": "wordrava_delete_content",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_discover_post_types",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_edit_content_fragment",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_edit_content_fragment_parameters"
+        },
+        {
+          "operation": "wordrava_export_content",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_read"
+        },
+        {
+          "operation": "wordrava_get_content",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_read"
+        },
+        {
+          "operation": "wordrava_get_content_by_slug",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_read"
+        },
+        {
+          "operation": "wordrava_get_content_by_url",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_read"
+        },
+        {
+          "operation": "wordrava_get_post_type_schema",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_read"
+        },
+        {
+          "operation": "wordrava_import_content",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_list_content",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_read"
+        },
+        {
+          "operation": "wordrava_list_post_types",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_read"
+        },
+        {
+          "operation": "wordrava_manage_cornerstone_content",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "seo_write"
+        },
+        {
+          "operation": "wordrava_read_content_range",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_read_content_range_parameters"
+        },
+        {
+          "operation": "wordrava_restore_content",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_schedule_content",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_search_content",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_read"
+        },
+        {
+          "operation": "wordrava_search_replace_content",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_translate_builder_content",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "translation_write"
+        },
+        {
+          "operation": "wordrava_trash_content",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_unpublish_content",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_update_content_slug",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "post_metadata",
+      "label": "Post metadata",
+      "risk": "protected_read_or_write",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_read_post_meta"
+          ],
+          "minimum_connector_version": "1.5.6",
+          "minimum_mcp_version": "1.5.6",
+          "minimum_center_version": "1.5.6",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "editorial_read"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_read_wordpress"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "post_meta"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_change_wordpress"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes"
+          ],
+          "native_operations": [
+            "patch_meta"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "native.patch_meta",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.post_meta",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_discover_metadata",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_get_media_metadata",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_get_post_meta",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_patch_post_meta",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_read_post_meta",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_read_post_meta_parameters"
+        },
+        {
+          "operation": "wordrava_search_post_meta",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_search_post_meta_parameters"
+        },
+        {
+          "operation": "wordrava_set_robots_meta",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "seo_write"
+        },
+        {
+          "operation": "wordrava_update_media_metadata",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_update_meta_description",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "seo_write"
+        },
+        {
+          "operation": "wordrava_update_meta_title",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "seo_write"
+        },
+        {
+          "operation": "wordrava_update_post_meta",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_update_social_metadata",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "seo_write"
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "elementor",
+      "label": "Elementor content and controls",
+      "risk": "content",
+      "plugin_dependency": "elementor",
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_read_builder"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read"
+          ],
+          "native_operations": [],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_patch_builder"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_writes"
+          ],
+          "native_operations": [],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "native.builder_knowledge",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.builder_recipe_validate",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.builder_schema",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.builder_styles_apply",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.builder_styles_plan",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.builder_styles_read",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_append_builder_document",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_append_builder_document_parameters"
+        },
+        {
+          "operation": "wordrava_audit_builder_content",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_audit_builder_content_parameters"
+        },
+        {
+          "operation": "wordrava_batch_builder_update",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_batch_builder_update_parameters"
+        },
+        {
+          "operation": "wordrava_begin_builder_document",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_begin_builder_document_parameters"
+        },
+        {
+          "operation": "wordrava_bulk_builder_update",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_bulk_builder_update_parameters"
+        },
+        {
+          "operation": "wordrava_clear_builder_cache",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_clear_builder_cache_parameters"
+        },
+        {
+          "operation": "wordrava_clone_builder_document",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_create_builder_revision",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_create_builder_revision_parameters"
+        },
+        {
+          "operation": "wordrava_discover_builder_widgets",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_discover_builder_widgets_parameters"
+        },
+        {
+          "operation": "wordrava_discover_builders",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_read"
+        },
+        {
+          "operation": "wordrava_edit_builder_structure",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_add_widget",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_bulk_patch",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_clear_cache",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_clone_document",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_elementor_copy_section",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_create_container",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_create_snapshot",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_create_template",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_elementor_delete_template",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_elementor_duplicate_node",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_export_template",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_read"
+        },
+        {
+          "operation": "wordrava_elementor_get_animations",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_read"
+        },
+        {
+          "operation": "wordrava_elementor_get_background",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_read"
+        },
+        {
+          "operation": "wordrava_elementor_get_breakpoints",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_get_document",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_read"
+        },
+        {
+          "operation": "wordrava_elementor_get_dynamic_tags",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_get_global_settings",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_get_kit",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_get_links",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_read"
+        },
+        {
+          "operation": "wordrava_elementor_get_responsive_settings",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_read"
+        },
+        {
+          "operation": "wordrava_elementor_get_template",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_read"
+        },
+        {
+          "operation": "wordrava_elementor_get_template_conditions",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_get_widget_controls",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_get_widget_schema",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_get_widget_settings",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_read"
+        },
+        {
+          "operation": "wordrava_elementor_import_template",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_elementor_insert_section",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_list_documents",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_read"
+        },
+        {
+          "operation": "wordrava_elementor_list_templates",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_read"
+        },
+        {
+          "operation": "wordrava_elementor_list_widgets",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_manage_dynamic_tags",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_manage_templates",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_elementor_move_section",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_move_widget",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_regenerate_css",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_remove_section",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_remove_widget",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_restore_snapshot",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_save_document",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_search_replace",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_set_background",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_set_background_image",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_set_template_conditions",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_set_widget_control",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_set_widget_image",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_update_animations",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_update_breakpoints",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_update_colors",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_update_container",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_update_global_settings",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_update_kit",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_update_link",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_update_responsive_settings",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_update_spacing",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_update_template",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_elementor_update_typography",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_update_visibility",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_update_widget_settings",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_validate_document",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_finish_builder_document",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_finish_builder_document_parameters"
+        },
+        {
+          "operation": "wordrava_get_builder_custom_css",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_get_builder_custom_css_parameters"
+        },
+        {
+          "operation": "wordrava_get_builder_schema",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_insert_builder_node",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_insert_builder_node_parameters"
+        },
+        {
+          "operation": "wordrava_list_builder_snapshots",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_list_builder_snapshots_parameters"
+        },
+        {
+          "operation": "wordrava_patch_builder",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_read_builder",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_read"
+        },
+        {
+          "operation": "wordrava_read_builder_document",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_read_builder_document_parameters"
+        },
+        {
+          "operation": "wordrava_read_builder_fields",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_read_builder_fields_parameters"
+        },
+        {
+          "operation": "wordrava_regenerate_builder_assets",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_regenerate_builder_css",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_regenerate_builder_css_parameters"
+        },
+        {
+          "operation": "wordrava_regenerate_elementor_css",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_restore_builder_snapshot",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_save_builder_document",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_save_builder_document_parameters"
+        },
+        {
+          "operation": "wordrava_set_builder_control",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_set_builder_controls",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_set_builder_controls_parameters"
+        },
+        {
+          "operation": "wordrava_set_builder_field",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_set_builder_field_parameters"
+        },
+        {
+          "operation": "wordrava_translate_builder_content",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "translation_write"
+        },
+        {
+          "operation": "wordrava_translate_builder_document",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_update_builder_custom_css",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_update_builder_custom_css_parameters"
+        },
+        {
+          "operation": "wordrava_validate_builder_document",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_verify_builder_update",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_verify_builder_update_parameters"
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "elementor_document",
+      "label": "Elementor full documents, revisions and bulk fields",
+      "risk": "content",
+      "plugin_dependency": "elementor",
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_read_builder_document"
+          ],
+          "minimum_connector_version": "1.5.6",
+          "minimum_mcp_version": "1.5.6",
+          "minimum_center_version": "1.5.6",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "editorial_read"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_save_builder_document"
+          ],
+          "minimum_connector_version": "1.5.6",
+          "minimum_mcp_version": "1.5.6",
+          "minimum_center_version": "1.5.6",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes"
+          ],
+          "native_operations": [
+            "editorial_apply"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "wordrava_analyze_revision_history",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_analyze_revision_history_parameters"
+        },
+        {
+          "operation": "wordrava_append_builder_document",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_append_builder_document_parameters"
+        },
+        {
+          "operation": "wordrava_begin_builder_document",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_begin_builder_document_parameters"
+        },
+        {
+          "operation": "wordrava_clone_builder_document",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_compare_revisions",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_compare_revisions_parameters"
+        },
+        {
+          "operation": "wordrava_create_builder_revision",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_create_builder_revision_parameters"
+        },
+        {
+          "operation": "wordrava_finish_builder_document",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_finish_builder_document_parameters"
+        },
+        {
+          "operation": "wordrava_get_revisions",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_read"
+        },
+        {
+          "operation": "wordrava_list_revisions",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_list_revisions_parameters"
+        },
+        {
+          "operation": "wordrava_read_builder_document",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_read_builder_document_parameters"
+        },
+        {
+          "operation": "wordrava_read_builder_fields",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_read_builder_fields_parameters"
+        },
+        {
+          "operation": "wordrava_read_revision",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_read_revision_parameters"
+        },
+        {
+          "operation": "wordrava_restore_revision",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_restore_revision_parameters"
+        },
+        {
+          "operation": "wordrava_restore_revision_fields",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_restore_revision_fields_parameters"
+        },
+        {
+          "operation": "wordrava_save_builder_document",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_save_builder_document_parameters"
+        },
+        {
+          "operation": "wordrava_translate_builder_document",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_validate_builder_document",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "elementor_inline_css",
+      "label": "Elementor safe inline CSS and empty fields",
+      "risk": "content",
+      "plugin_dependency": "elementor",
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_update_inline_style"
+          ],
+          "minimum_connector_version": "1.5.7",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes"
+          ],
+          "native_operations": [
+            "editorial_apply"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "native.custom_css",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.custom_css_read",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_get_builder_custom_css",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_get_builder_custom_css_parameters"
+        },
+        {
+          "operation": "wordrava_get_custom_css",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_restore_custom_css",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_update_builder_custom_css",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_update_builder_custom_css_parameters"
+        },
+        {
+          "operation": "wordrava_update_custom_css",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_update_inline_style",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_update_inline_style_parameters"
+        },
+        {
+          "operation": "wordrava_validate_custom_css",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "gutenberg",
+      "label": "Gutenberg blocks",
+      "risk": "content",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_read_builder"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read"
+          ],
+          "native_operations": [],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_edit_builder_structure"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_writes"
+          ],
+          "native_operations": [],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "theme_management",
+      "label": "Themes and template parts",
+      "risk": "site_administration",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_list_themes"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read"
+          ],
+          "native_operations": [],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_update_theme_part"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_writes",
+            "allow_site_admin",
+            "allow_publish"
+          ],
+          "native_operations": [],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_read_wordpress"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "theme_draft_status"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_change_wordpress"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_writes",
+            "allow_site_admin",
+            "allow_publish"
+          ],
+          "native_operations": [
+            "theme_draft_publish"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "native.template_create",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.template_patch",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.template_status",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.theme_draft_create",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.theme_draft_edit",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.theme_draft_publish",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.theme_draft_rollback",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.theme_draft_status",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.theme_workspace_change",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.theme_workspace_create",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.theme_workspace_discard",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.theme_workspace_preview",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.theme_workspace_publish",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.theme_workspace_rollback",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.theme_workspace_status",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.theme_workspace_undo",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.theme_workspace_verify",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_activate_theme",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_backup_theme_options",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "system_read"
+        },
+        {
+          "operation": "wordrava_clear_theme_cache",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_create_404_template",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "templates_write"
+        },
+        {
+          "operation": "wordrava_create_block_theme",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_create_child_theme",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_create_classic_theme",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_create_draft_theme",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_create_search_template",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "templates_write"
+        },
+        {
+          "operation": "wordrava_delete_draft_theme",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_delete_theme",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_discover_theme_frameworks",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_read"
+        },
+        {
+          "operation": "wordrava_discover_theme_options",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_read"
+        },
+        {
+          "operation": "wordrava_edit_draft_theme",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_create_template",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_elementor_delete_template",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_elementor_export_template",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_read"
+        },
+        {
+          "operation": "wordrava_elementor_get_template",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_read"
+        },
+        {
+          "operation": "wordrava_elementor_get_template_conditions",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_import_template",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_elementor_list_templates",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_read"
+        },
+        {
+          "operation": "wordrava_elementor_manage_templates",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_elementor_set_template_conditions",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_update_template",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_get_draft_theme",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_get_theme_framework_settings",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_read"
+        },
+        {
+          "operation": "wordrava_get_theme_info",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_get_theme_mods",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_read"
+        },
+        {
+          "operation": "wordrava_get_theme_option",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_read"
+        },
+        {
+          "operation": "wordrava_get_theme_option_schema",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_read"
+        },
+        {
+          "operation": "wordrava_get_theme_page_settings",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_read"
+        },
+        {
+          "operation": "wordrava_get_theme_page_templates",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_read"
+        },
+        {
+          "operation": "wordrava_get_theme_part_conditions",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_get_theme_parts",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "templates_read"
+        },
+        {
+          "operation": "wordrava_get_theme_settings",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_read"
+        },
+        {
+          "operation": "wordrava_install_repository_theme",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_install_theme_zip",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_list_themes",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_manage_archive_templates",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "templates_write"
+        },
+        {
+          "operation": "wordrava_manage_author_templates",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "templates_write"
+        },
+        {
+          "operation": "wordrava_manage_category_templates",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "templates_write"
+        },
+        {
+          "operation": "wordrava_manage_custom_post_templates",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "templates_write"
+        },
+        {
+          "operation": "wordrava_manage_single_post_templates",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "templates_write"
+        },
+        {
+          "operation": "wordrava_manage_tag_templates",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "templates_write"
+        },
+        {
+          "operation": "wordrava_manage_theme_animations",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        },
+        {
+          "operation": "wordrava_manage_theme_backgrounds",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        },
+        {
+          "operation": "wordrava_manage_theme_breadcrumbs",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        },
+        {
+          "operation": "wordrava_manage_theme_colors",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        },
+        {
+          "operation": "wordrava_manage_theme_json",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_manage_theme_layouts",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        },
+        {
+          "operation": "wordrava_manage_theme_mods",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        },
+        {
+          "operation": "wordrava_manage_theme_preloader",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        },
+        {
+          "operation": "wordrava_manage_theme_responsive_settings",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        },
+        {
+          "operation": "wordrava_manage_theme_sidebars",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        },
+        {
+          "operation": "wordrava_manage_theme_typography",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        },
+        {
+          "operation": "wordrava_patch_theme_option",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        },
+        {
+          "operation": "wordrava_preview_theme",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_publish_draft_theme",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_restore_theme_options",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        },
+        {
+          "operation": "wordrava_rollback_theme",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_search_themes",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_set_page_template",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_set_theme_part_conditions",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_test_theme",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_translate_theme_parts",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "translation_write"
+        },
+        {
+          "operation": "wordrava_update_theme",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_update_theme_framework_settings",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        },
+        {
+          "operation": "wordrava_update_theme_option",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        },
+        {
+          "operation": "wordrava_update_theme_page_settings",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        },
+        {
+          "operation": "wordrava_update_theme_parts",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "templates_write"
+        },
+        {
+          "operation": "wordrava_update_theme_settings",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        },
+        {
+          "operation": "wordrava_validate_template_assignment",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_validate_theme",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "plugin_discovery",
+      "label": "Installed plugin capability discovery",
+      "risk": "discovery",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_discover_plugin"
+          ],
+          "minimum_connector_version": "1.5.7",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "plugin_manifest"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "native.plugin_manifest",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_refresh_plugin_manifest",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "plugin_runtime",
+      "label": "Verified plugin runtime execution",
+      "risk": "native_interface_dependent",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_plugin_runtime_read"
+          ],
+          "minimum_connector_version": "1.5.7",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "plugin_gateway_read"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_plugin_runtime_preview",
+            "wordrava_plugin_runtime_execute"
+          ],
+          "minimum_connector_version": "1.5.7",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes"
+          ],
+          "native_operations": [
+            "plugin_gateway_plan",
+            "plugin_gateway_execute"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "native.plugin_gateway_batch",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.plugin_gateway_execute",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.plugin_gateway_plan",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.plugin_gateway_read",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.plugin_gateway_rollback",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.plugin_gateway_verify",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": "native_parameters"
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "rest_api",
+      "label": "Controlled registered WordPress REST API",
+      "risk": "endpoint_dependent",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_read_wordpress"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "rest_catalog"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_read_wordpress"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "rest_read"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_change_wordpress"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes",
+            "allow_site_admin"
+          ],
+          "native_operations": [
+            "rest_write"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "native.editorial_restore",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.extension_restore",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.recovery_restore",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.rest_catalog",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.rest_read",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.rest_write",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.restore_snapshot",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_database_restore",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_discover_rest_routes",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_restore_snapshot",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_get_rest_route_schema",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_rest_api",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_rest_api_parameters"
+        },
+        {
+          "operation": "wordrava_restore_builder_snapshot",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_restore_content",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "content_write"
+        },
+        {
+          "operation": "wordrava_restore_custom_css",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_restore_editor_snapshot",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_restore_editor_snapshot_parameters"
+        },
+        {
+          "operation": "wordrava_restore_file_backup",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "files_write"
+        },
+        {
+          "operation": "wordrava_restore_menu_snapshot",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "menus_write"
+        },
+        {
+          "operation": "wordrava_restore_option",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_restore_option_backup",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "system_write"
+        },
+        {
+          "operation": "wordrava_restore_revision",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_restore_revision_parameters"
+        },
+        {
+          "operation": "wordrava_restore_revision_fields",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_restore_revision_fields_parameters"
+        },
+        {
+          "operation": "wordrava_restore_theme_options",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "theme_write"
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "wordpress_abilities",
+      "label": "Registered WordPress Abilities",
+      "risk": "ability_dependent",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_read_wordpress"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "abilities"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_read_wordpress"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "ability_read"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_change_wordpress"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes",
+            "allow_site_admin"
+          ],
+          "native_operations": [
+            "ability_write"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "native.abilities",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.ability_plan",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.ability_read",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.ability_write",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_audit_indexability",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_check_asset_availability",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_check_site_availability",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_discover_abilities",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_discover_capabilities",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_get_ability_info",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_get_ability_schema",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_get_capability_matrix",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_get_connector_capabilities",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_get_plugin_capability",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_get_readability_scores",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "seo_read"
+        },
+        {
+          "operation": "wordrava_list_plugin_capabilities",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_manage_capabilities",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_plan_ability",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_refresh_capabilities",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_run_ability",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "woocommerce",
+      "label": "WooCommerce products and commerce",
+      "risk": "commerce",
+      "plugin_dependency": "woocommerce",
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_native_read"
+          ],
+          "minimum_connector_version": "1.5.6",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "operation_read"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_native_write"
+          ],
+          "minimum_connector_version": "1.5.7",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes",
+            "allow_site_admin"
+          ],
+          "native_operations": [
+            "operation_apply"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "wordrava_create_order",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_write"
+        },
+        {
+          "operation": "wordrava_create_product",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_write"
+        },
+        {
+          "operation": "wordrava_delete_product",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_write"
+        },
+        {
+          "operation": "wordrava_duplicate_product",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_write"
+        },
+        {
+          "operation": "wordrava_get_order",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_read"
+        },
+        {
+          "operation": "wordrava_get_product",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_read"
+        },
+        {
+          "operation": "wordrava_list_orders",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_read"
+        },
+        {
+          "operation": "wordrava_list_products",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_read"
+        },
+        {
+          "operation": "wordrava_manage_order_notes",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_write"
+        },
+        {
+          "operation": "wordrava_manage_order_refunds",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_write"
+        },
+        {
+          "operation": "wordrava_manage_product_attributes",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_write"
+        },
+        {
+          "operation": "wordrava_manage_product_categories",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_write"
+        },
+        {
+          "operation": "wordrava_manage_product_images",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_write"
+        },
+        {
+          "operation": "wordrava_manage_product_prices",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_write"
+        },
+        {
+          "operation": "wordrava_manage_product_tags",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_write"
+        },
+        {
+          "operation": "wordrava_manage_product_variations",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_write"
+        },
+        {
+          "operation": "wordrava_reorder_menu_items",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "menus_write"
+        },
+        {
+          "operation": "wordrava_search_orders",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_read"
+        },
+        {
+          "operation": "wordrava_search_products",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_read"
+        },
+        {
+          "operation": "wordrava_update_order",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_write"
+        },
+        {
+          "operation": "wordrava_update_order_status",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_write"
+        },
+        {
+          "operation": "wordrava_update_product",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_write"
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "seo",
+      "label": "SEO metadata and diagnostics",
+      "risk": "content",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_native_read"
+          ],
+          "minimum_connector_version": "1.5.6",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "operation_read"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_native_write"
+          ],
+          "minimum_connector_version": "1.5.7",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes",
+            "allow_seo"
+          ],
+          "native_operations": [
+            "operation_apply"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "wordrava_audit_canonical",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_audit_onpage_seo",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_batch_update_seo",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_get_global_seo",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "seo_read"
+        },
+        {
+          "operation": "wordrava_get_seo",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "seo_read"
+        },
+        {
+          "operation": "wordrava_get_seo_analysis",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_get_seo_scores",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "seo_read"
+        },
+        {
+          "operation": "wordrava_get_sitemap",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "seo_read"
+        },
+        {
+          "operation": "wordrava_manage_sitemap",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "seo_write"
+        },
+        {
+          "operation": "wordrava_manage_special_page_seo",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "seo_write"
+        },
+        {
+          "operation": "wordrava_seo_audit",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "seo_read"
+        },
+        {
+          "operation": "wordrava_set_canonical",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "seo_write"
+        },
+        {
+          "operation": "wordrava_update_global_seo",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "seo_write"
+        },
+        {
+          "operation": "wordrava_update_seo",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "seo_write"
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "polylang",
+      "label": "Polylang translations and languages",
+      "risk": "content",
+      "plugin_dependency": "polylang",
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_native_read"
+          ],
+          "minimum_connector_version": "1.5.6",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "operation_read"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_native_write"
+          ],
+          "minimum_connector_version": "1.5.7",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes"
+          ],
+          "native_operations": [
+            "operation_apply"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "wordrava_audit_translation_links",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "translation_read"
+        },
+        {
+          "operation": "wordrava_bulk_update_translation_strings",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "translation_write"
+        },
+        {
+          "operation": "wordrava_clone_translation",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "translation_write"
+        },
+        {
+          "operation": "wordrava_find_missing_translations",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "translation_read"
+        },
+        {
+          "operation": "wordrava_get_translation_string",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "translation_read"
+        },
+        {
+          "operation": "wordrava_get_translations",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "translation_read"
+        },
+        {
+          "operation": "wordrava_link_translations",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "translation_write"
+        },
+        {
+          "operation": "wordrava_list_translation_strings",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "translation_read"
+        },
+        {
+          "operation": "wordrava_manage_consent_translations",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "translation_write"
+        },
+        {
+          "operation": "wordrava_translation_audit",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "translation_read"
+        },
+        {
+          "operation": "wordrava_unlink_translation",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "translation_write"
+        },
+        {
+          "operation": "wordrava_update_translation_string",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "translation_write"
+        },
+        {
+          "operation": "wordrava_validate_translation_group",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "translation_read"
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "user_management",
+      "label": "WordPress user management",
+      "risk": "personal_data",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_native_read"
+          ],
+          "minimum_connector_version": "1.5.6",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "operation_read"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_native_write"
+          ],
+          "minimum_connector_version": "1.5.7",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes",
+            "allow_site_admin",
+            "allow_publish",
+            "allow_personal_data"
+          ],
+          "native_operations": [
+            "operation_apply"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "wordrava_assign_user_role",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_audit_user_permissions",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_create_user",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_delete_user",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_get_user",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_list_users",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_update_user",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "media_management",
+      "label": "WordPress media management",
+      "risk": "media",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_native_read"
+          ],
+          "minimum_connector_version": "1.5.6",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "operation_read"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_native_write"
+          ],
+          "minimum_connector_version": "1.5.7",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes"
+          ],
+          "native_operations": [
+            "operation_apply"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "native.media_delete",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.media_evidence",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.media_featured",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.media_import",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.media_read",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.media_update",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.media_upload_begin",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.media_upload_chunk",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.media_upload_finish",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_analyze_image_sizes",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_audit_image_alt",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_audit_media",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_bulk_upload_media",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_compress_media",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "media_write"
+        },
+        {
+          "operation": "wordrava_convert_image_webp",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_crop_image",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "media_write"
+        },
+        {
+          "operation": "wordrava_elementor_set_background_image",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_set_widget_image",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_find_duplicate_media",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_find_media_usage",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_find_unused_media",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_generate_image_variant",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "media_write"
+        },
+        {
+          "operation": "wordrava_generate_responsive_images",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "media_write"
+        },
+        {
+          "operation": "wordrava_get_image_variants",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "media_read"
+        },
+        {
+          "operation": "wordrava_get_media",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_get_media_metadata",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_import_media_url",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_list_media",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_manage_product_images",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "commerce_write"
+        },
+        {
+          "operation": "wordrava_optimize_image",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_optimize_images",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "media_write"
+        },
+        {
+          "operation": "wordrava_resize_image",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "media_write"
+        },
+        {
+          "operation": "wordrava_search_media",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_set_featured_image",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_update_media",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_update_media_alt",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_update_media_metadata",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "cache_management",
+      "label": "Native and installed plugin caches",
+      "risk": "site_administration",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_native_read"
+          ],
+          "minimum_connector_version": "1.5.6",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "operation_read"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_native_write"
+          ],
+          "minimum_connector_version": "1.5.7",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes",
+            "allow_site_admin"
+          ],
+          "native_operations": [
+            "operation_apply"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "native.cache_clear",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.cache_status",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_cache_status",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_check_cache_headers",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_clear_builder_cache",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_clear_builder_cache_parameters"
+        },
+        {
+          "operation": "wordrava_clear_theme_cache",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_elementor_clear_cache",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_get_cache_settings",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_manage_cache",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_purge_cache",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_purge_page_cache",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_purge_page_cache_parameters"
+        },
+        {
+          "operation": "wordrava_update_cache_settings",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "forms",
+      "label": "Forms and notifications",
+      "risk": "personal_data_or_notification",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_native_read"
+          ],
+          "minimum_connector_version": "1.5.6",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "operation_read"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_native_write"
+          ],
+          "minimum_connector_version": "1.5.7",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes",
+            "allow_form_notifications"
+          ],
+          "native_operations": [
+            "operation_apply"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "wordrava_add_form_field",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "forms_write"
+        },
+        {
+          "operation": "wordrava_cf7_audit_forms",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_cf7_list_forms",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_cf7_read_form",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_cf7_update_form",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_cf7_update_notifications",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_clone_form",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "forms_write"
+        },
+        {
+          "operation": "wordrava_create_form",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "forms_write"
+        },
+        {
+          "operation": "wordrava_delete_form",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "forms_write"
+        },
+        {
+          "operation": "wordrava_get_form",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "forms_read"
+        },
+        {
+          "operation": "wordrava_list_forms",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "forms_read"
+        },
+        {
+          "operation": "wordrava_manage_form_confirmation",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "forms_write"
+        },
+        {
+          "operation": "wordrava_manage_form_fields",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "forms_write"
+        },
+        {
+          "operation": "wordrava_manage_form_notifications",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "forms_write"
+        },
+        {
+          "operation": "wordrava_manage_form_spam_protection",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "forms_write"
+        },
+        {
+          "operation": "wordrava_manage_form_validation",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "forms_write"
+        },
+        {
+          "operation": "wordrava_performance_baseline",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_performance_comparison",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_performance_regression_test",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_performance_trace",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_remove_form_field",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "forms_write"
+        },
+        {
+          "operation": "wordrava_test_form",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "forms_read"
+        },
+        {
+          "operation": "wordrava_test_form_rendering",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_update_form",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "forms_write"
+        },
+        {
+          "operation": "wordrava_update_form_field",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "forms_write"
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "hirezoot",
+      "label": "HireZoot jobs and separately granted private recruitment data",
+      "risk": "personal_data",
+      "plugin_dependency": "wp-job-openings",
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_native_read"
+          ],
+          "minimum_connector_version": "1.5.6",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "operation_read"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_native_write"
+          ],
+          "minimum_connector_version": "1.5.7",
+          "minimum_mcp_version": "1.5.7",
+          "minimum_center_version": "1.5.7",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes",
+            "allow_site_admin"
+          ],
+          "native_operations": [
+            "operation_apply"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "performance_analysis",
+      "label": "Rendered frontend and performance diagnostics",
+      "risk": "public_frontend",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_measure_performance"
+          ],
+          "minimum_connector_version": null,
+          "minimum_mcp_version": "1.5.5",
+          "minimum_center_version": "1.5.5",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [],
+          "native_operations": [],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "native.verify_frontend",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_compare_frontend_snapshots",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_performance_baseline",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_performance_comparison",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_performance_regression_test",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_performance_trace",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_verify_frontend",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_verify_frontend_parameters"
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "database_operations",
+      "label": "Controlled read-only database reports and reviewed native data operations",
+      "risk": "protected_database",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_read_wordpress"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "query_database"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_read_wordpress"
+          ],
+          "minimum_connector_version": "1.5.5",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "database_schema"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_read_wordpress"
+          ],
+          "minimum_connector_version": "1.5.5",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "database_select"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "native.database_apply",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.database_plan",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.database_schema",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.database_select",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.query_database",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_analyze_database_size",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "system_read"
+        },
+        {
+          "operation": "wordrava_database_dry_run",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_database_health",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "system_read"
+        },
+        {
+          "operation": "wordrava_database_query",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_database_restore",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_db_query",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_db_query_parameters"
+        },
+        {
+          "operation": "wordrava_list_database_tables",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "snapshots_recovery",
+      "label": "Native snapshots and guarded recovery",
+      "risk": "recovery",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_read_wordpress"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:read"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads"
+          ],
+          "native_operations": [
+            "snapshots"
+          ],
+          "mode": "read",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        },
+        {
+          "tools": [
+            "wordrava_change_wordpress"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.5.0",
+          "minimum_center_version": "1.5.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes"
+          ],
+          "native_operations": [
+            "restore_snapshot"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "native.forget_snapshot",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.operation_rollback",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.packages_rollback",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.plugin_gateway_rollback",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.recovery_forget",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.recovery_list",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.recovery_restore",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.restore_snapshot",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.snapshots",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.theme_draft_rollback",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.theme_workspace_rollback",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_compare_frontend_snapshots",
+          "write": false,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_elementor_create_snapshot",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_elementor_restore_snapshot",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_list_builder_snapshots",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_list_builder_snapshots_parameters"
+        },
+        {
+          "operation": "wordrava_plugin_runtime_rollback",
+          "write": true,
+          "minimum_connector_version": "1.5.7",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_restore_builder_snapshot",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "builder_write"
+        },
+        {
+          "operation": "wordrava_restore_editor_snapshot",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_restore_editor_snapshot_parameters"
+        },
+        {
+          "operation": "wordrava_restore_menu_snapshot",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "menus_write"
+        },
+        {
+          "operation": "wordrava_rollback_batch",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "workflow_write"
+        },
+        {
+          "operation": "wordrava_rollback_operation",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        },
+        {
+          "operation": "wordrava_rollback_plugin",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_rollback_theme",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "direct_routine_changes",
+      "label": "Routine authorized changes without repeated local approval",
+      "risk": "content",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_change_wordpress"
+          ],
+          "minimum_connector_version": "1.6.0",
+          "minimum_mcp_version": "1.6.0",
+          "minimum_center_version": "1.6.0",
+          "oauth_scopes": [
+            "sites:read",
+            "content:write"
+          ],
+          "local_permissions": [
+            "allow_read",
+            "allow_advanced_reads",
+            "allow_writes"
+          ],
+          "native_operations": [
+            "patch_post",
+            "patch_meta",
+            "custom_css"
+          ],
+          "mode": "write",
+          "description": "Use the actual native schema and retain request IDs, resource revisions and local approvals."
+        }
+      ],
+      "implemented_operations": [
+        {
+          "operation": "native.custom_css",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.custom_css_read",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.patch_meta",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "native.patch_post",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_get_builder_custom_css",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_get_builder_custom_css_parameters"
+        },
+        {
+          "operation": "wordrava_get_custom_css",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_patch_post_meta",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_restore_custom_css",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_update_builder_custom_css",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "wordrava_update_builder_custom_css_parameters"
+        },
+        {
+          "operation": "wordrava_update_custom_css",
+          "write": true,
+          "minimum_connector_version": "1.5.6",
+          "schema": "native_parameters"
+        },
+        {
+          "operation": "wordrava_validate_custom_css",
+          "write": false,
+          "minimum_connector_version": "1.5.6",
+          "schema": null
+        }
+      ],
+      "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
+      "native_object_permissions_must_be_checked": true
+    }
+  ]
+}
