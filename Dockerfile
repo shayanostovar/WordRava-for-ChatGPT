@@ -5,6 +5,7 @@ RUN npm ci --no-audit --no-fund
 COPY tsconfig.json ./
 COPY src/ src/
 COPY contracts/ contracts/
+COPY scripts/generate-registry.mjs scripts/generate-registry.mjs
 RUN npm run build && npm run registry:check && ./node_modules/.bin/tsc --noEmit false --outDir dist
 RUN npm prune --omit=dev
 
