@@ -1,0 +1,135 @@
+{
+  "version": "1.5.7",
+  "observed_at_utc": "2026-12-05T06:20:54.048446+00:00",
+  "ok": true,
+  "default_mcp_tools": 194,
+  "native_read_phases": 73,
+  "native_write_phases": 58,
+  "verified_popular_plugin_versions": 116,
+  "attempted_popular_plugin_versions": 117,
+  "tests": [
+    {
+      "test": "browser",
+      "ok": true,
+      "checks": 18
+    },
+    {
+      "test": "center-final-tests",
+      "ok": true,
+      "suites": 5
+    },
+    {
+      "test": "center-runtime",
+      "ok": true,
+      "checks": 45
+    },
+    {
+      "test": "fresh-native-en-fa-installation",
+      "ok": true,
+      "locales": [
+        "en",
+        "fa"
+      ],
+      "native_operations": 131
+    },
+    {
+      "test": "mcp-build",
+      "ok": true
+    },
+    {
+      "test": "mcp-default",
+      "ok": true,
+      "checks": 56
+    },
+    {
+      "test": "mcp-development",
+      "ok": true,
+      "checks": 56
+    },
+    {
+      "test": "static-unit",
+      "ok": true,
+      "suites": 24
+    },
+    {
+      "test": "web",
+      "ok": true
+    },
+    {
+      "test": "wordpress_approvals157_e2e",
+      "ok": true,
+      "checks": 14
+    },
+    {
+      "test": "wordpress_business_e2e",
+      "ok": true,
+      "checks": 17
+    },
+    {
+      "test": "wordpress_editorial_parity_e2e",
+      "ok": true,
+      "checks": 79
+    },
+    {
+      "test": "wordpress_forms_menus_consent_e2e",
+      "ok": true,
+      "checks": 18
+    },
+    {
+      "test": "wordpress_legacy157_e2e",
+      "ok": true,
+      "checks": 17
+    },
+    {
+      "test": "wordpress_managed_e2e",
+      "ok": true,
+      "checks": 24
+    },
+    {
+      "test": "wordpress_media_variants_e2e",
+      "ok": true,
+      "checks": 12
+    },
+    {
+      "test": "wordpress_operation_engine_e2e",
+      "ok": true,
+      "checks": 15
+    },
+    {
+      "test": "wordpress_resources_e2e",
+      "ok": true,
+      "checks": 13
+    },
+    {
+      "test": "wordpress_translation_e2e",
+      "ok": true,
+      "checks": 18
+    },
+    {
+      "test": "wordpress_universal157_e2e",
+      "ok": true,
+      "checks": 25
+    },
+    {
+      "test": "wordpress_workflow_e2e",
+      "ok": true,
+      "checks": 15
+    }
+  ],
+  "standard_installers": [
+    {
+      "locale": "en",
+      "file": "wordrava-connector-1.5.7-native-preview-en.zip",
+      "bytes": 1411365,
+      "sha256": "0728b85352427aa917c25e5128762d94fbcf4be7980625566a89537de18c0351"
+    },
+    {
+      "locale": "fa",
+      "file": "wordrava-connector-1.5.7-native-preview-fa.zip",
+      "bytes": 1411365,
+      "sha256": "7b8b4d0cd99a92e88b4d504ba2b5df042fad086857de1f90ec12b6fab6e9c101"
+    }
+  ],
+  "scope": "Real isolated WordPress/PHP/MariaDB and real Chromium/Lighthouse; Center HTTP/PostgreSQL and MCP SDK. Provider transports for Google are deterministic, with real account consent/configuration still required. Each plugin proof covers only its recorded permitted native capability.",
+  "marketplace_release": "Blocked pending real vendor protection and runtime acceptance; standard EN/FA previews and Center/MCP are independent."
+}

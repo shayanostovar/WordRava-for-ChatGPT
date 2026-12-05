@@ -64,6 +64,8 @@
     "file_outline",
     "private_storage_read",
     "ability_plan",
+    "editorial_read",
+    "editorial_plan",
     "operation_catalog",
     "operation_schema",
     "operation_read",
@@ -72,8 +74,12 @@
     "operation_validate",
     "operation_status",
     "operation_verify",
-    "editorial_read",
-    "editorial_plan"
+    "plugin_manifest",
+    "plugin_gateway_read",
+    "plugin_gateway_plan",
+    "plugin_gateway_verify",
+    "extension_read",
+    "extension_plan"
   ],
   "write": [
     "patch_post",
@@ -123,11 +129,17 @@
     "builder_styles_apply",
     "private_storage_forget",
     "media_delete",
+    "editorial_apply",
+    "editorial_restore",
     "operation_execute",
     "operation_cancel",
     "operation_rollback",
-    "editorial_apply",
-    "editorial_restore"
+    "plugin_gateway_execute",
+    "plugin_gateway_rollback",
+    "plugin_gateway_batch",
+    "operation_apply",
+    "extension_apply",
+    "extension_restore"
   ],
   "arbitrary_php": false,
   "shell_execution": false,
@@ -136,5 +148,10 @@
   "write_policy": "Exact local approval, except explicitly authorized snapshot-backed reversible operations",
   "verification": "Native readback and guarded snapshots; frontend expectations are separate actual HTTP checks",
   "minimum_advanced_connector_version": "1.5.5",
-  "managed_operations_minimum_connector_version": "1.5.6"
+  "managed_operations_minimum_connector_version": "1.5.6",
+  "universal_engine_minimum_connector_version": "1.5.7",
+  "additional_native_tools": [
+    "wordrava_native_read",
+    "wordrava_native_write"
+  ]
 }

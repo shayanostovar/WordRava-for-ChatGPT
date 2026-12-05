@@ -1,5 +1,5 @@
 {
-  "version": "1.5.6",
+  "version": "1.5.7",
   "scope": "tested-native-source-preview",
   "complete_connector_release": false,
   "production_published": false,
@@ -9,17 +9,15 @@
   "packages": [
     {
       "locale": "en",
-      "file": "wordrava-connector-1.5.6-native-preview-en.zip",
-      "bytes": 1097907,
-      "sha256": "6204092e4d209ff2d30b98fb895db05307608d46d6b9af3929f90df6dd34b23b"
+      "file": "wordrava-connector-1.5.7-native-preview-en.zip",
+      "bytes": 1411365,
+      "sha256": "0728b85352427aa917c25e5128762d94fbcf4be7980625566a89537de18c0351"
     },
     {
       "locale": "fa",
-      "file": "wordrava-connector-1.5.6-native-preview-fa.zip",
-      "bytes": 1097907,
-      "sha256": "a27f6f91f6fe71a7c89d8e31818afefc9c6a894a3eddc235fabdf96b5527fbc6"
+      "file": "wordrava-connector-1.5.7-native-preview-fa.zip",
+      "bytes": 1411365,
+      "sha256": "7b8b4d0cd99a92e88b4d504ba2b5df042fad086857de1f90ec12b6fab6e9c101"
     }
-  ],
-  "download_published": true,
-  "source_connector_commit": "14f78aea463314b994f8cc4104dd65a412549695"
+  ]
 }

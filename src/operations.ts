@@ -147,30 +147,32 @@ export function registerDedicatedOperations(server: McpServer, submit: Submit, a
     if(item_id===target_id) return invalidBuilderInput();
     return compatibilityWrite(site_id,'polylang_link',{target_id,expected_revision,expected_target_revision},user_confirmed,request_id,content_type,item_id);
   });
+  const literalSelection={expected_matches:z.number().int().min(0).max(10000).optional(),match_index:z.number().int().min(1).optional(),match_indices:z.array(z.number().int().min(1)).min(1).max(1000).optional(),position:z.number().int().min(0).optional(),positions:z.array(z.number().int().min(0)).min(1).max(1000).optional(),replace_all:z.literal(true).optional()};
+  const dynamicField=z.string().regex(/^[A-Za-z_][A-Za-z0-9_.-]{0,149}$/);
   server.registerTool('wordrava_read_builder', {
     outputSchema:queuedJobSchema,title:'Read native page builder',
-    description:'Preview: inspect native Elementor or Gutenberg node inventory, parent IDs, supported fields/controls, document and latest snapshot revisions. Read a page of nodes, or one field/control with its exact node ID. Requires Center preview enabled and Connector 1.2.0. Not a generic page source replacement.',
-    inputSchema:{...builderIdentity,builder:z.enum(['auto','elementor','gutenberg']),offset:z.number().int().min(0).max(5000).optional(),node_id:nodeId.optional(),field:builderField.optional(),control:controlKey.optional()},
+    description:'Read current or historical Elementor documents through parent-post authorization. Connector 1.5.7 uses the shared native editor: up to 500 compact nodes with explicit byte-budget continuation, real registered fields/controls, exact large-field ranges, and selectable snapshots. document=true returns complete JSON through ranges. Gutenberg retains its native compatibility path.',
+    inputSchema:{...builderIdentity,builder:z.enum(['auto','elementor','gutenberg']),offset:z.number().int().min(0).optional(),length:z.number().int().min(1).max(60000).optional(),per_page:z.number().int().min(1).max(500).optional(),include_controls:z.boolean().optional(),document:z.boolean().optional(),node_id:nodeId.optional(),field:dynamicField.optional(),control:controlKey.optional()},
     annotations:queuedRead,_meta:builderMeta(false,'Read page builder'),
-  },async({site_id,content_type,item_id,builder,offset,node_id,field,control})=>{
-    if((node_id===undefined)!==(field===undefined&&control===undefined)||(field!==undefined&&control!==undefined)||(node_id!==undefined&&offset!==undefined))return invalidBuilderInput();
-    const query=node_id===undefined?{offset:offset??0}:control!==undefined?{node_id,control}:{node_id,field};
+  },async({site_id,content_type,item_id,builder,node_id,field,control,...options})=>{
+    if((node_id===undefined)!==(field===undefined&&control===undefined)||(field!==undefined&&control!==undefined))return invalidBuilderInput();
+    const query=node_id===undefined?options:{node_id,...(control!==undefined?{control}:{field}),...options};
     return submit(site_id,{kind:'builder_read',contentType:content_type,itemId:item_id,title:builder,content:JSON.stringify(query)},false);
   });
   server.registerTool('wordrava_patch_builder', {
     outputSchema:queuedJobSchema,title:'Patch native page builder field',
-    description:'Preview: replace one exact unique fragment in a supported Elementor/Gutenberg text or HTML field, after reading its current value and obtaining exact approval. Requires document hash and modified_gmt. No executable markup or generic metadata writes. Inspect the immediate result and verify.',
-    inputSchema:{...builderIdentity,builder,node_id:nodeId,field:builderField,find:z.string().min(1).max(40000),replace:z.string().max(40000),...builderApproval},
+    description:'Connector 1.5.7 patches through the shared native document editor. Empty find fills only an empty field; use wordrava_set_builder_field for direct assignment. Safe inline styles and HTML-widget CSS are validated. A repeated literal is rejected unless a 1-based match index, exact Unicode position, selected indices/positions, or replace_all with expected_matches is explicit. Current revision, modified time, native schema and local approval remain required.',
+    inputSchema:{...builderIdentity,builder,node_id:nodeId,field:dynamicField,find:z.string().max(40000),replace:z.string().max(40000),...literalSelection,...builderApproval},
     annotations:sensitiveWrite,_meta:builderMeta(true,'Patch page builder'),
-  },async({site_id,content_type,item_id,builder,node_id,field,find,replace,expected_revision,expected_modified_gmt,user_confirmed,request_id})=>
-    submit(site_id,{kind:'builder_patch',contentType:content_type,itemId:item_id,title:builder,content:JSON.stringify({node_id,field,find,replace,expected_revision}),expectedModifiedGmt:expected_modified_gmt,confirmChanges:user_confirmed},true,request_id));
+  },async({site_id,content_type,item_id,builder,expected_modified_gmt,user_confirmed,request_id,...parameters})=>
+    submit(site_id,{kind:'builder_patch',contentType:content_type,itemId:item_id,title:builder,content:JSON.stringify(parameters),expectedModifiedGmt:expected_modified_gmt,confirmChanges:user_confirmed},true,request_id));
   server.registerTool('wordrava_set_builder_control', {
-    outputSchema:queuedJobSchema,title:'Set an Elementor control',
-    description:'Preview: set one registered, allowlisted Elementor control using its exact key on an existing node. Read the control first. Supports selected color, typography, alignment, responsive dimensions, image attachment and link controls. Global/dynamic settings and arbitrary metadata are protected. Requires exact approval and fresh revision.',
-    inputSchema:{...builderIdentity,node_id:nodeId,control:controlKey,value:builderControlValue,...builderApproval},
+    outputSchema:queuedJobSchema,title:'Set an installed Elementor control',
+    description:'Connector 1.5.7 validates the actual installed Elementor/Pro/third-party widget control schema through the shared native editor. Supports registered safe controls beyond the old small allowlist. Secrets, executable markup and dynamic/global bindings retain their protections. Read current revision and the installed widget schema first.',
+    inputSchema:{...builderIdentity,node_id:nodeId,control:controlKey,value:z.unknown().refine(v=>Buffer.byteLength(JSON.stringify(v)??'')<=50000,'Control value too large'),...builderApproval},
     annotations:sensitiveWrite,_meta:builderMeta(true,'Set Elementor control'),
-  },async({site_id,content_type,item_id,node_id,control,value,expected_revision,expected_modified_gmt,user_confirmed,request_id})=>
-    submit(site_id,{kind:'builder_control',contentType:content_type,itemId:item_id,title:'elementor',content:JSON.stringify({node_id,control,value,expected_revision}),expectedModifiedGmt:expected_modified_gmt,confirmChanges:user_confirmed},true,request_id));
+  },async({site_id,content_type,item_id,expected_modified_gmt,user_confirmed,request_id,...parameters})=>
+    submit(site_id,{kind:'builder_control',contentType:content_type,itemId:item_id,title:'elementor',content:JSON.stringify(parameters),expectedModifiedGmt:expected_modified_gmt,confirmChanges:user_confirmed},true,request_id));
   server.registerTool('wordrava_edit_builder_structure', {
     outputSchema:queuedJobSchema,title:'Insert, move or remove a native builder node',
     description:'Preview: insert one supported installed native widget/container or top-level core Gutenberg block, move one node, or remove one exact subtree. Read tree and parent IDs first. Use __document__ for the root. Position is zero-based in destination after removing a moved node. Elementor supports flex containers; Gutenberg supports top-level blocks only. Deletion may remove all descendants. User must approve the exact action and impact.',
@@ -182,12 +184,14 @@ export function registerDedicatedOperations(server: McpServer, submit: Submit, a
     return submit(site_id,{kind:'builder_structure',contentType:content_type,itemId:item_id,title:builder,content:JSON.stringify({action,expected_revision,...patch}),expectedModifiedGmt:expected_modified_gmt,confirmChanges:user_confirmed},true,request_id);
   });
   server.registerTool('wordrava_restore_builder_snapshot', {
-    outputSchema:queuedJobSchema,title:'Restore latest native builder snapshot',
-    description:'Preview: restore only the latest protected local pre-edit snapshot of one Elementor/Gutenberg document. Read current document and snapshot revisions first. This replaces the current native tree with the previous tree and may undo an entire edit. Obtain exact explicit approval. This is not full site backup or arbitrary revision history. Inspect the immediate result and reread.',
-    inputSchema:{...builderIdentity,builder,snapshot_revision:builderRevision,...builderApproval},
+    outputSchema:queuedJobSchema,title:'Restore a selected builder snapshot or revision',
+    description:'Restore a chosen encrypted snapshot_id or native historical revision_id on Connector 1.5.7. Read current document revision/modified time and list snapshots/revisions first. snapshot_revision retains support for older protected snapshots. Exactly one selection is required; current permissions, local approval, editor locks and readback remain enforced.',
+    inputSchema:{...builderIdentity,builder,snapshot_revision:builderRevision.optional(),snapshot_id:z.string().uuid().optional(),revision_id:z.number().int().positive().optional(),...builderApproval},
     annotations:sensitiveWrite,_meta:builderMeta(true,'Restore builder snapshot'),
-  },async({site_id,content_type,item_id,builder,snapshot_revision,expected_revision,expected_modified_gmt,user_confirmed,request_id})=>
-    submit(site_id,{kind:'builder_restore',contentType:content_type,itemId:item_id,title:builder,content:JSON.stringify({snapshot_revision,expected_revision}),expectedModifiedGmt:expected_modified_gmt,confirmChanges:user_confirmed},true,request_id));
+  },async({site_id,content_type,item_id,builder,expected_modified_gmt,user_confirmed,request_id,...parameters})=>{
+    if([parameters.snapshot_revision,parameters.snapshot_id,parameters.revision_id].filter(v=>v!==undefined).length!==1)return invalidBuilderInput();
+    return submit(site_id,{kind:'builder_restore',contentType:content_type,itemId:item_id,title:builder,content:JSON.stringify(parameters),expectedModifiedGmt:expected_modified_gmt,confirmChanges:user_confirmed},true,request_id);
+  });
   server.registerTool('wordrava_list_themes', {
     outputSchema: queuedJobSchema,
     title: 'List installed themes',

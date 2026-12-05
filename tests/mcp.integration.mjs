@@ -141,7 +141,7 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
   const { tools } = await full.listTools();
   const byName = Object.fromEntries(tools.map(tool => [tool.name, tool]));
   mkdirSync('dist', { recursive: true });
-  writeFileSync('dist/tool-catalog-1.5.6.json', JSON.stringify(tools, null, 2) + '\n');
+  writeFileSync('dist/tool-catalog-1.5.7.json', JSON.stringify(tools, null, 2) + '\n');
   const call = (name, args = {}, client = full) => client.callTool({ name, arguments: args });
   const errorOf = result => JSON.parse(result.content[0].text).error;
   const postCount = () => requests.filter(r => r.method === 'POST').length;
@@ -150,7 +150,7 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
     const response = await fetch(endpoint + '/mcp', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }) });
     assert.equal(response.status, 401); assert.match(response.headers.get('www-authenticate'), /resource_metadata=/);
-    assert.equal((await (await fetch(endpoint + '/health')).json()).version, '1.5.6');
+    assert.equal((await (await fetch(endpoint + '/health')).json()).version, '1.5.7');
     const metadata = await (await fetch(endpoint + '/.well-known/oauth-protected-resource')).json();
     assert.equal(metadata.resource, 'https://wordrava.shayanostovar.com/mcp');
     assert.ok(metadata.resource_policy_uri.endsWith('/privacy'));
@@ -160,7 +160,7 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
     const response = await fetch(endpoint + '/mcp?catalog=1');
     assert.equal(response.status, 200);
     const catalog = await response.json();
-    assert.equal(catalog.version, '1.5.6');
+    assert.equal(catalog.version, '1.5.7');
     assert.equal(catalog.metadata_only, true);
     assert.equal(catalog.authentication_required_for_execution, true);
     assert.equal(catalog.tool_count, tools.length);
@@ -368,26 +368,23 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
     assert.deepEqual(JSON.parse(req.body.content),{expected_revision:digest,name:'Updated product',regular_price:'15.25'});
   });
   await t.test('Contact Form 7 staging adapter: native metadata and exact rename contract',async()=>{
-    const names=['wordrava_cf7_list_forms','wordrava_cf7_get_form','wordrava_cf7_rename_form'];
+    assert.ok(byName.wordrava_cf7_list_forms,'native CF7 listing is a default production tool');
+    const names=['wordrava_cf7_get_form','wordrava_cf7_rename_form'];
     const enabled=process.env.WORDRAVA_PLUGIN_ADAPTERS_DEV==='true' && process.env.NODE_ENV==='development';
     for (const name of names) assert.equal(!!byName[name],enabled,name);
     if (!enabled) return;
-    const listed=await call(names[0],{site_id:siteId,page:1,per_page:10},read);
-    assert.equal(JSON.parse(listed.structuredContent.result).items[0].id,7);
-    let req=requests.findLast(r=>r.method==='POST');
-    assert.equal(req.body.kind,'cf7_form_list');
-    assert.deepEqual(JSON.parse(req.body.content),{page:1,per_page:10});
-    const exact=await call(names[1],{site_id:siteId,item_id:7},read);
+    let req;
+    const exact=await call(names[0],{site_id:siteId,item_id:7},read);
     assert.equal(JSON.parse(exact.structuredContent.result).form.fields[0].required,true);
     const patch={site_id:siteId,item_id:7,expected_revision:digest,title:'Renamed form',request_id:requestId,user_confirmed:true};
     const before=postCount();
-    assert.equal(errorOf(await call(names[2],patch,read)).code,'insufficient_scope');
-    assert.equal((await call(names[2],{...patch,title:'<script>bad</script>'})).isError,true);
-    assert.equal((await call(names[2],{...patch,expected_revision:'stale'})).isError,true);
-    assert.equal((await call(names[2],{...patch,user_confirmed:false})).isError,true);
+    assert.equal(errorOf(await call(names[1],patch,read)).code,'insufficient_scope');
+    assert.equal((await call(names[1],{...patch,title:'<script>bad</script>'})).isError,true);
+    assert.equal((await call(names[1],{...patch,expected_revision:'stale'})).isError,true);
+    assert.equal((await call(names[1],{...patch,user_confirmed:false})).isError,true);
     assert.equal((await call(names[0],{site_id:siteId,per_page:26},read)).isError,true);
     assert.equal(postCount(),before);
-    const renamed=await call(names[2],patch);
+    const renamed=await call(names[1],patch);
     assert.equal(renamed.structuredContent.status,'running');
     assert.equal(renamed.structuredContent.requires_local_human_approval,true);
     req=requests.findLast(r=>r.method==='POST');
