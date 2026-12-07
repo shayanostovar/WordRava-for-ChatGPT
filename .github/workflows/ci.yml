@@ -21,6 +21,8 @@ jobs:
         run: python3 tests/check_protocol.py
       - name: Check marketplace metadata, tool annotations and OAuth
         run: python3 tests/check_marketplace.py
+      - name: Verify coordinated standard EN/FA preview archives
+        run: python3 tests/check_native_preview_packages.py
       - name: Reject unsupported Personal import schemas
         run: python3 tests/check_package_schema.py
       - name: Exercise universal development tools with the opt-in flag
