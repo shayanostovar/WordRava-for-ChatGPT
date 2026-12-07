@@ -142,7 +142,7 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
   do {const page=await full.listTools(cursor?{cursor}:{});tools.push(...page.tools);cursor=page.nextCursor;} while(cursor);
   const byName = Object.fromEntries(tools.map(tool => [tool.name, tool]));
   mkdirSync('dist', { recursive: true });
-  writeFileSync('dist/tool-catalog-1.6.1.json', JSON.stringify(tools, null, 2) + '\n');
+  writeFileSync('dist/tool-catalog-1.6.2.json', JSON.stringify(tools, null, 2) + '\n');
   const call = (name, args = {}, client = full) => client.callTool({ name, arguments: args });
   const errorOf = result => JSON.parse(result.content[0].text).error;
   const postCount = () => requests.filter(r => r.method === 'POST').length;
@@ -151,7 +151,7 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
     const response = await fetch(endpoint + '/mcp', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }) });
     assert.equal(response.status, 401); assert.match(response.headers.get('www-authenticate'), /resource_metadata=/);
-    assert.equal((await (await fetch(endpoint + '/health')).json()).version, '1.6.1');
+    assert.equal((await (await fetch(endpoint + '/health')).json()).version, '1.6.2');
     const metadata = await (await fetch(endpoint + '/.well-known/oauth-protected-resource')).json();
     assert.equal(metadata.resource, 'https://wordrava.shayanostovar.com/mcp');
     assert.ok(metadata.resource_policy_uri.endsWith('/privacy'));
@@ -161,7 +161,7 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
     const response = await fetch(endpoint + '/mcp?catalog=1');
     assert.equal(response.status, 200);
     const catalog = await response.json();
-    assert.equal(catalog.version, '1.6.1');
+    assert.equal(catalog.version, '1.6.2');
     assert.equal(catalog.metadata_only, true);
     assert.equal(catalog.authentication_required_for_execution, true);
     assert.equal(catalog.tool_count, tools.length);
