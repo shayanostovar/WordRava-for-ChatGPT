@@ -5,9 +5,9 @@
   <p><strong>Manage your WordPress website through natural language.</strong></p>
   <p>Connect WordPress with ChatGPT and Codex using the Model Context Protocol (MCP).</p>
 
-  <a href="docs/RELEASE_1.6.0.md"><img alt="Source version 1.6.0" src="https://img.shields.io/badge/source%20version-1.6.0-2563eb?style=flat-square"></a>
-  <a href="docs/VERIFICATION_1.6.0.md"><img alt="194 MCP tools" src="https://img.shields.io/badge/MCP%20tools-194-2563eb?style=flat-square"></a>
-  <a href="docs/VERIFICATION_1.6.0.md"><img alt="116 of 117 tested plugin versions" src="https://img.shields.io/badge/plugin%20proofs-116%2F117-16803c?style=flat-square"></a>
+  <a href="docs/RELEASE_1.6.1.md"><img alt="Source version 1.6.1" src="https://img.shields.io/badge/source%20version-1.6.1-2563eb?style=flat-square"></a>
+  <a href="docs/VERIFICATION_1.6.1.md"><img alt="194 MCP tools" src="https://img.shields.io/badge/MCP%20tools-194-2563eb?style=flat-square"></a>
+  <a href="docs/VERIFICATION_1.6.1.md"><img alt="116 of 117 tested plugin versions" src="https://img.shields.io/badge/plugin%20proofs-116%2F117-16803c?style=flat-square"></a>
   <a href="https://github.com/shayanostovar/WordRava-for-ChatGPT/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/shayanostovar/WordRava-for-ChatGPT?style=flat-square"></a>
   <img alt="Languages English and Persian" src="https://img.shields.io/badge/languages-EN%20%7C%20FA-64748b?style=flat-square">
 
@@ -24,7 +24,7 @@ WordRava connects AI assistants to your actual WordPress website. Instead of rep
 
 The MCP service translates supported requests into structured WordPress operations, checks your site's permissions, and returns real execution results. WordRava is designed for website owners, WordPress developers, agencies and content teams.
 
-> **Current coordinated source release: 1.6.0.** The English and Persian WordPress packages below are tested native previews, not a fully published marketplace release. Production deployment, client authorization and marketplace approval are separate.
+> **Current coordinated source release: 1.6.1.** The English and Persian WordPress packages below are tested native previews, not a fully published marketplace release. Production deployment, client authorization and marketplace approval are separate.
 
 ## What you can do
 
@@ -85,10 +85,10 @@ Custom MCP availability and write permissions depend on the AI client's plan, wo
 
 ## Connector downloads
 
-| Language | WordPress Connector 1.6.0 native preview |
+| Language | WordPress Connector 1.6.1 native preview |
 | --- | --- |
-| English | [Download EN ZIP](downloads/native-preview/wordrava-connector-1.6.0-native-preview-en.zip?raw=true) |
-| فارسی | [دانلود نسخه فارسی](downloads/native-preview/wordrava-connector-1.6.0-native-preview-fa.zip?raw=true) |
+| English | [Download EN ZIP](downloads/native-preview/wordrava-connector-1.6.1-native-preview-en.zip?raw=true) |
+| فارسی | [دانلود نسخه فارسی](downloads/native-preview/wordrava-connector-1.6.1-native-preview-fa.zip?raw=true) |
 
 See the [download manifest](downloads/native-preview/manifest.json) for exact SHA-256 checksums, package sizes and release scope.
 
@@ -148,15 +148,15 @@ Direct mode was introduced with coordinated Center and Connector 1.5.0. Use comp
 
 | Resource | Link |
 | --- | --- |
-| Current source release | [1.6.0 release notes](docs/RELEASE_1.6.0.md) |
-| Current verification | [1.6.0 test and capability evidence](docs/VERIFICATION_1.6.0.md) |
-| Coordinated synchronization | [1.6.0 synchronization](docs/SYNCHRONIZATION_1.6.0.md) |
+| Current source release | [1.6.1 release notes](docs/RELEASE_1.6.1.md) |
+| Current verification | [1.6.1 test and capability evidence](docs/VERIFICATION_1.6.1.md) |
+| Coordinated synchronization | [1.6.1 synchronization](docs/SYNCHRONIZATION_1.6.1.md) |
 | Integration | [Runtime integration notes](docs/INTEGRATION.md) |
 | Previous versions | [1.5.7](docs/RELEASE_1.5.7.md) · [1.5.6](docs/RELEASE_1.5.6.md) · [1.5.5](docs/RELEASE_1.5.5.md) |
 | Shared contracts | [Protocol](contracts/wordrava-protocol-v1.json) · [Native operations](contracts/native-operations-v1.json) · [AI plan](contracts/plugin-runtime-v1.json) |
 | Earlier acceptance evidence | [1.5.0 native acceptance](contracts/native-acceptance-1.5.0.json) |
 
-The 1.6.0 verification documents an actual SDK registry of 194 default MCP tools, isolated integration suites, native approval checks, WordPress installer tests and plugin capability proofs. These are source-level test results, not an independent security certification or proof of marketplace approval.
+The 1.6.1 verification documents an actual SDK registry of 194 default MCP tools, isolated integration suites, native approval checks, WordPress installer tests and plugin capability proofs. These are source-level test results, not an independent security certification or proof of marketplace approval.
 
 ## فارسی
 
@@ -167,8 +167,8 @@ The 1.6.0 verification documents an actual SDK registry of 194 default MCP tools
 در نسخه ۱.۶.۰، عملیات معمول و مجاز تحت سطح دسترسی Read & Write می‌توانند مستقیماً اجرا شوند؛ تغییرات پرریسک همچنان به بررسی محلی نیاز دارند. ابزار نتیجه واقعی را از وردپرس دریافت و اعتبارسنجی می‌کند. برای افزونه ناشناخته، هوش مصنوعی قابلیت‌ها و ساختار نسخه نصب‌شده را بررسی و طرحی قابل‌اعتبارسنجی ایجاد می‌کند.
 
 - [وب‌سایت وردراوا](https://wordrava.shayanostovar.com/fa/)
-- [دانلود پیش‌نمایش فارسی افزونه ۱.۶.۰](downloads/native-preview/wordrava-connector-1.6.0-native-preview-fa.zip?raw=true)
-- [مستندات نسخه و آزمون‌ها](docs/VERIFICATION_1.6.0.md)
+- [دانلود پیش‌نمایش فارسی افزونه ۱.۶.۰](downloads/native-preview/wordrava-connector-1.6.1-native-preview-fa.zip?raw=true)
+- [مستندات نسخه و آزمون‌ها](docs/VERIFICATION_1.6.1.md)
 
 ابتدا روی یک وب‌سایت آزمایشی و با دسترسی فقط‌خواندنی شروع کنید. بسته فوق پیش‌نمایش فنی است؛ وضعیت انتشار رسمی و تأیید مارکت‌پلیس مستقل از آن است.
 
