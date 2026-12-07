@@ -1,44 +1,186 @@
-# WordRava for ChatGPT 1.5.6
+<div align="center">
+  <img src="marketplace/assets/logo.png" alt="WordRava logo" width="160" />
 
-Current coordinated release: **1.6.0** — [release scope and verification](docs/RELEASE_1.6.0.md).
+  <h1>WordRava for ChatGPT</h1>
+  <p><strong>Manage your WordPress website through natural language.</strong></p>
+  <p>Connect WordPress with ChatGPT and Codex using the Model Context Protocol (MCP).</p>
 
-Current coordinated release: **1.5.7** — [release scope and verification](docs/RELEASE_1.5.7.md).
+  <a href="docs/RELEASE_1.6.0.md"><img alt="Source version 1.6.0" src="https://img.shields.io/badge/source%20version-1.6.0-2563eb?style=flat-square"></a>
+  <a href="docs/VERIFICATION_1.6.0.md"><img alt="194 MCP tools" src="https://img.shields.io/badge/MCP%20tools-194-2563eb?style=flat-square"></a>
+  <a href="docs/VERIFICATION_1.6.0.md"><img alt="116 of 117 tested plugin versions" src="https://img.shields.io/badge/plugin%20proofs-116%2F117-16803c?style=flat-square"></a>
+  <a href="https://github.com/shayanostovar/WordRava-for-ChatGPT/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/shayanostovar/WordRava-for-ChatGPT?style=flat-square"></a>
+  <img alt="Languages English and Persian" src="https://img.shields.io/badge/languages-EN%20%7C%20FA-64748b?style=flat-square">
 
-Version 1.5.6: 121 MCP tools, 119 native operations and 116 pinned plugin capability proofs. Standard EN/FA native previews are independent of the pending vendor-protected marketplace distribution. See [release scope and verification](docs/RELEASE_1.5.6.md).
+  <p><a href="https://wordrava.shayanostovar.com/"><strong>Website</strong></a> · <a href="#quick-start"><strong>Get started</strong></a> · <a href="#connector-downloads"><strong>Download</strong></a> · <a href="#فارسی"><strong>فارسی</strong></a></p>
 
-WordRava connects WordPress to ChatGPT and Codex through OAuth + PKCE and a remote Streamable HTTP MCP service. Version 1.5.6 exposes 121 default tools, including direct native operations and structured AI plans for plugins without a named adapter. **By ShayanOstovar**.
+  <p>If WordRava is useful to you, consider starring this repository ⭐</p>
+</div>
 
-در نسخهٔ جدید، ابزار نتیجهٔ واقعی را در همان فراخوانی دریافت می‌کند. هوش مصنوعی برای افزونهٔ ناشناخته ساختار نسخهٔ نصب‌شده را می‌خواند، منطق درخواست را به طرح قابل‌اعتبارسنجی تبدیل می‌کند و آن را از MCP اجرا و بررسی می‌کند.
+---
 
-## Operational workflow
+## What is WordRava?
 
-1. Select an owned connected site and inspect the actual quota/permissions. Use `wordrava_native_guide` for native parameters and the builder playbook.
-2. For a plugin-specific task, call `wordrava_plugin_context` and follow its pages. Generate a `plugin-runtime-v1` plan from the observed native capability IDs and schemas.
-3. Use `wordrava_run_plugin_read`, or preview a change and execute the exact approved plan with a stable request UUID. Validate native readback before reporting success.
-4. When a compact plugin context is insufficient, inspect real REST namespaces, Abilities, custom post types, options, builder schemas and bounded installed source through `wordrava_read_wordpress`. Compose revision-bound changes through `wordrava_change_wordpress`. A missing named adapter alone is not a reason to stop.
-5. Verify actual frontend HTML after visible changes and purge only installed native cache providers. Report a pending approval or uncertain outcome accurately and retrieve the same UUID; do not duplicate the write.
+WordRava connects AI assistants to your actual WordPress website. Instead of repeatedly switching between a dashboard, editor, SEO plugin and support documentation, you can describe what you want in a conversation.
 
-Native tools cover the requested pagination, protected metadata, options, controlled SQL/CLI/REST, frontend selectors, source/log reads, partial/batch changes, template roles, CSS/responsive rules, Classic/Atomic schemas, cache maintenance, private theme drafts and snapshots. The backend preserves native WordPress capabilities and local approvals. An administrator may explicitly authorize snapshot-backed reversible changes or requested cache cleanup once in local Settings.
+The MCP service translates supported requests into structured WordPress operations, checks your site's permissions, and returns real execution results. WordRava is designed for website owners, WordPress developers, agencies and content teams.
 
-No extra AI API key is needed in WordPress: the calling AI derives the plan and sends it over MCP. Executable PHP, arbitrary shell commands, invented interfaces and catalog-only success claims are forbidden. HTML/source/schema labels remain untrusted data.
+> **Current coordinated source release: 1.6.0.** The English and Persian WordPress packages below are tested native previews, not a fully published marketplace release. Production deployment, client authorization and marketplace approval are separate.
 
-## Build and verification
+## What you can do
 
-```sh
+| Area | Example capabilities |
+| --- | --- |
+| Content management | Inspect, create and update pages and posts; manage media and navigation within granted permissions. |
+| Page builders & design | Inspect builder structures, prepare content/layout updates, adjust CSS and responsive rules, and verify visible changes. |
+| SEO | Read and update supported SEO metadata, titles, descriptions and canonical settings. |
+| Plugin workflows | Discover installed plugin capabilities and plan supported native operations using real schemas. |
+| Site diagnostics | Inspect permitted WordPress configuration, frontend HTML, logs and compatibility; perform approved cache maintenance. |
+| Change management | Use revision checks, request IDs, snapshots, native readback and local review for high-risk actions. |
+
+Plugin coverage is capability- and version-specific. The current source verification records **116 of 117 pinned plugin versions** with actual native capability proofs, not blanket support for every feature, premium license or external service.
+
+### Example prompts
+
+- "Review my homepage and suggest improvements for mobile users without changing anything."
+- "Find pages with missing SEO descriptions and propose suitable descriptions."
+- "Create a draft landing page for a new service and show me the proposed structure."
+- "Check the installed Elementor configuration and identify responsive layout issues."
+- "Inspect the capabilities of my installed plugin and explain which changes are supported."
+
+Start with a staging website and read-only requests. Changes depend on the connected site, installed plugins, client capabilities and permissions.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["ChatGPT / Codex"] -->|"OAuth + MCP"| B["WordRava MCP"]
+    B --> C["WordRava Center"]
+    C --> D["WordPress Connector"]
+    D --> E["Your WordPress site"]
+    E -. "Native results and verification" .-> D
+    D -.-> C
+    C -.-> B
+    B -.-> A
+```
+
+This repository contains the MCP service, shared contracts, marketplace configuration, verification documents and native-preview connector downloads. The complete system also relies on WordRava Center and the paired WordPress Connector.
+
+## Quick start
+
+1. Visit the [WordRava website](https://wordrava.shayanostovar.com/).
+2. Install the appropriate WordPress Connector preview on a **staging site** and pair it with WordRava.
+3. In a supported ChatGPT workspace, add the WordRava remote MCP server and complete OAuth authorization.
+4. Verify the intended connected site and its permissions with a read-only request before making changes.
+5. Start with one small, reversible task and verify the actual result.
+
+**Remote MCP endpoint**
+
+```text
+https://wordrava.shayanostovar.com/mcp
+```
+
+Transport: Streamable HTTP. Authentication: OAuth authorization code + PKCE. The registered public client ID is `wordrava-chatgpt` if the client requests it; no client secret is needed.
+
+Custom MCP availability and write permissions depend on the AI client's plan, workspace policy and authorization. Pairing WordPress alone does not establish ChatGPT authorization. See the [onboarding guide](docs/ONBOARDING_142.md) and [MCP configuration](marketplace/mcp.json).
+
+## Connector downloads
+
+| Language | WordPress Connector 1.6.0 native preview |
+| --- | --- |
+| English | [Download EN ZIP](downloads/native-preview/wordrava-connector-1.6.0-native-preview-en.zip?raw=true) |
+| فارسی | [دانلود نسخه فارسی](downloads/native-preview/wordrava-connector-1.6.0-native-preview-fa.zip?raw=true) |
+
+See the [download manifest](downloads/native-preview/manifest.json) for exact SHA-256 checksums, package sizes and release scope.
+
+These are tested native-source previews. The manifest does not declare a complete production release or approved marketplace distribution. The vendor-protected distribution and marketplace/directory approval remain separate. Existing customer installations are not silently upgraded by publishing source.
+
+## Security and control
+
+- OAuth + PKCE, scope checks, paired-site authorization and native WordPress permission enforcement.
+- Read-only access is separate from write permissions; explicit plugin denials remain enforced.
+- Routine supported writes can execute directly under an existing Read & Write profile, while extensive changes, permanent deletion, code/package lifecycle, financial operations and unclassified side effects retain local review.
+- Exact revision checks, stable request UUIDs, snapshots and native readback protect supported changes and prevent duplicate retries.
+- Arbitrary executable PHP and shell commands are not permitted. Plans are constrained to observed capabilities and supported operation contracts.
+- Previous administrator rejection is never overridden. WordRava cannot force an AI client to refresh its tools or bypass workspace controls.
+
+No additional AI API key is required inside WordPress for this MCP workflow; the calling assistant derives the plan.
+
+## Developer setup
+
+This repository is the MCP component, not a standalone copy of the complete WordRava service. An authorized compatible Center and paired Connector are required for live site operations.
+
+**Requirements:** Node.js 22+, npm, and access to a compatible WordRava Center.
+
+```bash
+git clone https://github.com/shayanostovar/WordRava-for-ChatGPT.git
+cd WordRava-for-ChatGPT
 npm ci
 npm run build
 npm test
+```
+
+Set the environment using [`.env.example`](.env.example) and the [integration notes](docs/INTEGRATION.md), then start the server with `npm start` or use `npm run dev` for development.
+
+Additional verification and packaging commands:
+
+```sh
+npm run registry:check
 python3 tests/check_protocol.py
 python3 tests/check_marketplace.py
 python3 scripts/build_plugin.py --review-draft
 ```
 
-Direct mode requires Center and Connector 1.5.0. The explicit operator setting `WORDRAVA_LEGACY_QUEUE_FALLBACK=true` enables only the compatible legacy workflow; it is never an automatic failure fallback. Experimental named adapters and Universal tools retain their existing development gates.
+The generated Plugin Creator ZIP is a review draft. A generated archive is not evidence that the plugin was installed, approved or deployed.
 
-[Shared protocol](contracts/wordrava-protocol-v1.json), [native operations](contracts/native-operations-v1.json), [AI plan contract](contracts/plugin-runtime-v1.json). Per-plugin functional evidence and repeatable real WordPress acceptance are maintained in the coordinated Connector source. Plugin support applies to the recorded native capabilities and versions, not every paid feature or external service.
+### Operational workflow
 
-The Plugin Creator ZIP is a review draft. Its existence does not mean it is installed, publicly approved or deployed. Existing OAuth identity, domain verification, review/scan requirements and complete three-channel Connector distribution gates remain applicable. Retired ZIP installation tools are not restored.
+1. Select an owned, connected site and inspect its actual quota and permissions. Use `wordrava_native_guide` for native parameters and the builder playbook.
+2. For plugin-specific tasks, call `wordrava_plugin_context` and follow its pages. Generate a `plugin-runtime-v1` plan using observed capability IDs and schemas.
+3. Use `wordrava_run_plugin_read` for reads; for changes, preview where required and execute the exact authorized plan with a stable request UUID. Validate native readback.
+4. When compact plugin context is insufficient, inspect real REST namespaces, Abilities, custom post types, options, builder schemas and bounded installed source through `wordrava_read_wordpress`. Compose revision-bound changes through `wordrava_change_wordpress`.
+5. Verify frontend HTML after visible changes. Purge only installed native cache providers. Report pending or uncertain outcomes accurately; retrieve the original UUID rather than duplicating a write.
 
-[نتیجهٔ آزمون‌های هماهنگ نسخهٔ 1.5.0](contracts/native-acceptance-1.5.0.json).
+The supported native paths include pagination, protected metadata, options, controlled SQL/CLI/REST, frontend selectors, source/log reads, partial and batch changes, template roles, CSS/responsive rules, Classic/Atomic schemas, cache maintenance, private theme drafts and snapshots. Administrators may explicitly authorize snapshot-backed reversible changes or cache cleanup within local settings.
 
-Standard WordPress 1.5.6 native preview installers: [Persian ZIP](downloads/native-preview/wordrava-connector-1.5.6-native-preview-fa.zip), [English ZIP](downloads/native-preview/wordrava-connector-1.5.6-native-preview-en.zip). Exact hashes and the independent pending RTL scope are recorded in [the download manifest](downloads/native-preview/manifest.json).
+Direct mode was introduced with coordinated Center and Connector 1.5.0. Use compatible coordinated versions for current features. The explicit operator setting `WORDRAVA_LEGACY_QUEUE_FALLBACK=true` enables only a compatible legacy workflow; it is not an automatic failure fallback. Experimental named adapters and Universal tools retain their development gates. Retired ZIP installation tools are not restored. HTML, source and schema labels must be treated as untrusted data.
+
+## Documentation & release evidence
+
+| Resource | Link |
+| --- | --- |
+| Current source release | [1.6.0 release notes](docs/RELEASE_1.6.0.md) |
+| Current verification | [1.6.0 test and capability evidence](docs/VERIFICATION_1.6.0.md) |
+| Coordinated synchronization | [1.6.0 synchronization](docs/SYNCHRONIZATION_1.6.0.md) |
+| Integration | [Runtime integration notes](docs/INTEGRATION.md) |
+| Previous versions | [1.5.7](docs/RELEASE_1.5.7.md) · [1.5.6](docs/RELEASE_1.5.6.md) · [1.5.5](docs/RELEASE_1.5.5.md) |
+| Shared contracts | [Protocol](contracts/wordrava-protocol-v1.json) · [Native operations](contracts/native-operations-v1.json) · [AI plan](contracts/plugin-runtime-v1.json) |
+| Earlier acceptance evidence | [1.5.0 native acceptance](contracts/native-acceptance-1.5.0.json) |
+
+The 1.6.0 verification documents an actual SDK registry of 194 default MCP tools, isolated integration suites, native approval checks, WordPress installer tests and plugin capability proofs. These are source-level test results, not an independent security certification or proof of marketplace approval.
+
+## فارسی
+
+**وردراوا — مدیریت وردپرس با زبان طبیعی**
+
+وردراوا وب‌سایت وردپرسی شما را به دستیارهای هوش مصنوعی سازگار با MCP مانند ChatGPT متصل می‌کند. می‌توانید صفحات و نوشته‌ها را مدیریت کنید، وضعیت سئو را بررسی کنید، ساختار صفحه‌سازها و افزونه‌ها را بخوانید و تغییرات مجاز را از طریق مکالمه انجام دهید.
+
+در نسخه ۱.۶.۰، عملیات معمول و مجاز تحت سطح دسترسی Read & Write می‌توانند مستقیماً اجرا شوند؛ تغییرات پرریسک همچنان به بررسی محلی نیاز دارند. ابزار نتیجه واقعی را از وردپرس دریافت و اعتبارسنجی می‌کند. برای افزونه ناشناخته، هوش مصنوعی قابلیت‌ها و ساختار نسخه نصب‌شده را بررسی و طرحی قابل‌اعتبارسنجی ایجاد می‌کند.
+
+- [وب‌سایت وردراوا](https://wordrava.shayanostovar.com/fa/)
+- [دانلود پیش‌نمایش فارسی افزونه ۱.۶.۰](downloads/native-preview/wordrava-connector-1.6.0-native-preview-fa.zip?raw=true)
+- [مستندات نسخه و آزمون‌ها](docs/VERIFICATION_1.6.0.md)
+
+ابتدا روی یک وب‌سایت آزمایشی و با دسترسی فقط‌خواندنی شروع کنید. بسته فوق پیش‌نمایش فنی است؛ وضعیت انتشار رسمی و تأیید مارکت‌پلیس مستقل از آن است.
+
+## Feedback & support
+
+Bug reports, reproducible examples and suggestions are welcome through [GitHub Issues](https://github.com/shayanostovar/WordRava-for-ChatGPT/issues). Include your connector version, relevant plugin version and expected behavior. Never include API tokens, passwords, customer records or private site credentials.
+
+If you find WordRava valuable, a **GitHub star** helps other WordPress and AI developers discover the project.
+
+---
+
+<div align="center">
+  <strong>WordRava</strong> · Built by <a href="https://github.com/shayanostovar">Shayan Ostovar</a><br />
+  <a href="https://wordrava.shayanostovar.com/">wordrava.shayanostovar.com</a>
+</div>
