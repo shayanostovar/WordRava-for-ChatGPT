@@ -13,6 +13,7 @@ archives={}
 for p in m['packages']:
     path=folder/p['file']
     raw=path.read_bytes()
+    assert 0 < len(raw) <= 2_000_000, 'Native preview exceeds Center upload limit'
     assert len(raw)==p['bytes'] and hashlib.sha256(raw).hexdigest()==p['sha256']
     assert p['file']==f"wordrava-connector-{version}-native-preview-{p['locale']}.zip"
     with zipfile.ZipFile(path) as z:
