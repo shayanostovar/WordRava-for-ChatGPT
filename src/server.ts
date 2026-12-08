@@ -257,8 +257,8 @@ export function createServer(token: string, session: Session, protocolRevision:s
   const can = (scope: string) => session.scope.split(' ').includes(scope);
   // Observe the original job, never enqueue a duplicate to check status.
   type JobStatus = z.infer<typeof jobStatusSchema>;
-  const terminal = (status:string) => ['success','succeeded','failed','cancelled','expired'].includes(status);
-  const approvalPending = (job:JobStatus) => job.status==='running' && typeof job.result==='string' && job.result.startsWith('{"approval_required":true,');
+  const terminal = (status:string) => ['success','succeeded','failed','cancelled','expired','direct_succeeded','direct_failed','direct_retry'].includes(status);
+  const approvalPending = (job:JobStatus) => job.status==='direct_approval'||job.status==='running' && typeof job.result==='string' && job.result.startsWith('{"approval_required":true,');
   const waitJob = async (site_id:string,job_id:string,maxMs:number,initial?:JobStatus):Promise<JobStatus|undefined> => {
     const deadline=Date.now()+maxMs;
     let latest=initial;
@@ -286,6 +286,12 @@ export function createServer(token: string, session: Session, protocolRevision:s
         const operationId=request_id??randomUUID();
         try {
           const result=queuedJobSchema.parse(await centerPost(`/api/v1/sites/${site_id}/execute`,token,input,operationId,45000));
+          if(result.execution_mode==='outbound_polling'&&result.operation==='queued'){
+            // Observe the original UUID handed off by Center. MCP never posts a
+            // replacement job after a direct timeout or uncertain response.
+            const latest=await waitJob(site_id,operationId,6500);
+            if(latest)return good({...result,...latest,operation_id:operationId,operation:approvalPending(latest)?'approval_required':latest.status==='direct_unknown'?'outcome_unknown':terminal(latest.status)?'completed':'queued',requires_local_human_approval:approvalPending(latest),next_step:terminal(latest.status)?'Inspect the returned original result now.':latest.next_action??result.next_step},queuedJobSchema);
+          }
           return good(result,queuedJobSchema);
         }catch(error) {
           if(error instanceof CenterHttpError)throw error;
@@ -541,7 +547,7 @@ export function createServer(token: string, session: Session, protocolRevision:s
   });
   server.registerTool('wordrava_operation_status', {
     outputSchema: jobStatusSchema,
-    description: 'Automatically wait briefly for an asynchronous operation by job ID. Use the same ID until terminal; never routinely ask for manual sync. A running job with approval_required needs the paired WordPress administrator’s decision in WordRava > Permissions; never approve for the user or assume success. Check the result before retrying any write.',
+    description: 'Inspect the original direct or outbound operation by its existing job_id/operation_id. Completed receipts return immediately; active work is observed briefly. A compatible worker reconciles saved native receipts after a lost response without replaying the operation. Keep the same UUID and never routinely ask for manual sync. When approval_url is returned, show that exact review link to the administrator; never approve for the user or assume success.',
     inputSchema: { site_id: z.string().uuid(), job_id: z.string().uuid() },
     annotations: readAnnotations, _meta: { ...oauthContentRead, 'openai/toolInvocation/invoking': "WordRava: Operation status…", 'openai/toolInvocation/invoked': "WordRava: Checked operation status" },
   }, async ({ site_id, job_id }) => {
@@ -551,7 +557,7 @@ export function createServer(token: string, session: Session, protocolRevision:s
   });
   server.registerTool('wordrava_site_overview', {
     outputSchema: queuedJobSchema,
-    description: 'Queue a read-only WordPress site overview (site name, WordPress version and active theme). Returns an asynchronous job ID.',
+    description: 'Read the WordPress site overview (site name, WordPress version and active theme). Direct execution normally returns the result in this call. If Center safely hands off before dispatch, observe the same operation_id with wordrava_operation_status; never create a duplicate.',
     inputSchema: { site_id: z.string().uuid() }, annotations: queuedReadAnnotations, _meta: { ...oauthContentRead, 'openai/toolInvocation/invoking': "WordRava: Site overview…", 'openai/toolInvocation/invoked': "WordRava: Request submitted" },
   }, async ({ site_id }) => submit(site_id, { kind: 'site_overview', contentType: 'post' }, false));
   server.registerTool('wordrava_list_plugins', {

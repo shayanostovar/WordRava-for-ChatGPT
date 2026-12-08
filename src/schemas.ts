@@ -13,7 +13,8 @@ export const queuedJobSchema = z.object({
 });
 export const jobStatusSchema = z.object({
   job_id: z.string().uuid(), kind: z.string(), status: z.string(),
-  result: z.string().nullable(), execution_mode: z.literal('outbound_polling'),
+  result: z.string().nullable(), execution_mode: z.enum(['direct','outbound_polling']),
+  approval_url:z.string().url().nullable().optional(),approval_reason:z.string().nullable().optional(),
   pending_seconds: z.number().nonnegative().nullable(), next_action: z.string().nullable(),
   automatic_wake_available:z.boolean().optional(), last_worker_poll_utc:z.string().nullable().optional(),
 });

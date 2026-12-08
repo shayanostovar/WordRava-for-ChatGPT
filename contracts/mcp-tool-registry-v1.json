@@ -1,7 +1,7 @@
 {
   "format": "wordrava-tool-registry/1",
-  "tool_catalog_version": "sha256:c3e2dbbba0a868e6b0306f4a4667e07f1f0fdaed78b98deb7ba02aa1fe442f41",
-  "tool_catalog_hash": "c3e2dbbba0a868e6b0306f4a4667e07f1f0fdaed78b98deb7ba02aa1fe442f41",
+  "tool_catalog_version": "sha256:0b6da1a75285cc2a29b40c0cd499aa012704c00b089373848d71ee2bdc3657d1",
+  "tool_catalog_hash": "0b6da1a75285cc2a29b40c0cd499aa012704c00b089373848d71ee2bdc3657d1",
   "tool_count": 194,
   "tools": [
     {
@@ -17083,7 +17083,27 @@
           },
           "execution_mode": {
             "type": "string",
-            "const": "outbound_polling"
+            "enum": [
+              "direct",
+              "outbound_polling"
+            ]
+          },
+          "approval_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "approval_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "pending_seconds": {
             "anyOf": [
@@ -20459,7 +20479,7 @@
     },
     {
       "name": "wordrava_operation_status",
-      "description": "Automatically wait briefly for an asynchronous operation by job ID. Use the same ID until terminal; never routinely ask for manual sync. A running job with approval_required needs the paired WordPress administrator’s decision in WordRava > Permissions; never approve for the user or assume success. Check the result before retrying any write.",
+      "description": "Inspect the original direct or outbound operation by its existing job_id/operation_id. Completed receipts return immediately; active work is observed briefly. A compatible worker reconciles saved native receipts after a lost response without replaying the operation. Keep the same UUID and never routinely ask for manual sync. When approval_url is returned, show that exact review link to the administrator; never approve for the user or assume success.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -20522,7 +20542,27 @@
           },
           "execution_mode": {
             "type": "string",
-            "const": "outbound_polling"
+            "enum": [
+              "direct",
+              "outbound_polling"
+            ]
+          },
+          "approval_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "approval_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "pending_seconds": {
             "anyOf": [
@@ -28936,7 +28976,7 @@
     },
     {
       "name": "wordrava_site_overview",
-      "description": "Queue a read-only WordPress site overview (site name, WordPress version and active theme). Returns an asynchronous job ID.",
+      "description": "Read the WordPress site overview (site name, WordPress version and active theme). Direct execution normally returns the result in this call. If Center safely hands off before dispatch, observe the same operation_id with wordrava_operation_status; never create a duplicate.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -32093,8 +32133,8 @@
       }
     }
   ],
-  "server_version": "1.6.2",
-  "recommended_version": "1.6.2",
+  "server_version": "1.6.3",
+  "recommended_version": "1.6.3",
   "capability_manifest_version": "wordrava-capabilities/1",
   "published_at_utc": null,
   "source": "complete_actual_sdk_tools_list",
