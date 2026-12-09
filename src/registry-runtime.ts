@@ -19,6 +19,7 @@ export class RegistryRuntime {
  private sequence=0;
  private callbacks=new Set<(before:RegistryState|null,next:RegistryState)=>void>();
  private nonces=new Map<string,number>();
+ private subscriptions=new Set<()=>void>();
  private key:{key_id:string;public_key:string;fetched:number}|null=null;
  private keyAttempt=0;
  private polling:Promise<void>|null=null;
@@ -36,11 +37,20 @@ export class RegistryRuntime {
  onRevision(callback:(before:RegistryState|null,next:RegistryState)=>void){this.callbacks.add(callback);return()=>this.callbacks.delete(callback);}
  /** A changed write-only definition never notifies a read-only subscriber. */
  onAuthorizedRevision(scope:string,notify:(expectedHash:string)=>Promise<void>|void){
-  let seen=catalogHash(allowedTools(this.desired?.tools??this.local().tools,scope));
-  return this.onRevision((_before,next)=>{const expected=catalogHash(allowedTools(next.tools,scope));if(expected===seen)return;seen=expected;void Promise.resolve(notify(expected)).catch(()=>{});});
+  let seen=catalogHash(allowedTools(this.desired?.tools??this.local().tools,scope)),wanted=seen;
+  let closed=false,sending=false,retry=1000,timer:ReturnType<typeof setTimeout>|undefined;
+  const deliver=async()=>{
+   if(closed||sending||wanted===seen)return;
+   sending=true;const expected=wanted;
+   try{await notify(expected);seen=expected;retry=1000;}catch{retry=Math.min(retry*2,30000);}finally{sending=false;}
+   if(!closed&&wanted!==seen&&!timer){timer=setTimeout(()=>{timer=undefined;void deliver();},retry);timer.unref?.();}
+  };
+  const off=this.onRevision((_before,next)=>{wanted=catalogHash(allowedTools(next.tools,scope));void deliver();});
+  const dispose=()=>{closed=true;if(timer)clearTimeout(timer);off();this.subscriptions.delete(dispose);};
+  this.subscriptions.add(dispose);return dispose;
  }
  start(){if(this.timer)return;void this.poll();this.timer=setInterval(()=>{void this.poll();},10_000);this.timer.unref?.();}
- stop(){if(this.timer)clearInterval(this.timer);this.timer=null;this.callbacks.clear();}
+ stop(){if(this.timer)clearInterval(this.timer);this.timer=null;for(const dispose of this.subscriptions)dispose();this.callbacks.clear();}
  poll(){if(this.polling)return this.polling;this.polling=this.readShared().finally(()=>{this.polling=null;});return this.polling;}
  private async readShared(){
   try{

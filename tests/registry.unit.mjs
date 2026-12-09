@@ -30,3 +30,11 @@ test('automatic registration notifications are deduplicated and never claim clie
  const s=catalogServer(info,{},'content:read');s.registerTool('a',definition,async()=>({content:[],structuredContent:{ok:true}}));const r=registryFor(s),events=[];let sent=0;r.observe(e=>events.push(e));r.connected(async()=>{sent++;},'2025-11-25');
  for(let i=0;i<4;i++)s.registerTool('added_'+i,definition,async()=>({content:[],structuredContent:{ok:true}}));s.sendToolListChanged();await new Promise(resolve=>setTimeout(resolve,30));assert.equal(sent,1);s.sendToolListChanged();await new Promise(resolve=>setTimeout(resolve,30));assert.equal(sent,1);assert.ok(events.every(e=>e.client_rediscovery_confirmed===false));assert.equal(events.filter(e=>e.kind==='notification_attempt').length,1);r.close();await s.close();
 });
+ test('failed notification delivery retries the same revision without inventing a client refresh',async()=>{
+ const s=catalogServer(info,{},'content:read');s.registerTool('original',definition,async()=>({content:[],structuredContent:{ok:true}}));const r=registryFor(s);let attempts=0;const observations=[];
+ r.observe(e=>observations.push(e));r.connected(async()=>{if(++attempts===1)throw Error('temporarily no SSE stream');},'2025-11-25');
+ s.registerTool('new_read',definition,async()=>({content:[],structuredContent:{ok:true}}));
+ await new Promise(resolve=>setTimeout(resolve,2300));
+ assert.equal(attempts,2);assert.equal(observations.filter(e=>e.kind==='notification_sent').length,1);assert.ok(observations.every(e=>e.client_rediscovery_confirmed===false));
+ await r.flushChanges();assert.equal(attempts,2);r.close();await s.close();
+});

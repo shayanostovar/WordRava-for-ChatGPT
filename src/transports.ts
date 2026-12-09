@@ -39,7 +39,8 @@ export function mountTransports(app:Express,options:{create:Factory;rotate?:(ser
      const entry=modernEntry(()=>options.create(authorization.token,authorization.session,'2026-07-28'),{name:'WordRava',version:options.version},options.instructions,event=>runtime.observe(event,{owner_id:auth.session.owner_id}));
      const unsubscribe=runtime.onAuthorizedRevision(auth.session.scope,()=>{
       runtime.observe({tool_count:runtime.sharedState!.tool_count,kind:'notification_attempt',catalog_hash:runtime.sharedState!.tool_catalog_hash,scope_hash:key,protocol_revision:'2026-07-28',delivery_evidence:entry.bus.subscribers?'subscribed_transport_attempt':'no_subscription',client_rediscovery_confirmed:false});
-      if(entry.bus.subscribers)entry.handler.notify.toolsChanged();
+      if(!entry.bus.subscribers)throw Error('MCP_NOTIFICATION_NO_SUBSCRIBER');
+      entry.handler.notify.toolsChanged();
      });
      m={entry,last:Date.now(),unsubscribe,authorization};modern.set(key,m);
     }
@@ -67,7 +68,7 @@ export function mountTransports(app:Express,options:{create:Factory;rotate?:(ser
    const unsubscribe=runtime.onAuthorizedRevision(auth.session.scope,async()=>{
     // A drained replica may announce the shared change, but cannot execute stale definitions.
     registry.record('notification_attempt','shared_authorized_catalog_changed');
-    try{await server.server.sendToolListChanged();registry.record('notification_sent','transport_accepted_not_host_tool_visibility');}catch{registry.record('notification_unavailable','no_active_transport');}
+    try{await server.server.sendToolListChanged();registry.record('notification_sent','transport_accepted_not_host_tool_visibility');}catch(error){registry.record('notification_unavailable','no_active_transport');throw error;}
    });
    const transport=new StreamableHTTPServerTransport({sessionIdGenerator:initialize?()=>randomUUID():undefined,onsessioninitialized:value=>{id=value;sessions.set(value,{server,transport,binding:key,last:Date.now(),dispose});}});
    async function dispose(){if(disposed)return;disposed=true;unsubscribe();if(id)sessions.delete(id);registry.close();await transport.close();await server.close();}

@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "capability_manifest_version": "wordrava-capabilities/1",
-  "source_release": "1.6.5",
+  "source_release": "1.6.6",
   "scope": "Requirements describe actual registered handlers. Discovery is not permission or proof of executability. No capability bypasses plugin policy, object-level WordPress capabilities or host tool controls.",
   "capabilities": [
     {
@@ -4270,6 +4270,31 @@
       ],
       "availability": "conditional_on_owned_site_scopes_native_permissions_local_grants_and_installed_dependencies",
       "native_object_permissions_must_be_checked": true
+    },
+    {
+      "id": "connection_diagnostics",
+      "label": "Signed connection diagnostics",
+      "risk": "read",
+      "plugin_dependency": null,
+      "execution_paths": [
+        {
+          "tools": [
+            "wordrava_capabilities"
+          ],
+          "minimum_connector_version": "1.5.0",
+          "minimum_mcp_version": "1.6.6",
+          "minimum_center_version": "1.6.6",
+          "oauth_scopes": [
+            "sites:read"
+          ],
+          "local_permissions": [
+            "allow_read"
+          ],
+          "mode": "read",
+          "native_operations": [],
+          "description": "Bounded signed connection probe, not a business operation."
+        }
+      ]
     }
   ]
 }

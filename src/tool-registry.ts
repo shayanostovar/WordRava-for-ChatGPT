@@ -54,6 +54,8 @@ export class ToolRegistry {
   private lastNotified:string|null=null;
   private timer:ReturnType<typeof setTimeout>|undefined;
   private ready=false;
+  private sending=false;
+  private retryMs=1000;
   private protocol:string|null=null;
   private notify:()=>Promise<void>=async()=>{};
   private onObserve:(value:RegistryObservation)=>void=()=>{};
@@ -86,11 +88,13 @@ export class ToolRegistry {
   }
   async flushChanges(){
     if(this.timer){clearTimeout(this.timer);this.timer=undefined;}
-    if(!this.ready)return;
+    if(!this.ready||this.sending)return;
     const hash=this.snapshot().tool_catalog_hash;if(hash===this.lastNotified)return;
-    this.lastNotified=hash;this.record('notification_attempt','attempted');
-    try{await this.notify();this.record('notification_sent','transport_accepted_not_client_refresh_confirmation');}
-    catch{this.record('notification_unavailable','transport_cannot_confirm_delivery');}
+    this.sending=true;this.record('notification_attempt','attempted');
+    try{await this.notify();this.lastNotified=hash;this.retryMs=1000;this.record('notification_sent','transport_accepted_not_client_refresh_confirmation');}
+    catch{this.record('notification_unavailable','transport_cannot_confirm_delivery');this.retryMs=Math.min(this.retryMs*2,30000);}
+    finally{this.sending=false;}
+    if(this.ready&&this.snapshot().tool_catalog_hash!==this.lastNotified&&!this.timer){this.timer=setTimeout(()=>{this.timer=undefined;void this.flushChanges();},this.retryMs);this.timer.unref?.();}
   }
   close(){if(this.timer)clearTimeout(this.timer);this.ready=false;}
 }
