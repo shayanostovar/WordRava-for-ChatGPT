@@ -1,6 +1,6 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import { queuedJobSchema } from './schemas.js';
 
 type Submit = (siteId: string, input: Record<string, unknown>, write: boolean, requestId?: string) => Promise<CallToolResult>;

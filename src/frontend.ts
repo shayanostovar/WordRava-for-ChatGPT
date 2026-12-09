@@ -1,5 +1,5 @@
 import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';
-import {z} from 'zod';
+import {z} from 'zod/v3';
 import {randomUUID} from 'node:crypto';
 
 type Api={post:(path:string,payload:Record<string,unknown>,request?:string,timeout?:number)=>Promise<any>;get:(path:string)=>Promise<any>;artifact:(id:string,site:string)=>Promise<{mime:string;bytes:Buffer;sha256:string}>};

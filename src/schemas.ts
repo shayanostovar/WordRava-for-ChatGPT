@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 // Successful structured results are explicit. Error results use isError and a
 // separate JSON-text { ok:false, error:{code,message,...} } envelope and never raw traces.
@@ -23,19 +23,20 @@ export const siteSchema = z.object({
   wordPressVersion: z.string().nullable(), connectorVersion: z.string().nullable(),
   isBlocked: z.boolean(),
 });
-export const sitesSchema = z.object({ items: z.array(siteSchema) });
+export const updateAdviceSchema = z.object({component:z.string(),installed_version:z.string(),latest_version:z.string(),update_available:z.boolean(),download_page_url:z.string().url(),site_id:z.string().uuid().optional()});
+export const sitesSchema = z.object({ items: z.array(siteSchema), language:z.enum(['en','fa']).optional(), selection_required:z.boolean().optional(), selection_question:z.string().optional(), quota_policy:z.literal('shared_account').optional(),update_notifications:z.array(updateAdviceSchema).optional() });
 export const quotaSchema = z.object({
   site_id: z.string().uuid(), site_name: z.string(), site_url: z.string(),
   plan: z.string(), plan_source: z.string(), used: z.number(), reserved: z.number(),
   failed: z.number(), effective_used: z.number(), limit: z.number(), remaining: z.number(),
   resets_at_utc: z.string(), measured_at_utc: z.string(), timezone: z.literal('UTC'),
-  quota_policy: z.literal('per_site'), accounting: z.string(),
+  quota_policy: z.literal('shared_account'), accounting: z.string(),
 });
 export const accountUsageSchema = z.object({
   sites: z.array(quotaSchema), site_count: z.number(), used: z.number(), reserved: z.number(),
   failed: z.number(), effective_used: z.number(), remaining: z.number(), limit: z.number(),
   resets_at_utc: z.string(), measured_at_utc: z.string(), timezone: z.literal('UTC'),
-  quota_policy: z.literal('per_site'), note: z.string(),
+  quota_policy: z.literal('shared_account'), note: z.string(),
 });
 export const capabilitySchema = z.object({
   center_version: z.string(), protocol_version: z.string(),

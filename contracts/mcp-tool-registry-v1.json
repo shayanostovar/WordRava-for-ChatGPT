@@ -1,12 +1,12 @@
 {
   "format": "wordrava-tool-registry/1",
-  "tool_catalog_version": "sha256:0b6da1a75285cc2a29b40c0cd499aa012704c00b089373848d71ee2bdc3657d1",
-  "tool_catalog_hash": "0b6da1a75285cc2a29b40c0cd499aa012704c00b089373848d71ee2bdc3657d1",
+  "tool_catalog_version": "sha256:19710d9c311f2040f6958407a315d4cc468e75e17e880f65590f70f6e5b3fe1f",
+  "tool_catalog_hash": "19710d9c311f2040f6958407a315d4cc468e75e17e880f65590f70f6e5b3fe1f",
   "tool_count": 194,
   "tools": [
     {
       "name": "wordrava_account_usage",
-      "description": "Read the current WordRava user account capacity across all active connected sites: each site effective plan, usage, reserved operations, failed jobs, remaining units and exact next reset at 00:00 UTC. Quotas are independent PER SITE; account totals are a sum, not a shared account-wide pool. Use when asked about my quota, my plan or remaining capacity.",
+      "description": "Read the current WordRava user account capacity across all active connected sites: each site effective plan, usage, reserved operations, failed jobs, remaining units and exact next reset at 00:00 UTC. All sites share ONE account allowance; connecting ten sites does not multiply the plan limit. Per-site usage responses show the same shared pool and must never be added together. Use when asked about my quota, my plan or remaining capacity.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -87,7 +87,7 @@
                 },
                 "quota_policy": {
                   "type": "string",
-                  "const": "per_site"
+                  "const": "shared_account"
                 },
                 "accounting": {
                   "type": "string"
@@ -147,7 +147,7 @@
           },
           "quota_policy": {
             "type": "string",
-            "const": "per_site"
+            "const": "shared_account"
           },
           "note": {
             "type": "string"
@@ -18520,11 +18520,20 @@
     },
     {
       "name": "wordrava_list_sites",
-      "description": "List only the WordPress sites in the signed-in WordRava account, including whether each site is blocked. Does not query site content.",
+      "description": "List all owned sites in the signed-in account and show site selection buttons. Call for an ambiguous target; with multiple available sites ask which one and wait for the user to select. Never assume the first site. Reuse an explicit choice only in the current chat. All sites share one account allowance. Report update_notifications once and offer their Center download links.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
-        "properties": {}
+        "properties": {
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "fa"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
         "readOnlyHint": true,
@@ -18544,6 +18553,10 @@
             ]
           }
         ],
+        "ui": {
+          "resourceUri": "ui://wordrava/sites-1.6.5.html"
+        },
+        "openai/outputTemplate": "ui://wordrava/sites-1.6.5.html",
         "openai/toolInvocation/invoking": "WordRava: List sites…",
         "openai/toolInvocation/invoked": "WordRava: Request finished"
       },
@@ -18588,6 +18601,59 @@
                 "wordPressVersion",
                 "connectorVersion",
                 "isBlocked"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "fa"
+            ]
+          },
+          "selection_required": {
+            "type": "boolean"
+          },
+          "selection_question": {
+            "type": "string"
+          },
+          "quota_policy": {
+            "type": "string",
+            "const": "shared_account"
+          },
+          "update_notifications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "component": {
+                  "type": "string"
+                },
+                "installed_version": {
+                  "type": "string"
+                },
+                "latest_version": {
+                  "type": "string"
+                },
+                "update_available": {
+                  "type": "boolean"
+                },
+                "download_page_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "site_id": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "required": [
+                "component",
+                "installed_version",
+                "latest_version",
+                "update_available",
+                "download_page_url"
               ],
               "additionalProperties": false
             }
@@ -29191,7 +29257,7 @@
           },
           "quota_policy": {
             "type": "string",
-            "const": "per_site"
+            "const": "shared_account"
           },
           "accounting": {
             "type": "string"
@@ -32133,8 +32199,8 @@
       }
     }
   ],
-  "server_version": "1.6.4",
-  "recommended_version": "1.6.4",
+  "server_version": "1.6.5",
+  "recommended_version": "1.6.5",
   "capability_manifest_version": "wordrava-capabilities/1",
   "published_at_utc": null,
   "source": "complete_actual_sdk_tools_list",

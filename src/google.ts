@@ -1,5 +1,5 @@
 import type {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';
-import {z} from 'zod';
+import {z} from 'zod/v3';
 import {randomUUID} from 'node:crypto';
 type Api={post:(path:string,payload:Record<string,unknown>,request?:string,timeout?:number)=>Promise<any>;get:(path:string)=>Promise<any>};
 type Security={oauthContentRead:Record<string,unknown>;oauthContentWrite:Record<string,unknown>};

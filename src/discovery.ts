@@ -1,5 +1,5 @@
 import type {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';
-import {z} from 'zod';
+import {z} from 'zod/v3';
 import {createHash} from 'node:crypto';
 import {managedRequest} from './managed.js';
 import {nativeReads,nativeWrites} from './native.js';

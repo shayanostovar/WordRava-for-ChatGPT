@@ -3,6 +3,7 @@ import {toNodeHandler} from '@modelcontextprotocol/node';
 import {McpServer as LegacyServer} from '@modelcontextprotocol/sdk/server/mcp.js';
 import {toJsonSchemaCompat} from '@modelcontextprotocol/sdk/server/zod-json-schema-compat.js';
 import {normalizeObjectSchema} from '@modelcontextprotocol/sdk/server/zod-compat.js';
+import {registerSitePickerResource} from './site-picker.js';
 import {registryFor,canonicalJson,type RegistryObservation} from './tool-registry.js';
 
 /** Preserve approved Zod 3 parsing and exact JSON schemas in the SDK 2 adapter. */
@@ -22,6 +23,7 @@ export class ObservedEventBus implements ServerEventBus {
 }
 export function modernServer(source:LegacyServer,info:{name:string;version:string},instructions:string){
   const registry=registryFor(source),server=new ModernServer(info,{instructions,capabilities:{tools:{listChanged:true}}});
+  registerSitePickerResource(server);
   const authorizedNames=new Set(registry.tools().map(tool=>tool.name));
   for(const entry of registry.definitions.values()){
     const h=entry.handle;if(!authorizedNames.has(entry.name))continue;

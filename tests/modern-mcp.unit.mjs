@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import {z} from 'zod';
+import {z} from 'zod/v3';
 import {Client,StreamableHTTPClientTransport} from '@modelcontextprotocol/client';
 import {modernEntry} from '../src/modern-mcp.ts';
 import {catalogServer,registryFor} from '../src/tool-registry.ts';
@@ -22,6 +22,7 @@ test('real 2026-07-28 SDK discovery, executable Zod3 schemas and opt-in list-cha
  const client=new Client(info,{versionNegotiation:{mode:'auto'}});const transport=new StreamableHTTPClientTransport(new URL('http://127.0.0.1:'+server.address().port+'/mcp'));
  t.after(async()=>{await client.close();await entry.handler.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));});
  await client.connect(transport);assert.equal(client.getProtocolEra(),'modern');assert.equal(client.getServerCapabilities().tools.listChanged,true);
+ const resources=await client.listResources();assert.ok(resources.resources.some(r=>r.uri==='ui://wordrava/sites-1.6.5.html'));const view=await client.readResource({uri:'ui://wordrava/sites-1.6.5.html'});assert.equal(view.contents[0].mimeType,'text/html;profile=mcp-app');
  const initial=await client.listTools();assert.deepEqual(initial.tools.map(t=>t.name),['change_fixture','native_read']);
  const call=await client.callTool({name:'native_read',arguments:{id:4}});assert.equal(call.structuredContent.id,4);assert.equal(call.structuredContent.verified,true);
  const invalid=await client.callTool({name:'native_read',arguments:{id:-1}});assert.equal(invalid.isError,true);

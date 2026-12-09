@@ -23,7 +23,7 @@ const quota = {
   plan_id: requestId, plan: 'Free', plan_source: 'default', used: 2, reserved: 1,
   failed: 0, effective_used: 3, limit: 120, remaining: 117,
   resets_at_utc: '2026-11-27T00:00:00Z', measured_at_utc: '2026-11-26T12:00:00Z',
-  timezone: 'UTC', quota_policy: 'per_site', accounting: 'Success counts; pending reserves.',
+  timezone: 'UTC', quota_policy: 'shared_account', accounting: 'Success counts; pending reserves.',
 };
 
 test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts', async t => {
@@ -32,7 +32,7 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
   execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1',
     '-subj', '/CN=localhost', '-addext', 'subjectAltName=DNS:localhost,IP:127.0.0.1',
     '-keyout', key, '-out', cert], { stdio: 'pipe' });
-  const requests = [];
+  const requests = []; let multiSites=false;
   const center = https.createServer({ key: readFileSync(key), cert: readFileSync(cert) }, async (req, res) => {
     let raw = ''; for await (const chunk of req) raw += chunk;
     const body = raw ? JSON.parse(raw) : undefined;
@@ -46,6 +46,8 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
         : req.headers.authorization === 'Bearer sitesonly' ? 'sites:read' : 'sites:read content:read content:write';
       return reply({ owner_id: requestId, scope, token_type: 'oauth' });
     }
+    if (req.url.startsWith('/api/v1/releases/check')) return reply({connector:{latest_version:'1.10.0'},mcp:{component:'mcp',installed_version:'1.6.5',latest_version:'1.10.0',update_available:true,download_page_url:'https://wordrava.shayanostovar.com/download'}});
+    if (multiSites && req.url === '/api/v1/sites') return reply([{id:siteId,url:'https://first.example.test',name:'First',wordPressVersion:'7.1',connectorVersion:'1.6.4',isBlocked:false},{id:requestId,url:'https://second.example.test',name:'Second',wordPressVersion:'7.1',connectorVersion:'1.10.0',isBlocked:false}]);
     if (req.url === '/api/v1/sites') return reply([{ id: siteId, url: 'https://example.test', name: 'Review site',
       wordPressVersion: '6.8', connectorVersion: '1.2.0', isBlocked: false,
       createdAt: 'internal timestamp', ownerId: 'must-not-leak' }]);
@@ -142,7 +144,7 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
   do {const page=await full.listTools(cursor?{cursor}:{});tools.push(...page.tools);cursor=page.nextCursor;} while(cursor);
   const byName = Object.fromEntries(tools.map(tool => [tool.name, tool]));
   mkdirSync('dist', { recursive: true });
-  writeFileSync('dist/tool-catalog-1.6.4.json', JSON.stringify(tools, null, 2) + '\n');
+  writeFileSync('dist/tool-catalog-1.6.5.json', JSON.stringify(tools, null, 2) + '\n');
   const call = (name, args = {}, client = full) => client.callTool({ name, arguments: args });
   const errorOf = result => JSON.parse(result.content[0].text).error;
   const postCount = () => requests.filter(r => r.method === 'POST').length;
@@ -151,7 +153,7 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
     const response = await fetch(endpoint + '/mcp', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }) });
     assert.equal(response.status, 401); assert.match(response.headers.get('www-authenticate'), /resource_metadata=/);
-    assert.equal((await (await fetch(endpoint + '/health')).json()).version, '1.6.4');
+    assert.equal((await (await fetch(endpoint + '/health')).json()).version, '1.6.5');
     const metadata = await (await fetch(endpoint + '/.well-known/oauth-protected-resource')).json();
     assert.equal(metadata.resource, 'https://wordrava.shayanostovar.com/mcp');
     assert.ok(metadata.resource_policy_uri.endsWith('/privacy'));
@@ -161,7 +163,7 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
     const response = await fetch(endpoint + '/mcp?catalog=1');
     assert.equal(response.status, 200);
     const catalog = await response.json();
-    assert.equal(catalog.version, '1.6.4');
+    assert.equal(catalog.version, '1.6.5');
     assert.equal(catalog.metadata_only, true);
     assert.equal(catalog.authentication_required_for_execution, true);
     assert.equal(catalog.tool_count, tools.length);
@@ -186,6 +188,27 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
     for (const name of ['wordrava_update_seo',
       'wordrava_update_draft', 'wordrava_publish_draft']) assert.equal(byName[name].annotations.destructiveHint, true);
     assert.equal(byName.wordrava_my_account._meta['openai/profile'], true);
+  });
+  await t.test('ambiguous site choice returns owned buttons, shared quota and numeric update offers',async()=>{
+    multiSites=true;
+    try{
+      const before=requests.filter(r=>r.path.includes('/execute')||r.path.endsWith('/jobs')).length;
+      const result=await call('wordrava_list_sites',{language:'fa'});
+      assert.equal(result.structuredContent.items.length,2);
+      assert.equal(result.structuredContent.selection_required,true);
+      assert.equal(result.structuredContent.quota_policy,'shared_account');
+      assert.match(result.structuredContent.selection_question,/کدام سایت/);
+      assert.equal(result.structuredContent.update_notifications.filter(n=>n.component==='wordpress').length,1,'numeric version comparison');
+      assert.equal(result.structuredContent.update_notifications.find(n=>n.component==='wordpress').site_id,siteId);
+      assert.equal(requests.filter(r=>r.path.includes('/execute')||r.path.endsWith('/jobs')).length,before,'choice performs no charged operation');
+      assert.equal(byName.wordrava_list_sites._meta.ui.resourceUri,'ui://wordrava/sites-1.6.5.html');
+      const resources=await full.listResources();
+      const resource=resources.resources.find(r=>r.uri==='ui://wordrava/sites-1.6.5.html');assert.ok(resource);
+      const html=await full.readResource({uri:resource.uri});
+      assert.equal(html.contents[0].mimeType,'text/html;profile=mcp-app');
+      assert.match(html.contents[0].text,/Which site should we work on/);
+      assert.ok(!html.contents[0].text.includes(siteId),'static resource never embeds owned data');
+    }finally{multiSites=false;}
   });
   await t.test('account and status responses minimize internal identifiers and timestamps', async () => {
     const result = await call('wordrava_list_sites');

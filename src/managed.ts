@@ -1,5 +1,5 @@
 import type {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';
-import {z} from 'zod';
+import {z} from 'zod/v3';
 import {queuedJobSchema} from './schemas.js';
 
 type Submit=(site:string,input:Record<string,unknown>,write:boolean,request?:string)=>Promise<any>;

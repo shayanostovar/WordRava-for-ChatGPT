@@ -12,6 +12,8 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci --no-audit --no-fund
+      - name: Verify the credential-free MCP Apps site picker bundle
+        run: npm ci --prefix ui --no-audit --no-fund && npm --prefix ui run check
       - run: npm run build
       - name: Verify actual SDK registry and complete schema digest
         run: npm run registry:check

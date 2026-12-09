@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "capability_manifest_version": "wordrava-capabilities/1",
-  "source_release": "1.6.4",
+  "source_release": "1.6.5",
   "scope": "Requirements describe actual registered handlers. Discovery is not permission or proof of executability. No capability bypasses plugin policy, object-level WordPress capabilities or host tool controls.",
   "capabilities": [
     {
