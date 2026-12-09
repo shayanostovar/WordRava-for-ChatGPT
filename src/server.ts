@@ -237,7 +237,7 @@ export function createServer(token: string, session: Session, protocolRevision:s
   });
   server.registerTool('wordrava_site_usage', {
     outputSchema: quotaSchema,
-    description: 'Read exact current UTC-day per-site quota: effective plan and override source, successful operations, pending/running reservations, failed jobs (not charged), remaining, daily limit and next 00:00 UTC reset time. The standard Free allowance is 120 operations per site per day; the effective limit and remaining capacity must always come from this live response, never from a hardcoded estimate. Use this whenever the user asks about capacity of a site.',
+    description: 'Read the shared account allowance through one owned site: effective account plan, successful operations, pending/running reservations, uncharged failures, remaining units and next 00:00 UTC reset. Every site owned by this user consumes the SAME pool. The standard Free account has 120 operations per day total, even with ten connected sites. Never sum multiple site responses or multiply the limit by site count; use the live values.',
     inputSchema: { site_id: z.string().uuid() }, annotations: readAnnotations, _meta: { ...oauthSites, 'openai/toolInvocation/invoking': "WordRava: Site usage…", 'openai/toolInvocation/invoked': "WordRava: Request finished" },
   }, async ({ site_id }) => {
     try { return good(await centerGet<unknown>(`/api/v1/usage/${site_id}`, token), quotaSchema); }

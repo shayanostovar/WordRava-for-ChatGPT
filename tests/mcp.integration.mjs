@@ -188,6 +188,7 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
     for (const name of ['wordrava_update_seo',
       'wordrava_update_draft', 'wordrava_publish_draft']) assert.equal(byName[name].annotations.destructiveHint, true);
     assert.equal(byName.wordrava_my_account._meta['openai/profile'], true);
+    assert.match(byName.wordrava_site_usage.description,/SAME pool/);assert.ok(!byName.wordrava_site_usage.description.includes('120 operations per site'));
   });
   await t.test('ambiguous site choice returns owned buttons, shared quota and numeric update offers',async()=>{
     multiSites=true;
