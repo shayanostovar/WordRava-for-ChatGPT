@@ -3,7 +3,7 @@
   "protocol": "wordrava",
   "protocolVersion": "1.0",
   "minimumConnectorProtocol": "1.0",
-  "centerVersion": "1.6.6",
+  "centerVersion": "1.6.7",
   "pairing": {
     "issuer": "center",
     "claimant": "wordpress-connector",
@@ -448,9 +448,9 @@
     "chatgptSetupPrompt": "Static public MCP URL, OAuth setup and discovery instructions. Never contains a pairing secret. Plugin Creator availability depends on the account."
   },
   "releaseComponents": {
-    "center": "1.6.6",
-    "wordpressConnector": "1.6.6",
-    "chatgptMcp": "1.6.6",
+    "center": "1.6.7",
+    "wordpressConnector": "1.6.7",
+    "chatgptMcp": "1.6.7",
     "protocol": "1.0",
     "writes": "feature-gated; site owner WordPress opt-in, native capabilities and explicit user approval",
     "wordpressConnectorPublishedArchive": "1.3.1"
@@ -470,7 +470,7 @@
     "directUploadMaxBytes": 2000000
   },
   "cloudRelease": {
-    "version": "1.6.6",
+    "version": "1.6.7",
     "scope": "tested-native-source-preview",
     "fullPluginCoverage": false,
     "marketplaceApproval": false,
@@ -480,19 +480,19 @@
     "minimumExtendedConnector": "1.2.3",
     "minimumSensitiveConnector": "1.3.0",
     "security": "OAuth/site ownership/native capabilities, explicit local grants and revision-bound receipts; native plugin/theme installation has its own local grant. No arbitrary PHP/shell RPC; PHP snippets require human WPCode activation.",
-    "publication": "Coordinated 1.6.6: tested same-UUID direct/outbound recovery, truthful status and complete standard EN/FA installer runtime assets with pinned source provenance. Protected marketplace distribution remains separate.",
+    "publication": "Coordinated 1.6.7: tested same-UUID direct/outbound recovery, truthful status and complete standard EN/FA installer runtime assets with pinned source provenance. Protected marketplace distribution remains separate.",
     "universalProductionEnabled": false,
     "universalSchemaDeferred": true,
-    "marketplaceDraftVersion": "1.6.6",
+    "marketplaceDraftVersion": "1.6.7",
     "billingSchema": "002_annual_pricing",
     "billingPeriod": "monthly",
     "billingPeriods": [
       "monthly",
       "annual"
     ],
-    "connectorPreview": "1.6.6",
-    "connectorSourceVersion": "1.6.6",
-    "chatgptReviewBundle": "1.6.6",
+    "connectorPreview": "1.6.7",
+    "connectorSourceVersion": "1.6.7",
+    "chatgptReviewBundle": "1.6.7",
     "nativeDiscoveryEnabled": true,
     "nativeSchemaValidationEnabled": true,
     "nativeUniversalEngineEnabled": true,

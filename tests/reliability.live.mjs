@@ -26,5 +26,5 @@ try{
  const compatible=await client.callTool({name:'wordrava_capabilities',arguments:{site_id:config[1].site_id,mode:'read'}});
  assert.notEqual(compatible.isError,true);assert.equal(compatible.structuredContent.compatibility.synchronization.manual_refresh_for_unchanged_contract,false);
  assert.equal(compatible.structuredContent.compatibility.synchronization.pairing_preserved,true);
- console.log(JSON.stringify({ok:true,sites:2,tools_list_calls:1,cached_version:'1.6.5',server_version:'1.6.6',new_site_pairings:0}));
+ console.log(JSON.stringify({ok:true,sites:2,tools_list_calls:1,cached_version:'1.6.5',server_version:'1.6.7',new_site_pairings:0}));
 }finally{await client.close();await server.close();await new Promise(resolve=>proxy.close(resolve));}
