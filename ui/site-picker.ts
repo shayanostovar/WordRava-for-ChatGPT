@@ -12,7 +12,7 @@ function render(data: any) {
   document.documentElement.lang = fa ? 'fa' : 'en';
   document.documentElement.dir = fa ? 'rtl' : 'ltr';
   document.querySelector('#heading')!.textContent = fa ? 'روی کدام سایت کار کنیم؟' : 'Which site should we work on?';
-  document.querySelector('#hint')!.textContent = fa ? 'یک سایت انتخاب کنید. اعتبار بین همهٔ سایت‌های حساب مشترک است.' : 'Choose a site. Every site shares the same account allowance.';
+  document.querySelector('#hint')!.textContent = fa ? 'یک سایت انتخاب کنید. اعتبار هر سایت از حساب مالک آن تأمین می‌شود.' : 'Choose a site. Each site uses its owner’s shared allowance.';
   const sites = Array.isArray(data?.items) ? data.items : [];
   for (const site of sites) {
     if (!/^[a-f0-9-]{36}$/i.test(site.id ?? '')) continue;
@@ -23,6 +23,8 @@ function render(data: any) {
     const name = document.createElement('strong'); name.textContent = String(site.name || url.hostname);
     const address = document.createElement('span'); address.textContent = url.host + (url.pathname === '/' ? '' : url.pathname) + (site.isBlocked ? (fa ? ' · غیرفعال' : ' · Blocked') : ''); address.dir = 'ltr';
     button.append(name, address);
+    const access=data?.site_access?.find((item:any)=>item.site_id===site.id);
+    if(access){const role=document.createElement('span');role.textContent=access.role==='owner'?(fa?'مالک':'Owner'):access.role==='editor'?(fa?'همکار · ویرایشگر':'Colleague · Editor'):(fa?'همکار · فقط خواندن':'Colleague · Read only');button.append(role);}
     button.onclick = async () => {
       button.disabled = true;
       try {
@@ -41,7 +43,7 @@ function render(data: any) {
   }
   if (!sites.length) status.textContent = fa ? 'هنوز سایتی به این حساب وصل نشده است.' : 'No sites are connected to this account yet.';
 }
-app.ontoolresult = result => render(result.structuredContent ?? {});
+app.ontoolresult = result => render({...result.structuredContent,site_access:result._meta?.site_access});
 app.connect().then(() => { ready = true; if (latest) render(latest); }).catch(() => {
   status.textContent = 'Continue by choosing a site in the chat / سایت را در گفتگو انتخاب کنید.';
 });

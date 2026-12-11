@@ -177,7 +177,9 @@ export function createServer(token: string, session: Session, protocolRevision:s
         if(/^\d+\.\d+\.\d+$/.test(latest??''))for(const site of items)if(/^\d+\.\d+\.\d+$/.test(site.connectorVersion??'')&&newer(latest,site.connectorVersion))notifications.push({component:'wordpress',installed_version:site.connectorVersion,latest_version:latest,update_available:true,download_page_url:publicOrigin+(language==='fa'?'/fa/download':'/download'),site_id:site.id});
       }catch{/* Advisory unavailability never blocks listing sites. */}
       const count=items.filter(s=>!s.isBlocked).length;
-      return good({items,language:language??'en',selection_required:count>1,selection_question:language==='fa'?'منظورتان کدام سایت است؟':'Which site do you mean?',quota_policy:'shared_account',update_notifications:notifications}, sitesSchema);
+      const result=good({items,language:language??'en',selection_required:count>1,selection_question:language==='fa'?'منظورتان کدام سایت است؟':'Which site do you mean?',quota_policy:'shared_account',update_notifications:notifications}, sitesSchema);
+      const access=items.map(s=>({site_id:s.id,role:s.access_role??'owner',can_write:s.can_write??true,quota_owner_id:s.quota_owner_id??session.owner_id,quota_policy:'shared_owner_account'}));
+      return {...result,content:[...result.content,{type:'text' as const,text:JSON.stringify({site_access:access,note:language==='fa'?'اعتبار هر سایت از حساب مالک همان سایت تأمین می‌شود. نقش فقط خواندن اجازهٔ ویرایش ندارد.':'Each site uses its owner’s allowance. A viewer cannot edit. Shared sites do not add a separate allowance.'})}],_meta:{site_access:access}};
     }
     catch { return bad('Unable to retrieve your WordRava sites.'); }
   });
