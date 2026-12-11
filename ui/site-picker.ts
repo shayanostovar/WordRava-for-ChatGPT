@@ -41,9 +41,9 @@ function render(data: any) {
     };
     root.append(button);
   }
-  if (!sites.length) status.textContent = fa ? 'هنوز سایتی به این حساب وصل نشده است.' : 'No sites are connected to this account yet.';
+  if (!sites.length) status.textContent = data?.pending_site_access?.length ? (fa ? 'درخواست اتصال شما ثبت شده است؛ تأیید مرورگر یا مدیر وردپرس را در همان راهنمای اتصال دنبال کنید.' : 'Your access request is pending. Follow the setup browser or WordPress administrator approval in the original guide.') : (fa ? 'برای افزودن سایت، راهنمای اتصال را از افزونهٔ وردپرس باز کنید.' : 'Open the connection guide inside the WordPress plugin to add a site.');
 }
-app.ontoolresult = result => render({...result.structuredContent,site_access:result._meta?.site_access});
+app.ontoolresult = result => render({...result.structuredContent,site_access:result._meta?.site_access,pending_site_access:result._meta?.pending_site_access});
 app.connect().then(() => { ready = true; if (latest) render(latest); }).catch(() => {
   status.textContent = 'Continue by choosing a site in the chat / سایت را در گفتگو انتخاب کنید.';
 });

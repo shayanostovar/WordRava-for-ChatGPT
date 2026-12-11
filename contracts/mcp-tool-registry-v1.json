@@ -32199,8 +32199,8 @@
       }
     }
   ],
-  "server_version": "1.6.8",
-  "recommended_version": "1.6.8",
+  "server_version": "1.6.9",
+  "recommended_version": "1.6.9",
   "capability_manifest_version": "wordrava-capabilities/1",
   "published_at_utc": null,
   "source": "complete_actual_sdk_tools_list",

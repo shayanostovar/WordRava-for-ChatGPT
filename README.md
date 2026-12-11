@@ -5,7 +5,7 @@
   <p><strong>Manage your WordPress website through natural language.</strong></p>
   <p>Connect WordPress with ChatGPT and Codex using the Model Context Protocol (MCP).</p>
 
-  <a href="docs/RELEASE_1.6.8.md"><img alt="Source version 1.6.8" src="https://img.shields.io/badge/source%20version-1.6.8-2563eb?style=flat-square"></a>
+  <a href="docs/RELEASE_1.6.9.md"><img alt="Source version 1.6.9" src="https://img.shields.io/badge/source%20version-1.6.9-2563eb?style=flat-square"></a>
   <a href="docs/VERIFICATION_1.6.1.md"><img alt="194 MCP tools" src="https://img.shields.io/badge/MCP%20tools-194-2563eb?style=flat-square"></a>
   <a href="docs/VERIFICATION_1.6.1.md"><img alt="116 of 117 tested plugin versions" src="https://img.shields.io/badge/plugin%20proofs-116%2F117-16803c?style=flat-square"></a>
   <a href="https://github.com/shayanostovar/WordRava-for-ChatGPT/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/shayanostovar/WordRava-for-ChatGPT?style=flat-square"></a>
@@ -24,7 +24,7 @@ WordRava connects AI assistants to your actual WordPress website. Instead of rep
 
 The MCP service translates supported requests into structured WordPress operations, checks your site's permissions, and returns real execution results. WordRava is designed for website owners, WordPress developers, agencies and content teams.
 
-> **Coordinated source release: 1.6.8.** The English and Persian WordPress packages below require the current runtime and archive checks before publication; they are not a fully published marketplace release. Production deployment, client authorization and marketplace approval are separate.
+> **Coordinated source release: 1.6.9.** The English and Persian WordPress packages below require the current runtime and archive checks before publication; they are not a fully published marketplace release. Production deployment, client authorization and marketplace approval are separate.
 
 ## What you can do
 
@@ -85,10 +85,10 @@ Custom MCP availability and write permissions depend on the AI client's plan, wo
 
 ## Connector downloads
 
-| Language | WordPress Connector 1.6.8 native preview |
+| Language | WordPress Connector 1.6.9 native preview |
 | --- | --- |
-| English | [Download EN ZIP](downloads/native-preview/wordrava-connector-1.6.8-native-preview-en.zip?raw=true) |
-| فارسی | [دانلود نسخه فارسی](downloads/native-preview/wordrava-connector-1.6.8-native-preview-fa.zip?raw=true) |
+| English | [Download EN ZIP](downloads/native-preview/wordrava-connector-1.6.9-native-preview-en.zip?raw=true) |
+| فارسی | [دانلود نسخه فارسی](downloads/native-preview/wordrava-connector-1.6.9-native-preview-fa.zip?raw=true) |
 
 See the [download manifest](downloads/native-preview/manifest.json) for exact SHA-256 checksums, package sizes and release scope.
 
@@ -148,7 +148,7 @@ Direct mode was introduced with coordinated Center and Connector 1.5.0. Use comp
 
 | Resource | Link |
 | --- | --- |
-| Current source release | [1.6.8 release notes](docs/RELEASE_1.6.8.md) |
+| Current source release | [1.6.9 release notes](docs/RELEASE_1.6.9.md) |
 | Previous verification | [1.6.1 test and capability evidence](docs/VERIFICATION_1.6.1.md) |
 | Previous synchronization | [1.6.1 synchronization](docs/SYNCHRONIZATION_1.6.1.md) |
 | Integration | [Runtime integration notes](docs/INTEGRATION.md) |
@@ -167,7 +167,7 @@ The 1.6.1 verification documents an actual SDK registry of 194 default MCP tools
 در نسخه ۱.۶.۰، عملیات معمول و مجاز تحت سطح دسترسی Read & Write می‌توانند مستقیماً اجرا شوند؛ تغییرات پرریسک همچنان به بررسی محلی نیاز دارند. ابزار نتیجه واقعی را از وردپرس دریافت و اعتبارسنجی می‌کند. برای افزونه ناشناخته، هوش مصنوعی قابلیت‌ها و ساختار نسخه نصب‌شده را بررسی و طرحی قابل‌اعتبارسنجی ایجاد می‌کند.
 
 - [وب‌سایت وردراوا](https://wordrava.shayanostovar.com/fa/)
-- [دانلود پیش‌نمایش فارسی افزونه ۱.۶.۴](downloads/native-preview/wordrava-connector-1.6.8-native-preview-fa.zip?raw=true)
+- [دانلود پیش‌نمایش فارسی افزونه ۱.۶.۴](downloads/native-preview/wordrava-connector-1.6.9-native-preview-fa.zip?raw=true)
 - [مستندات نسخه و آزمون‌ها](docs/VERIFICATION_1.6.1.md)
 
 ابتدا روی یک وب‌سایت آزمایشی و با دسترسی فقط‌خواندنی شروع کنید. بسته فوق پیش‌نمایش فنی است؛ وضعیت انتشار رسمی و تأیید مارکت‌پلیس مستقل از آن است.
@@ -184,3 +184,8 @@ If you find WordRava valuable, a **GitHub star** helps other WordPress and AI de
   <strong>WordRava</strong> · Built by <a href="https://github.com/shayanostovar">Shayan Ostovar</a><br />
   <a href="https://wordrava.shayanostovar.com/">wordrava.shayanostovar.com</a>
 </div>
+
+
+## WordPress-managed AI connections (1.6.9)
+
+Additional ChatGPT and Claude connections start and receive site-admin approval inside WordPress, without Center registration or email invitations. Center system administrators have read-only site-user oversight. See [the bilingual guide](docs/RELEASE_1.6.9.md). Existing site bindings, OAuth connections and shared owner billing are preserved.

@@ -23,8 +23,8 @@ for p in m['packages']:
         assert len(names)==len(set(names)) and all(n.startswith('wordrava-connector/') and '..' not in n.split('/') for n in names)
         assert not any('rtl-license' in n or 'ioncube' in n.lower() for n in names)
         base='wordrava-connector/'
-        assert re.search(r'^ \* Version: '+re.escape(version)+r'$',z.read(base+'wordrava-connector.php').decode(),re.M)
-        assert re.search(r'^Stable tag: '+re.escape(version)+r'$',z.read(base+'readme.txt').decode(),re.M)
+        assert re.search(r'^ \* Version: '+re.escape(version)+r'\r?$',z.read(base+'wordrava-connector.php').decode(),re.M)
+        assert re.search(r'^Stable tag: '+re.escape(version)+r'\r?$',z.read(base+'readme.txt').decode(),re.M)
         assert re.search(r"WORDRAVA_PACKAGE_LOCALE[^\n]*['\"]"+p['locale']+r"['\"]",z.read(base+'includes/package-locale.php').decode())
         for name in ['assets/admin.hotfix.css','assets/admin-ui.js','includes/class-wordrava-approval-policy.php','includes/class-wordrava-managed-extensions.php','includes/class-wordrava-admin-ui.php']:
             assert base+name in names,name

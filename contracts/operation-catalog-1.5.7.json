@@ -3042,6 +3042,59 @@
       ],
       "additionalProperties": false,
       "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "content_bulk_write": {
+      "type": "object",
+      "required": [
+        "pages"
+      ],
+      "properties": {
+        "pages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "changes"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "post_type": {
+                "type": "string"
+              },
+              "changes": {
+                "type": "object"
+              },
+              "expected_revision": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "expected_revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "migrate_urls": {
+          "type": "boolean"
+        },
+        "link_post_ids": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "additionalProperties": false
     }
   },
   "operations": [
@@ -7148,14 +7201,26 @@
     {
       "operation": "wordrava_bulk_update_content",
       "operation_version": "1",
-      "implemented": false,
-      "mcp_callable": false,
-      "availability": "requires_additional_native_adapter_or_authorized_provider",
+      "implemented": true,
+      "mcp_callable": true,
+      "availability": "runtime_permissions_and_dependencies",
       "limitations": [
-        "No tested handler is registered for this requirement. Discovery must never imply execution."
+        "At most 100 unique pages; cyclic proposed hierarchies are rejected before writes.",
+        "migrate_urls is explicit and requires site-administration/publication grants.",
+        "External WordPress hook side effects are not guaranteed reversible."
       ],
       "requirement": "ویرایش گروهی.",
-      "section": "۳. Content Management"
+      "section": "۳. Content Management",
+      "handler": "content",
+      "method": "apply",
+      "write": true,
+      "defaults": {},
+      "constants": {
+        "action": "bulk_update"
+      },
+      "schema": "content_bulk_write",
+      "minimum_connector_version": "1.6.9",
+      "rollback": "content_batch_recovery"
     },
     {
       "operation": "wordrava_bulk_update_media_alt",
