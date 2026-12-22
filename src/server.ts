@@ -112,7 +112,12 @@ function bearer(req: Request): string | null {
   return match?.[1] ?? null;
 }
 function challenge(res: Response, status = 401, error = 'invalid_token') {
-  res.setHeader('WWW-Authenticate', `Bearer resource_metadata="${protectedResourceMetadata}", scope="sites:read content:read", error="${error}", error_description="Connect or reauthorize WordRava"`);
+  // Request the advertised workflow scopes at initial OAuth discovery. Clients
+  // such as Claude use the challenge to choose their authorization request;
+  // asking for read only hides every write tool even for approved editors.
+  // Center still issues only explicitly consented scopes and enforces the
+  // site's member role and WordPress's local permissions for every operation.
+  res.setHeader('WWW-Authenticate', `Bearer resource_metadata="${protectedResourceMetadata}", scope="${metadata.scopes_supported.join(' ')}", error="${error}", error_description="Connect or reauthorize WordRava"`);
   return res.status(status).json({ error, message: 'Authorize the WordRava connection through OAuth 2.1.' });
 }
 type Session = { owner_id: string, scope: string, token_type: 'oauth',session_id?:string,client_id?:string };
@@ -149,7 +154,9 @@ const oauthSites = { securitySchemes: [{ type: 'oauth2', scopes: ['sites:read'] 
 const oauthContentRead = { securitySchemes: [{ type: 'oauth2', scopes: ['sites:read', 'content:read'] }] };
 const oauthContentWrite = { securitySchemes: [{ type: 'oauth2', scopes: ['sites:read', 'content:write'] }] };
 const challengeFor = (scope: string) =>
-  `Bearer resource_metadata="${protectedResourceMetadata}", scope="sites:read ${scope}", error="insufficient_scope", error_description="Reconnect WordRava to grant ${scope}"`;
+  // A write reauthorization must also retain read access for revisions,
+  // previews and job verification; it does not upgrade the current token.
+  `Bearer resource_metadata="${protectedResourceMetadata}", scope="${scope === 'content:write' ? metadata.scopes_supported.join(' ') : [...new Set(['sites:read', scope])].join(' ')}", error="insufficient_scope", error_description="Reconnect WordRava to grant ${scope}"`;
 function scopeError(scope: string) {
   return {
     ...bad(`Missing WordRava permission: ${scope}`, 'insufficient_scope', { required_scope: scope }),

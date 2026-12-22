@@ -156,7 +156,26 @@ test('MCP protocol, reviewed schemas, scope boundaries and package/SEO contracts
     assert.equal((await (await fetch(endpoint + '/health')).json()).version, '1.7.0');
     const metadata = await (await fetch(endpoint + '/.well-known/oauth-protected-resource')).json();
     assert.equal(metadata.resource, 'https://wordrava.shayanostovar.com/mcp');
+    assert.ok(metadata.scopes_supported.includes('content:write'));
+    assert.equal(response.headers.get('www-authenticate').match(/(?:^|,\s*)scope="([^"]+)"/)?.[1],
+      metadata.scopes_supported.join(' '), 'initial OAuth challenge must include write consent for capable clients');
     assert.ok(metadata.resource_policy_uri.endsWith('/privacy'));
+  });
+  await t.test('editor-capable OAuth exposes writes while existing read-only tokens remain read-only', async () => {
+    const selected = []; let nextCursor;
+    do { const page = await read.listTools(nextCursor ? { cursor: nextCursor } : {}); selected.push(...page.tools); nextCursor = page.nextCursor; } while (nextCursor);
+    const readScopes = new Set(['sites:read', 'content:read']);
+    const expected = tools.filter(tool => tool._meta.securitySchemes.some(auth => auth.type === 'oauth2' && auth.scopes.every(scope => readScopes.has(scope))));
+    assert.deepEqual(selected.map(tool => tool.name).sort(), expected.map(tool => tool.name).sort());
+    for (const name of ['wordrava_create_draft', 'wordrava_update_draft', 'wordrava_publish_draft', 'wordrava_import_image']) {
+      assert.ok(byName[name], `full scope should expose ${name}`);
+      assert.ok(!selected.some(tool => tool.name === name), `read-only token must not list ${name}`);
+    }
+    const before = postCount();
+    const denied = await call('wordrava_create_draft', { site_id: siteId, content_type: 'post', title: 'Regression test', content: 'No write', user_confirmed: true, request_id: requestId }, read);
+    assert.equal(errorOf(denied).code, 'insufficient_scope');
+    assert.match(denied._meta['mcp/www_authenticate'][0], /scope="sites:read content:read content:write"/);
+    assert.equal(postCount(), before, 'a read-only token cannot submit a write to Center');
   });
   await t.test('public catalog exposes actual schemas without account data or operation calls', async () => {
     const before = requests.length;
