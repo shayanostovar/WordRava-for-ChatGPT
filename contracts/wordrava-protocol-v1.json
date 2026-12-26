@@ -3,7 +3,7 @@
   "protocol": "wordrava",
   "protocolVersion": "1.0",
   "minimumConnectorProtocol": "1.0",
-  "centerVersion": "1.7.0",
+  "centerVersion": "2.0.0",
   "pairing": {
     "issuer": "center",
     "claimant": "wordpress-connector",
@@ -449,8 +449,8 @@
   },
   "releaseComponents": {
     "center": "1.7.0",
-    "wordpressConnector": "1.7.0",
-    "chatgptMcp": "1.7.0",
+    "wordpressConnector": "2.0.0",
+    "chatgptMcp": "2.0.0",
     "protocol": "1.0",
     "writes": "feature-gated; site owner WordPress opt-in, native capabilities and explicit user approval",
     "wordpressConnectorPublishedArchive": "1.3.1"

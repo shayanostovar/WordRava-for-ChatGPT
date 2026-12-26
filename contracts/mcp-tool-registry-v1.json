@@ -1,7 +1,7 @@
 {
   "format": "wordrava-tool-registry/1",
-  "tool_catalog_version": "sha256:ec8a2824d323d397f4cd67b323ccd4ee452be5b973328f65402e4321d6727a1b",
-  "tool_catalog_hash": "ec8a2824d323d397f4cd67b323ccd4ee452be5b973328f65402e4321d6727a1b",
+  "tool_catalog_version": "sha256:847c2efb7c5fc3539f8035f207456e3b48ad61f355060aa512dbb6d04d521661",
+  "tool_catalog_hash": "847c2efb7c5fc3539f8035f207456e3b48ad61f355060aa512dbb6d04d521661",
   "tool_count": 194,
   "tools": [
     {
@@ -30000,7 +30000,7 @@
     {
       "name": "wordrava_update_custom_css",
       "title": "Update native Custom CSS",
-      "description": "Replace only the active theme’s native Additional CSS with the exact approved CSS. First read existing CSS and css_revision; preserve unrelated rules. Requires full Read & Write profile and native edit_css capability. Stores a bounded local previous snapshot and verifies read-back; does not edit theme files or CSS from other plugins.",
+      "description": "Replace only the active theme’s native Additional CSS with the exact approved CSS. First read existing CSS and css_revision; preserve unrelated rules. Requires native owner connection, theme-development grant, Read & Write and native edit_css capability. Stores a bounded local previous snapshot and verifies read-back; does not edit theme files or CSS from other plugins.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -32199,8 +32199,8 @@
       }
     }
   ],
-  "server_version": "1.7.0",
-  "recommended_version": "1.7.0",
+  "server_version": "2.0.0",
+  "recommended_version": "2.0.0",
   "capability_manifest_version": "wordrava-capabilities/1",
   "published_at_utc": null,
   "source": "complete_actual_sdk_tools_list",

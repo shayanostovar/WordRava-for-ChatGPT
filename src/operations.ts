@@ -96,7 +96,7 @@ export function registerDedicatedOperations(server: McpServer, submit: Submit, a
   });
   server.registerTool('wordrava_update_custom_css', {
     ...appearanceWrite('Update Custom CSS'), title:'Update native Custom CSS',
-    description:'Replace only the active theme’s native Additional CSS with the exact approved CSS. First read existing CSS and css_revision; preserve unrelated rules. Requires full Read & Write profile and native edit_css capability. Stores a bounded local previous snapshot and verifies read-back; does not edit theme files or CSS from other plugins.',
+    description:'Replace only the active theme’s native Additional CSS with the exact approved CSS. First read existing CSS and css_revision; preserve unrelated rules. Requires native owner connection, theme-development grant, Read & Write and native edit_css capability. Stores a bounded local previous snapshot and verifies read-back; does not edit theme files or CSS from other plugins.',
     inputSchema:{...themeIdentity,...compatApproval,css:boundedCss},
   }, async ({site_id,stylesheet,expected_revision,css,user_confirmed,request_id}) =>
     compatibilityWrite(site_id,'theme_css_update',{stylesheet,expected_revision,css},user_confirmed,request_id));
