@@ -2,7 +2,7 @@ name: Official WordPress.org Plugin Check (readiness audit only)
 on:
   push:
     branches: ['audit/wporg-2.0.0']
-    paths: ['.github/workflows/wporg-audit.yml', 'review/wporg-candidate/**']
+    paths: ['.github/workflows/wporg-audit.yml', 'review/wporg-runner/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -48,8 +48,8 @@ jobs:
           archive=downloads/native-preview/wordrava-connector-2.0.0-native-preview-en.zip
           echo "7d7a2de65099ed8d355194c751df54997fc4f51fbcb675275709460e07e421a5  $archive" | sha256sum -c
           unzip -q "$archive" -d "$wpdir/wp-content/plugins"
-          if [ -f review/wporg-candidate/apply.py ]; then
-            python3 review/wporg-candidate/apply.py "$wpdir/wp-content/plugins/wordrava-connector" audit-output
+          if [ -f review/wporg-runner/apply.py ]; then
+            python3 review/wporg-runner/apply.py "$wpdir/wp-content/plugins/wordrava-connector" audit-output
           fi
           sha256sum "$archive" > audit-output/base-sha256.txt
           wp --path="$wpdir" plugin get wordrava-connector --field=version
@@ -61,10 +61,9 @@ jobs:
           echo "$?" >audit-output/plugin-check.exit
           cat audit-output/plugin-check.stderr
           python3 - <<'PY'
-          import json,collections,pathlib
+          import json,collections,pathlib,re
           path=pathlib.Path('audit-output/plugin-check.json')
-          try: d=json.loads(path.read_text())
-          except Exception as e: raise SystemExit(f'No valid check output: {e}')
+          raw=path.read_text()
           rows=[]
           def walk(obj, file=''):
               if isinstance(obj,list):
@@ -73,15 +72,22 @@ jobs:
                   if 'type' in obj and ('code' in obj or 'message' in obj): rows.append({**obj,'file':obj.get('file',file)})
                   else:
                       for k,v in obj.items(): walk(v,k if isinstance(k,str) and k.endswith(('.php','.txt','.js','.css')) else file)
-          walk(d)
+          try:
+              walk(json.loads(raw))
+          except json.JSONDecodeError:
+              matches=list(re.finditer(r'^FILE: (.+)\n',raw,re.M))
+              if not matches: raise SystemExit('Unexpected or empty Plugin Check output; no pass asserted.')
+              for i,m in enumerate(matches):
+                  block=raw[m.end():matches[i+1].start() if i+1<len(matches) else len(raw)].strip()
+                  walk(json.loads(block),m.group(1))
           types=collections.Counter(str(x.get('type','')).upper() for x in rows)
           codes=collections.Counter((str(x.get('type','')).upper(),str(x.get('code',''))) for x in rows)
           print('PCP_ISSUE_COUNTS',dict(types))
-          for (t,c),n in codes.most_common(80): print('PCP_CODE',n,t,c)
+          for (t,c),n in codes.most_common(): print('PCP_CODE',n,t,c)
           for x in rows:
               if str(x.get('type')).upper()=='ERROR': print('PCP_ERROR',str(x.get('file')),x.get('line'),x.get('code'),str(x.get('message',''))[:240])
+          pathlib.Path('audit-output/parsed.json').write_text(json.dumps(rows,indent=2))
           pathlib.Path('audit-output/counts.json').write_text(json.dumps({'counts':dict(types),'by_code':[[t,c,n] for (t,c),n in codes.most_common()]},indent=2))
-          if not isinstance(d,(list,dict)): raise SystemExit('Unexpected PCP output schema')
           if types.get('ERROR',0): raise SystemExit(1)
           PY
       - name: Activation smoke (fresh install, no enrollment)
@@ -90,8 +96,52 @@ jobs:
           if [ -n "${WP_DIR:-}" ]; then
             wp --path="$WP_DIR" plugin activate wordrava-connector
             wp --path="$WP_DIR" plugin is-active wordrava-connector
+            if [ -f audit-output/directory-runtime.php ]; then
+              wp --path="$WP_DIR" eval-file "$GITHUB_WORKSPACE/audit-output/directory-runtime.php" | tee audit-output/runtime.log
+            fi
             wp --path="$WP_DIR" plugin deactivate wordrava-connector
           fi
+      - name: Verify reproducible admin CSS input
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f "$WP_DIR/wp-content/plugins/wordrava-connector/package.json" ]; then
+            cd "$WP_DIR/wp-content/plugins/wordrava-connector"
+            cp assets/admin.css /tmp/wr-original-admin.css
+            npm ci --no-audit --no-fund
+            npm run build:css
+            python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          original=Path('/tmp/wr-original-admin.css').read_bytes().replace(b'\r\n',b'\n')
+          built=Path('assets/admin.css').read_bytes().replace(b'\r\n',b'\n')
+          print('original css normalized:',hashlib.sha256(original).hexdigest())
+          print('rebuilt css normalized:',hashlib.sha256(built).hexdigest())
+          if original!=built: raise SystemExit('CSS generated from the lock differs; do not claim reproducible build')
+          PY
+          fi
+      - name: WordPress Coding Standards security sniffs
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          lintdir="$(mktemp -d)"
+          cd "$lintdir"
+          composer init --name=wordrava/isolated-audit --no-interaction
+          composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer require --dev 'wp-coding-standards/wpcs:^3.0' --no-interaction --no-progress
+          cd "$GITHUB_WORKSPACE"
+          set +e
+          "$lintdir/vendor/bin/phpcs" --standard=WordPress --extensions=php --ignore='*/vendor/*' --sniffs=WordPress.Security.EscapeOutput,WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification,WordPress.DB.PreparedSQL --report=json "$WP_DIR/wp-content/plugins/wordrava-connector" >audit-output/phpcs-security.json
+          rc=$?
+          set -e
+          echo "$rc" >audit-output/phpcs-security.exit
+          python3 - <<'PY'
+          import json,pathlib
+          data=json.loads(pathlib.Path('audit-output/phpcs-security.json').read_text())
+          print('WPCS_SECURITY_COUNTS',data.get('totals'))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
