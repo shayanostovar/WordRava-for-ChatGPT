@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parents[1]
 folder=root/'downloads/native-preview'
 m=json.loads((folder/'manifest.json').read_text())
 version=json.loads((root/'package.json').read_text())['version']
-assert m['version']==version and m['complete_connector_release'] is False
+assert m['version']==version and m['scope']=='owner-authorized-standard-release' and m['complete_connector_release'] is False
 assert m['production_published'] is False
 assert re.fullmatch(r'[0-9a-f]{40}',m['source_commit'])
 assert {p['locale'] for p in m['packages']}=={'en','fa'}

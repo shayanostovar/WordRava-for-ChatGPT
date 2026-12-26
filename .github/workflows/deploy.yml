@@ -114,3 +114,34 @@ jobs:
             "$DEPLOY_USER@$DEPLOY_HOST" \
             wordrava-deploy mcp "$GITHUB_SHA"
 
+
+  standard-release:
+    # Self-distributed EN/FA and the MCP runtime are independent of the
+    # protected RTL channel and the external directory/marketplace release.
+    # Never publish the full-marketplace artifact through this job.
+    needs: publish
+    if: github.ref == 'refs/heads/main' && needs.publish.outputs.full_release_ready == 'false'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish immutable standard release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 tests/check_cloud_release.py
+          version="$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')"
+          test "$version" = 2.0.0
+          tag="mcp-v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Immutable release $tag already exists; not overwriting."
+          else
+            gh release create "$tag" \
+              downloads/native-preview/wordrava-connector-2.0.0-native-preview-en.zip \
+              downloads/native-preview/wordrava-connector-2.0.0-native-preview-fa.zip \
+              downloads/native-preview/manifest.json \
+              --target "$GITHUB_SHA" --title "WordRava MCP v2.0.0 — standard distribution" \
+              --notes-file docs/STANDARD_RELEASE_2.0.0.md --latest
+          fi

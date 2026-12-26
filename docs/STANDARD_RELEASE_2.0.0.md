@@ -1,0 +1,5 @@
+# WordRava 2.0.0 — standard EN/FA and MCP
+
+Owner-authorized self-distributed release. The 194 named MCP tools and their input schemas are preserved. Site administrators can enroll a dedicated WordPress Application Password and persistent, locally scoped autonomous management; existing site ownership, OAuth scopes, WordPress capabilities, receipt checks and revocation remain enforced. Explicit local grants govern advanced source operations. Executable installation through arbitrary ZIP upload remains denied; WPCode source is saved inactive.
+
+The attached EN and FA installers are the exact immutable 2.0.0 standard packages listed in the manifest. RTL Market is expressly excluded and needs separate vendor protection and runtime acceptance. This is not WordPress.org or OpenAI Marketplace approval, nor a claim that all third-party adapters have been verified. Final real-site testing remains with the owner. The cloud rollout is independently gated by Center's isolated acceptance, backup, and health verification.
