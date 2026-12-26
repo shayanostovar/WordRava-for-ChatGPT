@@ -1,0 +1,101 @@
+name: Official WordPress.org Plugin Check (readiness audit only)
+on:
+  push:
+    branches: ['audit/wporg-2.0.0']
+    paths: ['.github/workflows/wporg-audit.yml', 'review/wporg-candidate/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plugin-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: fixture-root
+          MARIADB_DATABASE: wordpress
+          MARIADB_USER: wordpress
+          MARIADB_PASSWORD: fixture-db
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, mbstring, zip, curl
+          tools: wp-cli
+          coverage: none
+      - name: Isolated official WordPress and Plugin Check
+        shell: bash
+        run: |
+          set -euo pipefail
+          wpdir="$(mktemp -d)"
+          echo "WP_DIR=$wpdir" >> "$GITHUB_ENV"
+          wp --path="$wpdir" core download --locale=en_US
+          wp --path="$wpdir" config create --dbname=wordpress --dbuser=wordpress --dbpass=fixture-db --dbhost=127.0.0.1:3306
+          wp --path="$wpdir" core install --url=http://fixture.invalid --title='WordRava audit fixture' --admin_user=fixture_admin --admin_password=fixture-only-password --admin_email=fixture@example.test --skip-email
+          wp --path="$wpdir" plugin install plugin-check --activate
+          wp --path="$wpdir" core version
+          wp --path="$wpdir" plugin get plugin-check --field=version
+          mkdir -p audit-output
+          archive=downloads/native-preview/wordrava-connector-2.0.0-native-preview-en.zip
+          echo "7d7a2de65099ed8d355194c751df54997fc4f51fbcb675275709460e07e421a5  $archive" | sha256sum -c
+          unzip -q "$archive" -d "$wpdir/wp-content/plugins"
+          if [ -f review/wporg-candidate/apply.py ]; then
+            python3 review/wporg-candidate/apply.py "$wpdir/wp-content/plugins/wordrava-connector" audit-output
+          fi
+          sha256sum "$archive" > audit-output/base-sha256.txt
+          wp --path="$wpdir" plugin get wordrava-connector --field=version
+      - name: Directory static checks (no suppressions)
+        shell: bash
+        run: |
+          set -uo pipefail
+          wp --path="$WP_DIR" plugin check wordrava-connector --categories=plugin_repo --format=json --error-severity=7 --warning-severity=6 --include-low-severity-errors >audit-output/plugin-check.json 2>audit-output/plugin-check.stderr
+          echo "$?" >audit-output/plugin-check.exit
+          cat audit-output/plugin-check.stderr
+          python3 - <<'PY'
+          import json,collections,pathlib
+          path=pathlib.Path('audit-output/plugin-check.json')
+          try: d=json.loads(path.read_text())
+          except Exception as e: raise SystemExit(f'No valid check output: {e}')
+          rows=[]
+          def walk(obj, file=''):
+              if isinstance(obj,list):
+                  for x in obj: walk(x,file)
+              elif isinstance(obj,dict):
+                  if 'type' in obj and ('code' in obj or 'message' in obj): rows.append({**obj,'file':obj.get('file',file)})
+                  else:
+                      for k,v in obj.items(): walk(v,k if isinstance(k,str) and k.endswith(('.php','.txt','.js','.css')) else file)
+          walk(d)
+          types=collections.Counter(str(x.get('type','')).upper() for x in rows)
+          codes=collections.Counter((str(x.get('type','')).upper(),str(x.get('code',''))) for x in rows)
+          print('PCP_ISSUE_COUNTS',dict(types))
+          for (t,c),n in codes.most_common(80): print('PCP_CODE',n,t,c)
+          for x in rows:
+              if str(x.get('type')).upper()=='ERROR': print('PCP_ERROR',str(x.get('file')),x.get('line'),x.get('code'),str(x.get('message',''))[:240])
+          pathlib.Path('audit-output/counts.json').write_text(json.dumps({'counts':dict(types),'by_code':[[t,c,n] for (t,c),n in codes.most_common()]},indent=2))
+          if not isinstance(d,(list,dict)): raise SystemExit('Unexpected PCP output schema')
+          if types.get('ERROR',0): raise SystemExit(1)
+          PY
+      - name: Activation smoke (fresh install, no enrollment)
+        if: always()
+        run: |
+          if [ -n "${WP_DIR:-}" ]; then
+            wp --path="$WP_DIR" plugin activate wordrava-connector
+            wp --path="$WP_DIR" plugin is-active wordrava-connector
+            wp --path="$WP_DIR" plugin deactivate wordrava-connector
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wporg-readiness-check
+          path: audit-output/
+          retention-days: 7
+          if-no-files-found: error
