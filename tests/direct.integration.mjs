@@ -21,6 +21,7 @@ test('direct MCP results, permissions and original-UUID handoff never resubmit w
   if(req.url===`/api/v1/sites/${site}/execute`){
    const operation=JSON.parse(body.content).operation;if(operation==='read_post')return reply({error:'native_wordpress_connection_required'},409);if(operation==='read_options')return reply({error:'direct_connector_upgrade_required'},409);if(operation==='read_logs'){res.destroy();return;}
    const approval=operation==='theme_draft_publish',fallback=operation==='query_posts',uuid=req.headers['idempotency-key'];
+   if(operation==='search_content'){statuses.set(uuid,{job_id:uuid,kind:body.kind,status:'direct_unknown',execution_mode:'outbound_polling',result:JSON.stringify({ok:false,error:'native_migration_verify_original_receipt',outcome_unknown:true}),pending_seconds:null,next_action:null});return reply({operation:'queued',operation_id:uuid,status:'pending',execution_mode:'outbound_polling',result:null,requires_local_human_approval:false,next_step:'Inspect original result.'});}
    const result=JSON.stringify({ok:true,result:{ok:true,operation,verified:true}});
    statuses.set(uuid,{job_id:uuid,kind:body.kind,status:approval?'direct_approval':fallback?'success':'direct_succeeded',execution_mode:fallback?'outbound_polling':'direct',result,pending_seconds:null,next_action:null,...(approval?{approval_url:'https://owned.example.org/wp-admin/admin.php?page=wordrava&wr_request='+uuid,approval_reason:'site_requires_every_request'}: {})});
    return reply({operation:fallback?'queued':approval?'approval_required':'completed',operation_id:uuid,status:fallback?'pending':approval?'direct_approval':'direct_succeeded',execution_mode:fallback?'outbound_polling':'direct',result:fallback?null:result,requires_local_human_approval:approval,approval_reason:approval?'site_requires_every_request':null,next_step:approval?'Approve once in WordPress.':'Inspect this result now.'});
@@ -50,6 +51,15 @@ test('direct MCP results, permissions and original-UUID handoff never resubmit w
  await t.test('Center handoff is observed using the same UUID without another submission',async()=>{
   const before=requests.filter(r=>r.path.endsWith('/execute')).length,r=await call('query_posts');assert.equal(r.structuredContent.operation,'completed');assert.equal(r.structuredContent.execution_mode,'outbound_polling');assert.equal(r.structuredContent.status,'success');assert.equal(JSON.parse(r.structuredContent.result).result.operation,'query_posts');
   assert.equal(requests.filter(r=>r.path.endsWith('/execute')).length,before+1);assert.equal(requests.filter(r=>r.path.includes('/jobs/')).at(-1).path,`/api/v1/sites/${site}/jobs/${r.structuredContent.operation_id}`);assert.ok(requests.every(r=>r.path!==`/api/v1/sites/${site}/jobs`));
+ });
+ await t.test('migration preserves unknown original UUID and never resubmits',async()=>{
+  const before=requests.filter(r=>r.path.endsWith('/execute')).length,r=await call('search_content',{query:'fixture'});
+  assert.equal(r.structuredContent.status,'direct_unknown');assert.equal(r.structuredContent.operation,'outcome_unknown');
+  const uuid=r.structuredContent.operation_id,prev=requests.filter(r=>r.path.includes('/jobs/')).length;
+  const status=await full.callTool({name:'wordrava_operation_status',arguments:{site_id:site,job_id:uuid}});
+  assert.equal(status.structuredContent.status,'direct_unknown');assert.match(status.structuredContent.next_action,/do not replay automatically/);
+  assert.equal(requests.filter(r=>r.path.includes('/jobs/')).length,prev+1);
+  assert.equal(requests.filter(r=>r.path.endsWith('/execute')).length,before+1);
  });
  await t.test('direct approval status retains a usable review link without a polling loop',async()=>{
   const before=requests.filter(r=>r.path.includes('/jobs/')).length,r=await full.callTool({name:'wordrava_operation_status',arguments:{site_id:site,job_id:id}});assert.equal(r.structuredContent.status,'direct_approval');assert.match(r.structuredContent.approval_url,/wr_request=/);assert.equal(r.structuredContent.approval_reason,'site_requires_every_request');assert.equal(requests.filter(r=>r.path.includes('/jobs/')).length,before+1);

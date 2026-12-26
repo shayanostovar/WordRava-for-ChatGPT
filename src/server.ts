@@ -285,12 +285,14 @@ export function createServer(token: string, session: Session, protocolRevision:s
   // Observe the original job, never enqueue a duplicate to check status.
   type JobStatus = z.infer<typeof jobStatusSchema>;
   const terminal = (status:string) => ['success','succeeded','failed','cancelled','expired','direct_succeeded','direct_failed','direct_retry'].includes(status);
+  const migratedReceipt = (job:JobStatus) => typeof job.result==='string'&&job.result.includes('native_migration_');
+  const migrationAction = 'WordRava moved this site to native authentication. Inspect its original receipt and actual WordPress state; do not replay automatically or create a replacement UUID. Reauthorize only if the native connection is actually missing.';
   const approvalPending = (job:JobStatus) => job.status==='direct_approval'||job.status==='running' && typeof job.result==='string' && job.result.startsWith('{"approval_required":true,');
   const waitJob = async (site_id:string,job_id:string,maxMs:number,initial?:JobStatus):Promise<JobStatus|undefined> => {
     const deadline=Date.now()+maxMs;
     let latest=initial;
     while(Date.now()<deadline) {
-      if(latest && (terminal(latest.status)||approvalPending(latest))) return latest;
+      if(latest && (terminal(latest.status)||approvalPending(latest)||migratedReceipt(latest))) return latest;
       if(latest) await new Promise(resolve=>setTimeout(resolve,Math.min(1200,Math.max(1,deadline-Date.now()))));
       const remaining=deadline-Date.now();
       if(remaining<300) break;
@@ -302,6 +304,11 @@ export function createServer(token: string, session: Session, protocolRevision:s
   };
   const getJob = async (site_id:string,job_id:string) => {
     const initial=jobStatusSchema.parse(await centerGet<unknown>(`/api/v1/sites/${site_id}/jobs/${job_id}`,token));
+    if(migratedReceipt(initial)){
+      // These original receipts were retired from legacy delivery. An unknown
+      // result is not permission to enqueue another operation.
+      return {...initial,next_action:migrationAction};
+    }
     return (await waitJob(site_id,job_id,8500,initial))??initial;
   };
   const submit = async (site_id: string, input: Record<string, unknown>, write: boolean, request_id?: string) => {
@@ -317,7 +324,7 @@ export function createServer(token: string, session: Session, protocolRevision:s
             // Observe the original UUID handed off by Center. MCP never posts a
             // replacement job after a direct timeout or uncertain response.
             const latest=await waitJob(site_id,operationId,6500);
-            if(latest)return good({...result,...latest,operation_id:operationId,operation:approvalPending(latest)?'approval_required':latest.status==='direct_unknown'?'outcome_unknown':terminal(latest.status)?'completed':'queued',requires_local_human_approval:approvalPending(latest),next_step:terminal(latest.status)?'Inspect the returned original result now.':latest.next_action??result.next_step},queuedJobSchema);
+            if(latest)return good({...result,...latest,operation_id:operationId,operation:approvalPending(latest)?'approval_required':latest.status==='direct_unknown'?'outcome_unknown':terminal(latest.status)?'completed':'queued',requires_local_human_approval:approvalPending(latest),next_step:migratedReceipt(latest)?migrationAction:terminal(latest.status)?'Inspect the returned original result now.':latest.next_action??result.next_step},queuedJobSchema);
           }
           return good(result,queuedJobSchema);
         }catch(error) {
@@ -325,7 +332,8 @@ export function createServer(token: string, session: Session, protocolRevision:s
           return bad('The direct result could not be retrieved. Repeat the exact request with this request_id; verify its outcome before submitting another change.','direct_result_unavailable',{request_id:operationId,do_not_retry_with_new_id:true});
         }
       }
-      const job = await centerPost<{job_id:string;status:string;poll_after_seconds?:number;reused?:boolean}>(`/api/v1/sites/${site_id}/jobs`, token, input, request_id);
+      const job = await centerPost<{job_id:string;status:string;poll_after_seconds?:number;reused?:boolean;execution_mode?:string}>(`/api/v1/sites/${site_id}/jobs`, token, input, request_id);
+      if(job.execution_mode==='direct')return good(queuedJobSchema.parse(job),queuedJobSchema);
       const sensitive = write && !['create_draft','update_draft'].includes(String(input.kind));
       const latest = z.string().uuid().safeParse(job.job_id).success ? await waitJob(site_id,job.job_id,6500) : undefined;
       const status = latest?.status ?? job.status;
