@@ -3,7 +3,7 @@
   "protocol": "wordrava",
   "protocolVersion": "1.0",
   "minimumConnectorProtocol": "1.0",
-  "centerVersion": "1.7.0",
+  "centerVersion": "2.0.0",
   "pairing": {
     "issuer": "center",
     "claimant": "wordpress-connector",
@@ -448,9 +448,9 @@
     "chatgptSetupPrompt": "Static public MCP URL, OAuth setup and discovery instructions. Never contains a pairing secret. Plugin Creator availability depends on the account."
   },
   "releaseComponents": {
-    "center": "1.7.0",
-    "wordpressConnector": "1.7.0",
-    "chatgptMcp": "1.7.0",
+    "center": "2.0.0",
+    "wordpressConnector": "2.0.0",
+    "chatgptMcp": "2.0.0",
     "protocol": "1.0",
     "writes": "feature-gated; site owner WordPress opt-in, native capabilities and explicit user approval",
     "wordpressConnectorPublishedArchive": "1.3.1"
@@ -483,7 +483,7 @@
     "publication": "Coordinated 1.7.0: guided, resumable owner and colleague onboarding, exact-site native read verification, fixed EN/FA standard installers. Public directory approval and protected marketplace packaging are separate.",
     "universalProductionEnabled": false,
     "universalSchemaDeferred": true,
-    "marketplaceDraftVersion": "1.7.0",
+    "marketplaceDraftVersion": "2.0.0",
     "billingSchema": "002_annual_pricing",
     "billingPeriod": "monthly",
     "billingPeriods": [
@@ -491,7 +491,7 @@
       "annual"
     ],
     "connectorPreview": "1.7.0",
-    "connectorSourceVersion": "1.7.0",
+    "connectorSourceVersion": "2.0.0",
     "chatgptReviewBundle": "1.7.0",
     "nativeDiscoveryEnabled": true,
     "nativeSchemaValidationEnabled": true,
@@ -605,5 +605,14 @@
     "highRisk": "exact local review and clickable request URL",
     "sitePermissionsUnchanged": true,
     "originalRequestIdsPreserved": true
+  },
+  "sourceCandidate": {
+    "version": "2.0.0",
+    "status": "candidate_not_deployment_approved",
+    "standardPackages": "owner-testing",
+    "publishedCloudVersion": "1.7.0",
+    "nativeRuntimeAcceptance": false,
+    "directoryApproval": false,
+    "rtlVendorProtection": false
   }
 }
