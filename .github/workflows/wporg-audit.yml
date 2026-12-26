@@ -92,12 +92,14 @@ jobs:
           PY
       - name: Activation smoke (fresh install, no enrollment)
         if: always()
+        shell: bash
         run: |
+          set -euo pipefail
           if [ -n "${WP_DIR:-}" ]; then
             wp --path="$WP_DIR" plugin activate wordrava-connector
             wp --path="$WP_DIR" plugin is-active wordrava-connector
             if [ -f audit-output/directory-runtime.php ]; then
-              wp --path="$WP_DIR" eval-file "$GITHUB_WORKSPACE/audit-output/directory-runtime.php" | tee audit-output/runtime.log
+              wp --path="$WP_DIR" eval-file "$GITHUB_WORKSPACE/audit-output/directory-runtime.php" 2>&1 | tee audit-output/runtime.log
             fi
             wp --path="$WP_DIR" plugin deactivate wordrava-connector
           fi
