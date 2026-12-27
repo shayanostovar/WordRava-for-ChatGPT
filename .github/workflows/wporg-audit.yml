@@ -88,13 +88,15 @@ jobs:
               if str(x.get('type')).upper()=='ERROR': print('PCP_ERROR',str(x.get('file')),x.get('line'),x.get('code'),str(x.get('message',''))[:240])
           pathlib.Path('audit-output/parsed.json').write_text(json.dumps(rows,indent=2))
           pathlib.Path('audit-output/counts.json').write_text(json.dumps({'counts':dict(types),'by_code':[[t,c,n] for (t,c),n in codes.most_common()]},indent=2))
-          if types.get('ERROR',0): raise SystemExit(1)
+          if any(types.values()): raise SystemExit(1)
           PY
       - name: Activation smoke (fresh install, no enrollment)
         if: always()
         shell: bash
         run: |
           set -euo pipefail
+          test -s audit-output/candidate-manifest.json
+          test -s audit-output/directory-runtime.php
           if [ -n "${WP_DIR:-}" ]; then
             wp --path="$WP_DIR" plugin activate wordrava-connector
             wp --path="$WP_DIR" plugin is-active wordrava-connector
@@ -172,6 +174,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          test -s audit-output/candidate-manifest.json
+          test -d audit-output/unit-fixtures
           if [ -d audit-output/unit-fixtures ]; then
             testroot="$(mktemp -d)"
             cp -a "$WP_DIR/wp-content/plugins/wordrava-connector/." "$testroot/"
@@ -187,6 +191,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          test -s audit-output/candidate-manifest.json
           if [ -f "$WP_DIR/wp-content/plugins/wordrava-connector/package.json" ]; then
             cd "$WP_DIR/wp-content/plugins/wordrava-connector"
             cp assets/admin.css /tmp/wr-original-admin.css
@@ -207,6 +212,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          test -s audit-output/candidate-manifest.json
           lintdir="$(mktemp -d)"
           cd "$lintdir"
           composer init --name=wordrava/isolated-audit --no-interaction
@@ -222,6 +228,7 @@ jobs:
           import json,pathlib
           data=json.loads(pathlib.Path('audit-output/phpcs-security.json').read_text())
           print('WPCS_SECURITY_COUNTS',data.get('totals'))
+          if data['totals']['errors'] or data['totals']['warnings']: raise SystemExit(1)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
