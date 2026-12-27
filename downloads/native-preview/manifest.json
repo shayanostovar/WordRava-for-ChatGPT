@@ -3,7 +3,7 @@
   "scope": "owner-authorized-standard-release",
   "complete_connector_release": false,
   "production_published": false,
-  "source_commit": "b24f0d4061f4f4b7e0d62d922336f60e7af3597b",
+  "source_commit": "7600f657785bd344a3becabe6f0c1fe839073234",
   "source_tree_dirty": false,
   "marketplace": {
     "status": "excluded from standard release; pending vendor protection and runtime acceptance"
@@ -12,14 +12,14 @@
     {
       "locale": "en",
       "file": "wordrava-connector-2.0.2-native-preview-en.zip",
-      "bytes": 1693655,
-      "sha256": "b0edb79ec2ee22629fc2561d25326eb3ae894d8dbc4232b47357d40bd93edec5"
+      "bytes": 1696256,
+      "sha256": "2e71acdf46308fae93f25bd16c4dcf550461d385ebdeb4a63aa37866c2b96046"
     },
     {
       "locale": "fa",
       "file": "wordrava-connector-2.0.2-native-preview-fa.zip",
-      "bytes": 1693655,
-      "sha256": "75cd9071b99c6f464994cf59700d81dc9a933ba4712664291d84690c487f0a82"
+      "bytes": 1696256,
+      "sha256": "9b5b682293814d95fd67f1713aa052995c8866fe7ee2279263f06649d491604b"
     }
   ]
 }
