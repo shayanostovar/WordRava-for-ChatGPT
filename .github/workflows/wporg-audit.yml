@@ -103,7 +103,7 @@ jobs:
               wp --path="$WP_DIR" eval-file "$GITHUB_WORKSPACE/audit-output/directory-runtime.php" 2>&1 | tee audit-output/runtime.log
               if [ -s "$WR_FIXTURE_PREVIEW_RESULTS" ]; then
                 export WR_HTTP_FIXTURE_LOG="$(mktemp /tmp/wordrava-http-log-XXXXXX)"
-                php -S 127.0.0.1:8088 -t "$WP_DIR" >"$WR_HTTP_FIXTURE_LOG" 2>&1 &
+                php -S 127.0.0.1:8088 -t "$WP_DIR" "$WP_DIR/index.php" >"$WR_HTTP_FIXTURE_LOG" 2>&1 &
                 fixture_pid=$!
                 trap 'kill "$fixture_pid" 2>/dev/null || true; rm -f "$WR_FIXTURE_PREVIEW_RESULTS" "$WR_HTTP_FIXTURE_LOG"' EXIT
                 sleep 2
@@ -128,6 +128,26 @@ jobs:
               asset_args={key.replace('_preview','_asset'):args[key][0],'file':'wr-directory-audit/style.css'}
               asset=urllib.parse.urlunsplit((u.scheme,u.netloc,'/',urllib.parse.urlencode(asset_args),''))
               fetch(asset,200,name+' actual CSS asset','#123456')
+          def public_request(method,expected,etag=None):
+              with tempfile.TemporaryDirectory() as p:
+                  body=Path(p)/'body';hdr=Path(p)/'headers'
+                  args=['curl','--noproxy','*','--connect-to','fixture.invalid:80:127.0.0.1:8088','--max-time','15','-sS','-D',str(hdr),'-o',str(body),'-w','%{http_code}']
+                  if method=='HEAD': args+=['--head']
+                  elif method!='GET': args+=['-X',method]
+                  if etag: args+=['-H','If-None-Match: '+etag]
+                  code=subprocess.check_output(args+['http://fixture.invalid/llms.txt'],text=True)
+                  assert code==str(expected),f'Public resource {method}: expected {expected}; observed {code}'
+                  headers=hdr.read_text().splitlines()
+                  if expected==200:
+                      assert any(h.lower().startswith('content-type: text/plain') for h in headers)
+                      if method=='GET': assert 'PUBLIC-RESOURCE-MARKER' in body.read_text()
+                  print('PASS: public resource '+method+' '+code,flush=True)
+                  return next((h.split(':',1)[1].strip() for h in headers if h.lower().startswith('etag:')),None)
+          tag=public_request('GET',200)
+          assert tag
+          public_request('HEAD',200)
+          public_request('GET',304,tag)
+          public_request('POST',405)
           fetch(d['workspace_old'],403,'replaced workspace preview token denied')
           subprocess.run(['wp','--path='+os.environ['WP_DIR'],'eval','wp_set_current_user(1); $s=get_option(WORDRAVA_CONNECTOR_OPTION); $s["permission_revision"]=str_repeat("c",64); update_option(WORDRAVA_CONNECTOR_OPTION,$s,false);'],check=True,capture_output=True)
           for name in ('legacy','workspace'): fetch(d[name],403,name+' stale epoch denied')
@@ -146,6 +166,21 @@ jobs:
               fi
             fi
             wp --path="$WP_DIR" plugin deactivate wordrava-connector
+          fi
+      - name: Run connector unit and real libzip security fixtures
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d audit-output/unit-fixtures ]; then
+            testroot="$(mktemp -d)"
+            cp -a "$WP_DIR/wp-content/plugins/wordrava-connector/." "$testroot/"
+            cp -a audit-output/unit-fixtures "$testroot/tests"
+            mkdir -p audit-output/unit-results
+            for unit in "$testroot"/tests/test_*.php; do
+              php "$unit" 2>&1 | tee "audit-output/unit-results/$(basename "$unit").log"
+            done
+            rm -rf "$testroot"
           fi
       - name: Verify reproducible admin CSS input
         if: always()
