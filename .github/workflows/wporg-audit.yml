@@ -99,7 +99,51 @@ jobs:
             wp --path="$WP_DIR" plugin activate wordrava-connector
             wp --path="$WP_DIR" plugin is-active wordrava-connector
             if [ -f audit-output/directory-runtime.php ]; then
+              export WR_FIXTURE_PREVIEW_RESULTS="$(mktemp /tmp/wordrava-directory-preview-XXXXXX)"
               wp --path="$WP_DIR" eval-file "$GITHUB_WORKSPACE/audit-output/directory-runtime.php" 2>&1 | tee audit-output/runtime.log
+              if [ -s "$WR_FIXTURE_PREVIEW_RESULTS" ]; then
+                export WR_HTTP_FIXTURE_LOG="$(mktemp /tmp/wordrava-http-log-XXXXXX)"
+                php -S 127.0.0.1:8088 -t "$WP_DIR" >"$WR_HTTP_FIXTURE_LOG" 2>&1 &
+                fixture_pid=$!
+                trap 'kill "$fixture_pid" 2>/dev/null || true; rm -f "$WR_FIXTURE_PREVIEW_RESULTS" "$WR_HTTP_FIXTURE_LOG"' EXIT
+                sleep 2
+                python3 - <<'PY' | tee audit-output/http-preview.log
+          import json,os,subprocess,tempfile,urllib.parse
+          from pathlib import Path
+          d=json.loads(Path(os.environ['WR_FIXTURE_PREVIEW_RESULTS']).read_text())
+          def fetch(url,expected,label,marker=None):
+              with tempfile.TemporaryDirectory() as p:
+                  body=Path(p)/'body'; hdr=Path(p)/'headers'
+                  code=subprocess.check_output(['curl','--noproxy','*','--connect-to','fixture.invalid:80:127.0.0.1:8088','--max-time','15','-sS','-D',str(hdr),'-o',str(body),'-w','%{http_code}',url],text=True)
+                  assert code==str(expected), f'{label}: unexpected HTTP {code}'
+                  if marker is not None: assert marker in body.read_text(errors='replace'), f'{label}: missing marker'
+                  headers=hdr.read_text().lower()
+                  assert 'referrer-policy: no-referrer' in headers, f'{label}: missing no-referrer'
+                  assert 'no-cache' in headers or 'no-store' in headers, f'{label}: missing cache control'
+                  print('PASS:',label,flush=True)
+          for name in ('legacy','workspace'):
+              fetch(d[name],200,name+' actual anonymous preview','WORDRAVA-DIRECTORY-PREVIEW-MARKER')
+              u=urllib.parse.urlsplit(d[name]); args=urllib.parse.parse_qs(u.query)
+              key='wordrava_draft_preview' if name=='legacy' else 'wordrava_workspace_preview'
+              asset_args={key.replace('_preview','_asset'):args[key][0],'file':'wr-directory-audit/style.css'}
+              asset=urllib.parse.urlunsplit((u.scheme,u.netloc,'/',urllib.parse.urlencode(asset_args),''))
+              fetch(asset,200,name+' actual CSS asset','#123456')
+          fetch(d['workspace_old'],403,'replaced workspace preview token denied')
+          subprocess.run(['wp','--path='+os.environ['WP_DIR'],'eval','wp_set_current_user(1); $s=get_option(WORDRAVA_CONNECTOR_OPTION); $s["permission_revision"]=str_repeat("c",64); update_option(WORDRAVA_CONNECTOR_OPTION,$s,false);'],check=True,capture_output=True)
+          for name in ('legacy','workspace'): fetch(d[name],403,name+' stale epoch denied')
+          subprocess.run(['wp','--path='+os.environ['WP_DIR'],'eval','wp_set_current_user(1); $s=get_option(WORDRAVA_CONNECTOR_OPTION); $s["permission_revision"]=str_repeat("a",64); update_option(WORDRAVA_CONNECTOR_OPTION,$s,false);'],check=True,capture_output=True)
+          # Restore the fixture epoch only to isolate the independent core-password revocation test.
+          for name in ('legacy','workspace'): fetch(d[name],200,name+' baseline before credential revocation')
+          assert len(d['credential_uuid'])==36
+          subprocess.run(['wp','--path='+os.environ['WP_DIR'],'user','application-password','delete','1',d['credential_uuid']],check=True,capture_output=True)
+          for name in ('legacy','workspace'): fetch(d[name],403,name+' revoked core credential denied')
+          PY
+                kill "$fixture_pid" 2>/dev/null || true
+                rm -f "$WR_FIXTURE_PREVIEW_RESULTS" "$WR_HTTP_FIXTURE_LOG"
+                trap - EXIT
+              else
+                rm -f "$WR_FIXTURE_PREVIEW_RESULTS"
+              fi
             fi
             wp --path="$WP_DIR" plugin deactivate wordrava-connector
           fi
