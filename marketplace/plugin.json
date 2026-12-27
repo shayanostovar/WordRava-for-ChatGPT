@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wordrava",
-  "version": "2.0.0",
+  "version": "2.0.2",
   "description": "Manage connected WordPress sites, content and supported SEO fields through WordRava.",
   "author": {
     "name": "ShayanOstovar",
@@ -100,7 +100,7 @@
         "commerce_description": "The plugin does not sell products, start subscriptions or process payments. Usage tools report the connected account’s existing per-site capacity."
       },
       "publication": {
-        "release_notes": "1.6.2: repair WordPress Review Changes, bounded routine bulk SEO and native readback; resilient connection and quota display, readable operation history and polished EN/FA workspace. Standard source previews and external marketplace review remain separate.",
+        "release_notes": "2.0.2: safer connector installation and upgrades, stricter input validation and database reads. The 194 tools and their input schemas are unchanged. Marketplace review remains separate.",
         "translations": {
           "fa-IR": {
             "subtitle": "مدیریت وردپرس با WordRava",

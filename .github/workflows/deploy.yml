@@ -133,15 +133,15 @@ jobs:
           set -euo pipefail
           python3 tests/check_cloud_release.py
           version="$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')"
-          test "$version" = 2.0.0
+          test "$version" = 2.0.2
           tag="mcp-v$version"
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Immutable release $tag already exists; not overwriting."
           else
             gh release create "$tag" \
-              downloads/native-preview/wordrava-connector-2.0.0-native-preview-en.zip \
-              downloads/native-preview/wordrava-connector-2.0.0-native-preview-fa.zip \
+              downloads/native-preview/wordrava-connector-2.0.2-native-preview-en.zip \
+              downloads/native-preview/wordrava-connector-2.0.2-native-preview-fa.zip \
               downloads/native-preview/manifest.json \
-              --target "$GITHUB_SHA" --title "WordRava MCP v2.0.0 — standard distribution" \
-              --notes-file docs/STANDARD_RELEASE_2.0.0.md --latest
+              --target "$GITHUB_SHA" --title "WordRava MCP v2.0.2 — standard distribution" \
+              --notes-file docs/STANDARD_RELEASE_2.0.2.md --latest
           fi

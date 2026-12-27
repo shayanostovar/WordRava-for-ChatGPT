@@ -3,7 +3,7 @@
   "protocol": "wordrava",
   "protocolVersion": "1.0",
   "minimumConnectorProtocol": "1.0",
-  "centerVersion": "2.0.0",
+  "centerVersion": "2.0.2",
   "pairing": {
     "issuer": "center",
     "claimant": "wordpress-connector",
@@ -448,9 +448,9 @@
     "chatgptSetupPrompt": "Static public MCP URL, OAuth setup and discovery instructions. Never contains a pairing secret. Plugin Creator availability depends on the account."
   },
   "releaseComponents": {
-    "center": "2.0.0",
-    "wordpressConnector": "2.0.0",
-    "chatgptMcp": "2.0.0",
+    "center": "2.0.2",
+    "wordpressConnector": "2.0.2",
+    "chatgptMcp": "2.0.2",
     "protocol": "1.0",
     "writes": "feature-gated; site owner WordPress opt-in, native capabilities and explicit user approval",
     "wordpressConnectorPublishedArchive": "1.3.1"
@@ -470,7 +470,7 @@
     "directUploadMaxBytes": 2000000
   },
   "cloudRelease": {
-    "version": "2.0.0",
+    "version": "2.0.2",
     "scope": "owner-authorized-standard-release",
     "fullPluginCoverage": false,
     "marketplaceApproval": false,
@@ -480,19 +480,19 @@
     "minimumExtendedConnector": "1.2.3",
     "minimumSensitiveConnector": "1.3.0",
     "security": "OAuth/site ownership/native capabilities, persistent locally authorized application passwords, scope-bound grants and revision-bound receipts; no arbitrary PHP/shell RPC. WPCode source saved inactive; owner-local advanced source grants remain required.",
-    "publication": "Owner-authorized coordinated 2.0.0 standard EN/FA and Center/MCP rollout. Deployment requires real isolated acceptance and verified health; RTL Market and directory approval remain separate and incomplete.",
+    "publication": "Owner-authorized coordinated 2.0.2 standard EN/FA and Center/MCP rollout. Deployment requires real isolated acceptance and verified health; RTL Market and directory approval remain separate and incomplete.",
     "universalProductionEnabled": false,
     "universalSchemaDeferred": true,
-    "marketplaceDraftVersion": "2.0.0",
+    "marketplaceDraftVersion": "2.0.2",
     "billingSchema": "002_annual_pricing",
     "billingPeriod": "monthly",
     "billingPeriods": [
       "monthly",
       "annual"
     ],
-    "connectorPreview": "2.0.0",
-    "connectorSourceVersion": "2.0.0",
-    "chatgptReviewBundle": "2.0.0",
+    "connectorPreview": "2.0.2",
+    "connectorSourceVersion": "2.0.2",
+    "chatgptReviewBundle": "2.0.2",
     "nativeDiscoveryEnabled": true,
     "nativeSchemaValidationEnabled": true,
     "nativeUniversalEngineEnabled": true,
@@ -607,10 +607,10 @@
     "originalRequestIdsPreserved": true
   },
   "sourceCandidate": {
-    "version": "2.0.0",
+    "version": "2.0.2",
     "status": "owner_authorized_standard_rollout",
     "standardPackages": "en-fa-only",
-    "previousCloudVersion": "1.7.0",
+    "previousCloudVersion": "2.0.0",
     "nativeRuntimeAcceptance": "required_at_deploy_not_claimed_in_source",
     "directoryApproval": false,
     "rtlVendorProtection": false,
